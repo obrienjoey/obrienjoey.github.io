@@ -2805,48 +2805,37 @@ body.dark .proto-cta-links a {
   margin-bottom: 1.25rem;
 }
 
-.proto-pillars-b {
+// Hero topic strip — Variant B winner from prototype-hero-pillars.html.
+// Replaces the three pillar cards (which duplicated the Expertise
+// stages below): one borderless hairline row, topics carried by
+// typography only. Colours ride --p-* tokens, so dark mode is free.
+.proto-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 1.25rem 0 0.5rem;
-
-  @media (max-width: 767px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.proto-pillar-card {
-  background: var(--p-card);
-  border: 1px solid var(--p-hairline);
-  border-top: 3px solid var(--p-accent);
-  border-radius: 12px;
-  padding: 1rem 1.05rem;
+  gap: 1.5rem;
+  border-top: 1px solid var(--p-hairline);
+  padding-top: 1.15rem;
+  margin-top: 0.35rem;
 
   h3 {
     font-family: $font-display;
     font-variation-settings: "SOFT" 0, "WONK" 0;
     font-size: 1.08rem;
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.3rem;
     color: var(--p-ink-strong);
   }
 
   p {
     font-size: $text-small;
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--p-ink-soft);
     margin: 0;
   }
-}
 
-.proto-pillar-num {
-  font-family: $font-mono;
-  font-size: $text-meta;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--p-accent);
-  margin-bottom: 0.35rem;
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }
 
 .proto-lifecycle {
@@ -2969,14 +2958,6 @@ body.dark {
   .proto-dossier-socials a:focus {
     border-color: var(--p-accent-bright);
     color: var(--p-accent-bright) !important;
-  }
-
-  .proto-pillar-card {
-    border-top-color: var(--p-accent-bright);
-  }
-
-  .proto-pillar-num {
-    color: var(--p-accent-bright);
   }
 
   .proto-stage-card {

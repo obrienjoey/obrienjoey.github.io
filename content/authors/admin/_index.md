@@ -87,23 +87,20 @@ user_groups:
 
 <h1 class="proto-thesis-b">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
 
-<p class="proto-lead-b">I partner with investment banks, hedge funds, and risk technology teams at <a href="https://www.lseg.com/en/post-trade/solutions" target="_blank" rel="noopener">LSEG</a> to validate counterparty credit risk and XVA models. Away from client engagements, I write practical notes on ORE workflows and publish research rooted in applied probability and network science.</p>
+<p class="proto-lead-b">I validate counterparty credit risk and XVA models at <a href="https://www.lseg.com/en/post-trade/solutions" target="_blank" rel="noopener">LSEG</a>, build on open-source risk engines, and write about agentic AI in risk.</p>
 
-<div class="proto-pillars-b">
-  <div class="proto-pillar-card">
-    <div class="proto-pillar-num">Pillar I</div>
-    <h3>Quant Finance &amp; XVA</h3>
-    <p>CVA, FVA, PFE, and SIMM validation built around reproducible challenger pricing.</p>
+<div class="proto-strip">
+  <div>
+    <h3>Quant finance &amp; XVA</h3>
+    <p>CVA, FVA, PFE and SIMM validation.</p>
   </div>
-  <div class="proto-pillar-card">
-    <div class="proto-pillar-num">Pillar II</div>
-    <h3>Risk Engines &amp; ORE</h3>
-    <p>End-to-end risk engine implementation, vendor replacement, and production ORE migrations.</p>
+  <div>
+    <h3>Risk engines &amp; ORE</h3>
+    <p>Implementation, vendor replacement, migrations.</p>
   </div>
-  <div class="proto-pillar-card">
-    <div class="proto-pillar-num">Pillar III</div>
-    <h3>AI &amp; Risk Workflows</h3>
-    <p>Integrating agentic AI into risk workflows, alongside reproducible Python and R data pipelines.</p>
+  <div>
+    <h3>AI risk workflows</h3>
+    <p>Agentic AI, Python and R pipelines.</p>
   </div>
 </div>
 
