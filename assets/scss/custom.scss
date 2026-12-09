@@ -758,7 +758,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   border-radius: 6px !important;
   padding: 0.3rem 0.7rem !important;
   font-weight: 600 !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
   margin-right: 0.35rem !important;
   margin-bottom: 0.35rem !important;
 }
@@ -773,7 +773,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   background: $wash !important;
   color: $ink !important;
   border: 1px solid $hairline !important;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
   &:hover {
     background: $paper-card !important;
@@ -1133,7 +1133,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
         font-weight: 600;
         color: $accent;
         margin-right: 0.75rem;
-        transition: all 0.2s ease;
+        transition: color 0.2s ease;
         &:hover { color: $accent-strong; text-decoration: underline; }
       }
     }
@@ -1215,7 +1215,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 // Subtle Graph Paper / Dot Matrix Background for Hero — neutral ink, not accent
@@ -1518,7 +1518,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       border-radius: 6px;
       cursor: pointer;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       z-index: 10;
 
       &:hover {
@@ -1780,7 +1780,7 @@ body.dark {
     font-weight: 600;
     color: #94a3b8;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease;
     display: inline-flex;
     align-items: center;
 
@@ -1926,13 +1926,20 @@ body.dark {
 
     .stream-feature-media {
       position: relative;
-      border-left: 1px solid #334155;
+      // Inset framed box (same treatment as the mobile variant below)
+      // instead of a full-height black column: align-self:center stops
+      // the grid stretch leaving a tall letterbox void around square
+      // featured images.
+      align-self: center;
+      margin: 0.85rem 0.85rem 0.85rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
       background: #090e17;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem;
+      padding: 0.65rem;
       min-height: 200px;
 
       img {
@@ -2583,8 +2590,43 @@ body.joey-sheet-open {
 .proto-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
   margin-top: 1.5rem;
+}
+
+// Secondary hero destinations are plain text links, not buttons: one
+// primary action per section, the rest stay quiet beside it.
+.proto-cta-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+
+  a {
+    font-family: $font-sans;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--p-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--p-hairline);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+    &:hover,
+    &:focus {
+      color: var(--p-accent);
+      text-decoration-color: var(--p-accent);
+    }
+  }
+}
+
+body.dark .proto-cta-links a {
+  &:hover,
+  &:focus {
+    color: var(--p-accent-bright);
+    text-decoration-color: var(--p-accent-bright);
+  }
 }
 
 .proto-btn-primary,
@@ -2707,12 +2749,12 @@ body.joey-sheet-open {
 .proto-dossier-socials {
   display: flex;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
 
   a {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
     background: var(--p-wash);
     border: 1px solid var(--p-hairline);
@@ -3030,6 +3072,111 @@ body.dark {
 
   .portfolio-primary {
     font-size: 0.8rem;
+  }
+}
+
+// =============================================================================
+// P0 RESPONSIVE FIXES — nav squeeze and stacked dossier rows at lg,
+// stacked-hero card width below lg, compact mobile dossier. Below lg the
+// hero stacks, so cap the dossier card width instead of stretching it to
+// the container edge. The compact dossier below is the proto-dossier
+// counterpart of the legacy #profile compact hero at the top of this
+// file, which does not match the dossier markup.
+// =============================================================================
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar .navbar-nav .nav-link {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .navbar-brand-text {
+    font-size: 1.02rem;
+  }
+
+  // Dossier rows stack label-over-value instead of orphaning the last
+  // word of the value onto its own right-aligned line at this width.
+  .proto-dossier-rows li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+  }
+
+  .proto-dossier-rows .dv {
+    text-align: left;
+  }
+
+  // Role/org on one line, and the six 44px socials as a balanced 3×2
+  // grid rather than a greedy 5+1 wrap at this column width.
+  .proto-dossier-sub {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .proto-dossier-socials {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    justify-content: center;
+  }
+}
+
+// Keep the 44px dossier socials on one row below the xl container:
+// narrower card padding and a tighter gap reclaim the ~12px they need.
+@media (max-width: 1399.98px) {
+  .proto-dossier-card {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .proto-dossier-socials {
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .proto-dossier-card {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .proto-dossier-card {
+    padding: 1.05rem 1.2rem;
+  }
+
+  .proto-dossier-top {
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .proto-dossier-avatar {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0.5rem;
+  }
+
+  .proto-dossier-name {
+    font-size: 1.3rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .proto-dossier-rows {
+    margin-bottom: 0.8rem;
+
+    li {
+      padding: 0.3rem 0;
+    }
+  }
+
+  .wg-about {
+    padding-bottom: 3rem !important;
+  }
+
+  .proto-thesis-b {
+    margin-bottom: 0.65rem;
   }
 }
 

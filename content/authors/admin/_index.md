@@ -109,8 +109,10 @@ user_groups:
 
 <div class="proto-cta-row">
   <a href="/#expertise" class="proto-btn-primary">See Lifecycle Expertise</a>
-  <a href="/#media" class="proto-btn-outline">Podcast &amp; Talks</a>
-  <a href="/#publications" class="proto-btn-outline">Research &amp; Papers</a>
-  <a href="/#contact" class="proto-btn-outline">Get in Touch</a>
+  <span class="proto-cta-links">
+    <a href="/#media">Podcast &amp; Talks</a>
+    <a href="/#publications">Research &amp; Papers</a>
+    <a href="/#contact">Get in Touch</a>
+  </span>
 </div>
 
