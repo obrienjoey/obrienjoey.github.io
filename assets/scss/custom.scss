@@ -24,6 +24,14 @@ $font-display: 'Fraunces', Georgia, serif;
 $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 $font-mono: 'JetBrains Mono', monospace;
 
+// Type scale lock — Variant A "Strict-3" (prototype-type-scale.html).
+// All body/meta text uses exactly these three sizes; hierarchy below
+// the display tier is carried by weight, family and colour. Heading
+// sizes (Fraunces display tier) and icon-glyph sizes stay literal.
+$text-body: 1.05rem;    // paragraphs, leads, lists, reading body
+$text-small: 0.875rem;  // abstracts, descriptions, authors, buttons
+$text-meta: 0.8125rem;  // 13px floor: dates, labels, chips, captions
+
 :root {
   --p-accent: #{$accent};
   --p-accent-strong: #{$accent-strong};
@@ -82,7 +90,7 @@ body {
   color: #fff;
   font-family: $font-sans;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: $text-small;
   padding: 0.55rem 1rem;
   border-radius: 0 0 8px 8px;
   text-decoration: none;
@@ -173,7 +181,7 @@ p {
   .navbar-brand-mark {
     font-family: $font-sans;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: $text-meta;
     letter-spacing: 0.02em;
     color: #ffffff;
     width: 30px;
@@ -247,7 +255,7 @@ p {
         margin-bottom: 0.5rem;
       }
       h3 {
-        font-size: 1rem;
+        font-size: $text-body;
         color: $ink;
         font-weight: 500;
         margin-bottom: 0.25rem;
@@ -272,7 +280,7 @@ p {
   }
   
   .ul-interests li {
-    font-size: 0.95rem;
+    font-size: $text-small;
     padding: 0.25rem 0;
     list-style-type: square;
     color: $ink;
@@ -303,7 +311,7 @@ p {
       // Role and organization flow as one line: "Principal Consultant · LSEG"
       h3 {
         display: inline;
-        font-size: 0.8rem;
+        font-size: $text-meta;
 
         &::after {
           content: " \00B7  ";
@@ -342,7 +350,7 @@ p {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
-  font-size: 0.9rem;
+  font-size: $text-small;
 
   th {
     background: $wash;
@@ -422,7 +430,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
   p {
     color: $ink-soft; // theme default #b2b2b2 is ~2.4:1 on bone
-    font-size: 1.1rem;
+    font-size: $text-body;
   }
 }
 
@@ -527,7 +535,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   .btn {
     font-family: $font-sans;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: $text-small;
     padding: 0.6rem 1.25rem;
     border-radius: 8px;
     transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -654,7 +662,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .article-style {
-    font-size: 0.93rem;
+    font-size: $text-small;
     color: $ink;
     line-height: 1.62;
     margin-bottom: 0.75rem;
@@ -662,7 +670,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
   .stream-meta.article-metadata {
     font-family: $font-mono;
-    font-size: 0.76rem;
+    font-size: $text-meta;
     color: $ink-soft;
   }
 }
@@ -692,7 +700,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
     .badge-journal {
       font-family: $font-mono;
-      font-size: 0.72rem;
+      font-size: $text-meta;
       font-weight: 500;
       color: $ink;
       background: $wash;
@@ -705,7 +713,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
     .pub-year {
       font-family: $font-mono;
-      font-size: 0.76rem;
+      font-size: $text-meta;
       color: $ink-soft;
       font-weight: 600;
     }
@@ -730,7 +738,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .pub-authors {
-    font-size: 0.85rem;
+    font-size: $text-small;
     color: $ink;
     margin-bottom: 0.5rem;
     strong {
@@ -739,7 +747,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .pub-abstract {
-    font-size: 0.88rem;
+    font-size: $text-small;
     color: $ink-soft;
     line-height: 1.55;
     margin-bottom: 0.85rem;
@@ -754,7 +762,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
 // Media & Button Links (Play / Listen / Slides / Paper)
 .btn-links .btn {
-  font-size: 0.82rem !important;
+  font-size: $text-meta !important;
   border-radius: 6px !important;
   padding: 0.3rem 0.7rem !important;
   font-weight: 600 !important;
@@ -766,7 +774,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 // Modern Tag Pills — deliberately neutral; the accent is reserved for
 // links, the primary CTA, and the feature-card edge.
 .badge, .article-tags .badge, .btn-tag {
-  font-size: 0.78rem;
+  font-size: $text-meta;
   font-weight: 600;
   border-radius: 6px;
   padding: 0.25em 0.6em;
@@ -868,7 +876,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 }
 
 .media-main-subtitle {
-  font-size: 1.05rem;
+  font-size: $text-body;
   color: $ink-soft;
   margin-bottom: 1.75rem;
 }
@@ -913,7 +921,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     margin-bottom: 1.1rem;
 
     .spotlight-pill {
-      font-size: 0.72rem;
+      font-size: $text-meta;
       font-weight: 700;
       color: $accent-bright;
       background: rgba($accent-bright, 0.12);
@@ -924,7 +932,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       text-transform: uppercase;
     }
     .spotlight-series {
-      font-size: 0.75rem;
+      font-size: $text-meta;
       color: #94a3b8;
       font-family: $font-mono;
     }
@@ -992,7 +1000,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     display: flex;
     justify-content: space-between;
     font-family: $font-mono;
-    font-size: 0.64rem;
+    font-size: $text-meta;
     color: #94a3b8;
     margin-top: 0.35rem;
     letter-spacing: 0.04em;
@@ -1000,7 +1008,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .spotlight-summary {
-    font-size: 0.9rem;
+    font-size: $text-small;
     color: #cbd5e1;
     line-height: 1.6;
     margin-bottom: 1.1rem;
@@ -1011,7 +1019,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
     padding: 0.85rem 1rem;
-    font-size: 0.82rem;
+    font-size: $text-small;
     margin-bottom: 1rem;
     strong { color: $accent-bright; display: block; margin-bottom: 0.35rem; }
     ul { padding-left: 1.2rem; margin-bottom: 0; color: #94a3b8; }
@@ -1079,11 +1087,11 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
       .timeline-date {
         font-family: $font-mono;
-        font-size: 0.75rem;
+        font-size: $text-meta;
         color: $ink-soft;
       }
       .timeline-badge {
-        font-size: 0.65rem;
+        font-size: $text-meta;
         font-weight: 700;
         padding: 0.12rem 0.45rem;
         border-radius: 4px;
@@ -1100,7 +1108,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
         }
       }
       .timeline-loc {
-        font-size: 0.75rem;
+        font-size: $text-meta;
         color: $ink-soft-fixed; // $ink-faint is ~2:1 on bone — too light for content text
       }
     }
@@ -1121,7 +1129,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     }
 
     .timeline-desc {
-      font-size: 0.85rem;
+      font-size: $text-small;
       color: $ink-soft;
       line-height: 1.5;
       margin-bottom: 0.5rem;
@@ -1129,7 +1137,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
     .timeline-links {
       .timeline-link-btn {
-        font-size: 0.78rem;
+        font-size: $text-meta;
         font-weight: 600;
         color: $accent;
         margin-right: 0.75rem;
@@ -1263,7 +1271,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       margin-bottom: 0.85rem;
       .series-pill {
         font-family: $font-sans;
-        font-size: 0.76rem;
+        font-size: $text-meta;
         font-weight: 700;
         color: $accent;
         background: $accent-soft;
@@ -1299,7 +1307,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       align-items: center;
       gap: 0.6rem;
       font-family: $font-mono;
-      font-size: 0.8rem;
+      font-size: $text-meta;
       color: $ink-soft;
 
       .meta-dot {
@@ -1313,7 +1321,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
         .tech-tag-pill {
           font-family: $font-sans;
-          font-size: 0.72rem;
+          font-size: $text-meta;
           font-weight: 600;
           background: $wash;
           color: $ink;
@@ -1325,7 +1333,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .technical-body {
-    font-size: 1.05rem;
+    font-size: $text-body;
     line-height: 1.75;
     color: $ink-body;
 
@@ -1394,7 +1402,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
     .toc-header {
       font-family: $font-sans;
-      font-size: 0.92rem;
+      font-size: $text-small;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -1412,7 +1420,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
         li {
           margin-bottom: 0.5rem;
-          font-size: 0.88rem;
+          font-size: $text-small;
 
           a {
             color: $ink-soft;
@@ -1432,7 +1440,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
             border-left: 1px solid $hairline;
 
             li {
-              font-size: 0.82rem;
+              font-size: $text-meta;
               margin-bottom: 0.4rem;
             }
           }
@@ -1442,7 +1450,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
     .sidebar-action-box .back-to-top-link {
       font-family: $font-sans;
-      font-size: 0.8rem;
+      font-size: $text-meta;
       font-weight: 600;
       color: $accent;
       text-decoration: none;
@@ -1471,7 +1479,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       padding: 0.6rem 1rem;
       background: $paper;
       border-top: 1px solid $hairline;
-      font-size: 0.85rem;
+      font-size: $text-small;
       color: $ink-soft;
       font-style: italic;
       text-align: center;
@@ -1493,7 +1501,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
       code {
         font-family: $font-mono;
-        font-size: 0.88rem;
+        font-size: $text-small;
         line-height: 1.6;
         background: transparent !important;
         color: $ink-strong;
@@ -1512,7 +1520,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       border: 1px solid $ink-faint;
       color: $ink;
       font-family: $font-sans;
-      font-size: 0.72rem;
+      font-size: $text-meta;
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 6px;
@@ -1721,7 +1729,7 @@ body.dark {
   }
 
   .footer-tagline {
-    font-size: 0.88rem;
+    font-size: $text-small;
     color: #94a3b8;
     margin: 0;
   }
@@ -1740,7 +1748,7 @@ body.dark {
       color: #cbd5e1;
       border: none;
       font-family: $font-mono;
-      font-size: 0.74rem;
+      font-size: $text-meta;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1765,18 +1773,18 @@ body.dark {
     flex-wrap: wrap;
     gap: 1rem;
     padding-top: 1.75rem;
-    font-size: 0.82rem;
+    font-size: $text-meta;
     color: #94a3b8; // #64748b was ~3.7:1 on slate navy — under AA for small text
   }
 
   .footer-copyright {
     font-family: $font-mono;
-    font-size: 0.78rem;
+    font-size: $text-meta;
   }
 
   .back-to-top-btn {
     font-family: $font-sans;
-    font-size: 0.82rem;
+    font-size: $text-meta;
     font-weight: 600;
     color: #94a3b8;
     text-decoration: none;
@@ -1798,7 +1806,7 @@ body.dark {
 
 .badge-journal-on-dark {
   font-family: $font-sans;
-  font-size: 0.72rem;
+  font-size: $text-meta;
   font-weight: 700;
   color: $accent-bright;
   background: rgba($accent-bright, 0.12);
@@ -1848,7 +1856,7 @@ body.dark {
 
   .pub-year {
     font-family: $font-mono;
-    font-size: 0.75rem;
+    font-size: $text-meta;
     color: #94a3b8;
   }
 
@@ -1874,21 +1882,21 @@ body.dark {
   }
 
   .pub-authors {
-    font-size: 0.85rem;
+    font-size: $text-small;
     color: #cbd5e1;
     margin-bottom: 0.6rem;
     strong { color: #ffffff; }
   }
 
   .pub-abstract {
-    font-size: 0.9rem;
+    font-size: $text-small;
     color: #cbd5e1;
     line-height: 1.6;
     margin-bottom: 1rem;
   }
 
   .article-style {
-    font-size: 0.9rem;
+    font-size: $text-small;
     color: #cbd5e1;
     line-height: 1.6;
     margin-bottom: 0.75rem;
@@ -1896,7 +1904,7 @@ body.dark {
 
   .stream-meta.article-metadata {
     font-family: $font-mono;
-    font-size: 0.76rem;
+    font-size: $text-meta;
     color: #94a3b8;
 
     a {
@@ -2017,7 +2025,7 @@ body.dark {
 
   .pub-compact-year {
     font-family: $font-mono;
-    font-size: 0.75rem;
+    font-size: $text-meta;
     color: $ink-soft;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
@@ -2044,7 +2052,7 @@ body.dark {
 
   .pub-compact-journal {
     font-family: $font-mono;
-    font-size: 0.7rem;
+    font-size: $text-meta;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -2200,7 +2208,7 @@ body.dark {
     display: block;
     font-family: $font-mono;
     font-weight: 400;
-    font-size: 0.68rem;
+    font-size: $text-meta;
     color: $ink-soft-fixed;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -2213,7 +2221,7 @@ body.dark {
   min-width: 44px;
   min-height: 44px;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: $text-body;
   cursor: pointer;
 }
 .joey-sheet nav a {
@@ -2227,7 +2235,7 @@ body.dark {
   &:hover { background: $wash; }
   .n {
     font-family: $font-mono;
-    font-size: 0.7rem;
+    font-size: $text-meta;
     color: $accent;
     flex: none;
     width: 2ch;
@@ -2241,7 +2249,7 @@ body.dark {
   }
   .ss {
     font-family: $font-mono;
-    font-size: 0.68rem;
+    font-size: $text-meta;
     color: $ink-soft-fixed;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -2262,7 +2270,7 @@ body.dark {
     border-radius: 8px;
     color: $ink-strong;
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: $text-small;
     font-weight: 600;
   }
 }
@@ -2360,7 +2368,7 @@ body.joey-sheet-open {
     border-top: 1px solid $hairline;
     border-radius: 0;
     color: $ink-soft;
-    font-size: 0.85rem;
+    font-size: $text-small;
     line-height: 1.5;
     font-style: italic;
     text-align: center;
@@ -2436,7 +2444,7 @@ body.joey-sheet-open {
   // Deliberately not `.badge`: that class is `!important`-ed globally for tags.
   .portfolio-kind {
     font-family: $font-mono;
-    font-size: 0.7rem;
+    font-size: $text-meta;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -2450,7 +2458,7 @@ body.joey-sheet-open {
 
   .portfolio-year {
     font-family: $font-mono;
-    font-size: 0.75rem;
+    font-size: $text-meta;
     font-weight: 500;
     color: $ink-soft-fixed;
     font-variant-numeric: tabular-nums;
@@ -2482,7 +2490,7 @@ body.joey-sheet-open {
   }
 
   .portfolio-summary {
-    font-size: 0.88rem;
+    font-size: $text-small;
     line-height: 1.6;
     color: $ink-soft;
     margin-bottom: 1.1rem;
@@ -2500,7 +2508,7 @@ body.joey-sheet-open {
 
   .portfolio-primary {
     font-family: $font-sans;
-    font-size: 0.85rem;
+    font-size: $text-small;
     font-weight: 600;
     color: $accent;
     text-decoration: none;
@@ -2526,7 +2534,7 @@ body.joey-sheet-open {
 
     a {
       font-family: $font-mono;
-      font-size: 0.7rem;
+      font-size: $text-meta;
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -2605,7 +2613,7 @@ body.joey-sheet-open {
 
   a {
     font-family: $font-sans;
-    font-size: 0.92rem;
+    font-size: $text-small;
     font-weight: 600;
     color: var(--p-ink);
     text-decoration: underline;
@@ -2637,7 +2645,7 @@ body.dark .proto-cta-links a {
   padding: 0.62rem 1.25rem;
   border-radius: 8px;
   font-family: $font-sans;
-  font-size: 0.92rem;
+  font-size: $text-small;
   font-weight: 600;
   text-decoration: none !important;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -2709,7 +2717,7 @@ body.dark .proto-cta-links a {
 
 .proto-dossier-sub {
   font-family: $font-mono;
-  font-size: 0.74rem;
+  font-size: $text-meta;
   color: var(--p-ink-meta);
 }
 
@@ -2726,7 +2734,7 @@ body.dark .proto-cta-links a {
     padding: 0.42rem 0;
     border-bottom: 1px dashed var(--p-hairline);
     font-family: $font-mono;
-    font-size: 0.72rem;
+    font-size: $text-meta;
 
     &:last-child {
       border-bottom: none;
@@ -2791,7 +2799,7 @@ body.dark .proto-cta-links a {
 }
 
 .proto-lead-b {
-  font-size: 1.02rem;
+  font-size: $text-body;
   line-height: 1.7;
   color: var(--p-ink-body);
   margin-bottom: 1.25rem;
@@ -2824,7 +2832,7 @@ body.dark .proto-cta-links a {
   }
 
   p {
-    font-size: 0.84rem;
+    font-size: $text-small;
     line-height: 1.5;
     color: var(--p-ink-soft);
     margin: 0;
@@ -2833,7 +2841,7 @@ body.dark .proto-cta-links a {
 
 .proto-pillar-num {
   font-family: $font-mono;
-  font-size: 0.68rem;
+  font-size: $text-meta;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2866,7 +2874,7 @@ body.dark .proto-cta-links a {
 
 .proto-stage-kicker {
   font-family: $font-mono;
-  font-size: 0.68rem;
+  font-size: $text-meta;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2896,14 +2904,14 @@ body.dark .proto-cta-links a {
 .proto-stage-sub {
   strong {
     display: block;
-    font-size: 0.86rem;
+    font-size: $text-small;
     color: var(--p-ink-strong);
     margin-bottom: 0.2rem;
   }
 
   span {
     display: block;
-    font-size: 0.82rem;
+    font-size: $text-small;
     line-height: 1.45;
     color: var(--p-ink-soft);
   }
@@ -2923,7 +2931,7 @@ body.dark .proto-cta-links a {
 
   figcaption {
     font-family: $font-mono;
-    font-size: 0.62rem;
+    font-size: $text-meta;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--p-ink-soft);
@@ -3017,7 +3025,7 @@ body.dark {
 
 .home-portfolio-kicker {
   font-family: $font-mono;
-  font-size: 0.72rem;
+  font-size: $text-meta;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -3026,7 +3034,7 @@ body.dark {
 
 .home-portfolio-more {
   font-family: $font-mono;
-  font-size: 0.75rem;
+  font-size: $text-meta;
   font-weight: 600;
   color: var(--p-ink-meta);
   text-decoration: none;
@@ -3060,7 +3068,7 @@ body.dark {
   }
 
   .portfolio-summary {
-    font-size: 0.83rem;
+    font-size: $text-small;
     line-height: 1.5;
     margin-bottom: 0.85rem;
   }
@@ -3071,7 +3079,7 @@ body.dark {
   }
 
   .portfolio-primary {
-    font-size: 0.8rem;
+    font-size: $text-meta;
   }
 }
 
@@ -3094,7 +3102,7 @@ body.dark {
 }
 
 .contact-support {
-  font-size: 1.02rem;
+  font-size: $text-body;
   line-height: 1.7;
   color: var(--p-ink-body);
   margin: 0 0 1.6rem;
@@ -3107,7 +3115,7 @@ body.dark {
 }
 
 .contact-fineprint {
-  font-size: 0.9rem;
+  font-size: $text-small;
   color: var(--p-ink-soft);
   margin: 0;
 }
@@ -3128,14 +3136,18 @@ body.dark {
 // =============================================================================
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .navbar .navbar-nav .nav-link {
-    padding-left: 0.45rem;
-    padding-right: 0.45rem;
-    font-size: 0.92rem;
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    font-size: $text-meta;
     white-space: nowrap;
   }
 
+  .navbar-brand {
+    margin-right: 0.35rem;
+  }
+
   .navbar-brand-text {
-    font-size: 1.02rem;
+    font-size: 0.98rem;
   }
 
   // Dossier rows stack label-over-value instead of orphaning the last
@@ -3153,7 +3165,7 @@ body.dark {
   // Role/org on one line, and the six 44px socials as a balanced 3×2
   // grid rather than a greedy 5+1 wrap at this column width.
   .proto-dossier-sub {
-    font-size: 0.68rem;
+    font-size: $text-meta;
     white-space: nowrap;
   }
 
