@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+PROTOTYPE — throwaway, not production.
+Question: the Contact section is three bare links floating in a
+large empty two-column field (review #14). It never says what to
+contact about, and has no primary action. What should it be?
+
+The section frame (margin-index heading, ghost 06, sticky column)
+is held constant; only the right-hand content varies. Variants are
+switchable via ?variant=cur|a|b|c (default cur) with a floating
+bottom bar + arrow keys; ?dark=1 forces dark mode.
+
+  Current — theme contact widget as-is (baseline).
+  A Statement — one editorial sentence naming the topics, one
+    primary email button, secondary destinations as text links.
+    Cost if chosen: custom contact widget (or blank widget with
+    authored HTML, precedent: expertise.md / media widget).
+  B Ledger rows — one hairline row per topic (work / speaking /
+    research), each with its own prefilled mailto subject, plus a
+    social line. Cost: same authored-HTML route as A, no JS.
+  C Direct card — dossier-style card with a segmented topic toggle
+    (swaps the intro line + mailto subject), the address in mono
+    with a copy button, one primary CTA. Cost: A/B route plus a
+    small inline script in the widget partial (precedent: the
+    mobile-nav sheet script in navbar.html).
+
+Copy is draft — all names, addresses and links are the real ones
+from the site, the sentences are proposals. Palette/type tokens
+mirror assets/scss/custom.scss (light + dark).
+============================================================ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE — Contact section</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Fraunces:600,600i,700%7CInter:400,400i,500,600,600i,700,700i%7CJetBrains+Mono:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --accent: #b4232e; --accent-strong: #8e1a24; --accent-bright: #e05a66;
+    --paper: #f6f3ed; --card: #fffdf9; --wash: #f0eadd; --hairline: #e7e1d6;
+    --ink-strong: #262019; --ink-body: #3d3830; --ink: #4d4437; --ink-soft: #574d3e;
+    --navy: #0f172a; --navy-2: #1e293b; --ghost: #d5cab6;
+    --display: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  body.dark {
+    --accent: #e05a66; --paper: #0f172a; --card: #111e33; --wash: #1e293b;
+    --hairline: #273549; --ink-strong: #f8fafc; --ink-body: #cbd5e1;
+    --ink: #cbd5e1; --ink-soft: #94a3b8; --ghost: #334155;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: #ddd6c8; color: var(--ink-body);
+    font-family: var(--sans); min-height: 100vh;
+  }
+  body.dark { background: #070c16; }
+  .frame {
+    max-width: 1180px; margin: 1.5rem auto 6.5rem; background: var(--paper);
+    box-shadow: 0 18px 50px rgba(15,23,42,.22); border-radius: 4px; overflow: hidden;
+  }
+  .proto-nav {
+    background: rgba(15,23,42,.95); color: #e2e8f0; display: flex; align-items: center;
+    gap: 1.4rem; padding: .8rem 1.6rem; font-size: .92rem;
+  }
+  .proto-nav .brand { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #fff; letter-spacing: -.03em; }
+  .proto-nav .brand .dot { color: var(--accent-bright); }
+  .proto-nav .mark { border: 1px solid rgba(255,255,255,.22); border-radius: 6px; padding: .15rem .4rem; font-family: var(--sans); font-weight: 700; font-size: .78rem; }
+  .proto-nav a { color: #e2e8f0; text-decoration: none; }
+  .proto-nav a.active { color: var(--accent-bright); font-weight: 600; }
+  .proto-nav .spacer { flex: 1; }
+  .home-section { padding: 3.5rem 2rem 4rem; background-image: radial-gradient(rgba(38,32,25,.05) 1px, transparent 1px); background-size: 24px 24px; }
+  body.dark .home-section { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); }
+  .section-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; max-width: 1080px; margin: 0 auto; }
+  .section-heading .ghost {
+    display: block; font-family: var(--mono); font-size: 4.25rem; font-weight: 600;
+    line-height: .9; letter-spacing: -.04em; color: transparent;
+    -webkit-text-stroke: 1.5px var(--ghost); margin-bottom: 1.1rem;
+  }
+  .section-heading h2 { font-family: var(--display); font-size: 2.3rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; color: var(--ink-strong); margin: 0 0 .5rem; }
+  .section-heading p { color: var(--ink-soft); font-size: 1.1rem; margin: 0; }
+  .frame-note { max-width: 1080px; margin: 0 auto; padding: 0 2rem 2.25rem; font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
+  .frame-note::before { content: "Prototype frame — "; color: var(--accent); }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .5rem; background: var(--accent);
+    color: #fff; font-family: var(--sans); font-weight: 600; font-size: .95rem;
+    padding: .68rem 1.3rem; border-radius: 8px; border: 1px solid var(--accent);
+    text-decoration: none; transition: background-color .15s ease, border-color .15s ease;
+  }
+  .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  body.dark .btn-primary { color: #0f172a; }
+  body.dark .btn-primary:hover { background: #ea7d86; border-color: #ea7d86; }
+  .text-links { display: inline-flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: center; }
+  .text-links a {
+    color: var(--ink); font-weight: 600; font-size: .92rem; text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-color: var(--hairline);
+  }
+  .text-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  body.dark .text-links a:hover { color: var(--accent-bright); text-decoration-color: var(--accent-bright); }
+
+  /* ---- Current (baseline) ---- */
+  .cur-list { list-style: none; margin: 0; padding: 0; }
+  .cur-list li { display: flex; align-items: center; gap: 1.1rem; padding: .6rem 0; font-size: 1.05rem; }
+  .cur-list i { font-size: 1.9rem; color: var(--ink-strong); width: 2.2rem; text-align: center; }
+  .cur-list a { color: var(--accent); text-decoration: none; }
+  .cur-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---- Variant A: Statement ---- */
+  .v-a .statement {
+    font-family: var(--display); font-size: 2rem; font-weight: 600; letter-spacing: -.025em;
+    line-height: 1.22; color: var(--ink-strong); margin: 0 0 1rem; max-width: 34ch;
+  }
+  .v-a .support { font-size: 1.02rem; line-height: 1.7; color: var(--ink-body); margin: 0 0 1.6rem; max-width: 52ch; }
+  .v-a .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-bottom: 1.4rem; }
+  .v-a .fineprint { font-size: .88rem; color: var(--ink-soft); margin: 0; }
+
+  /* ---- Variant B: Ledger rows ---- */
+  .v-b .rows { list-style: none; margin: 0; padding: 0; }
+  .v-b .row {
+    display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .5rem 1.5rem;
+    padding: 1.05rem 0; border-bottom: 1px solid var(--hairline);
+  }
+  .v-b .row:first-child { padding-top: .2rem; }
+  .v-b .row h3 { font-family: var(--display); font-size: 1.18rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink-strong); margin: 0 0 .3rem; }
+  .v-b .row p { font-size: .95rem; line-height: 1.55; color: var(--ink-soft); margin: 0; max-width: 46ch; }
+  .v-b .row .act {
+    font-weight: 600; font-size: .92rem; color: var(--accent); text-decoration: none; white-space: nowrap;
+  }
+  .v-b .row .act:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
+  body.dark .v-b .row .act:hover { color: #ea7d86; }
+  .v-b .social-line { margin-top: 1.3rem; font-size: .92rem; color: var(--ink-soft); }
+  .v-b .social-line a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline); }
+  .v-b .social-line a:hover { color: var(--accent); }
+
+  /* ---- Variant C: Direct card ---- */
+  .v-c .direct-card {
+    background: var(--card); border: 1px solid var(--hairline); border-radius: 16px;
+    padding: 1.55rem; box-shadow: 0 6px 20px rgba(15,23,42,.05); max-width: 560px;
+  }
+  .v-c .seg {
+    display: inline-flex; border: 1px solid var(--hairline); border-radius: 9px;
+    overflow: hidden; background: var(--wash); margin-bottom: 1.1rem;
+  }
+  .v-c .seg button {
+    font-family: var(--sans); font-size: .88rem; font-weight: 600; color: var(--ink);
+    background: transparent; border: 0; padding: .55rem 1.05rem; cursor: pointer; min-height: 44px;
+  }
+  .v-c .seg button + button { border-left: 1px solid var(--hairline); }
+  .v-c .seg button[aria-selected="true"] { background: var(--accent); color: #fff; }
+  body.dark .v-c .seg button[aria-selected="true"] { color: #0f172a; }
+  .v-c .topic-note { font-size: 1rem; line-height: 1.65; color: var(--ink-body); margin: 0 0 1.2rem; min-height: 3.3em; }
+  .v-c .topic-note strong { color: var(--ink-strong); }
+  .v-c .addr-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1.25rem; }
+  .v-c .addr {
+    font-family: var(--mono); font-size: 1rem; color: var(--ink-strong); background: var(--wash);
+    border: 1px solid var(--hairline); border-radius: 8px; padding: .6rem .9rem;
+  }
+  .v-c .copy-btn {
+    font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--ink);
+    background: transparent; border: 1px solid var(--hairline); border-radius: 8px;
+    padding: .55rem .95rem; cursor: pointer; min-height: 44px;
+  }
+  .v-c .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  body.dark .v-c .copy-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+  .v-c .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+
+  /* ---- floating switcher ---- */
+  .switcher {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.1rem; z-index: 50;
+    display: flex; align-items: center; gap: .3rem; background: #0f172a; color: #e2e8f0;
+    border-radius: 999px; padding: .45rem .55rem; box-shadow: 0 12px 32px rgba(15,23,42,.35);
+    font-size: .85rem; max-width: calc(100vw - 1.5rem); flex-wrap: wrap; justify-content: center;
+  }
+  .switcher .tag { font-family: var(--mono); font-size: .72rem; color: #94a3b8; padding: 0 .4rem; }
+  .switcher button {
+    font-family: var(--sans); font-weight: 600; font-size: .85rem; color: #e2e8f0;
+    background: transparent; border: 0; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 36px;
+  }
+  .switcher button[aria-pressed="true"] { background: var(--accent-bright); color: #0f172a; }
+  .switcher .sep { width: 1px; height: 20px; background: #334155; margin: 0 .25rem; }
+
+  @media (max-width: 900px) {
+    .switcher {
+      left: .6rem; right: .6rem; transform: none; flex-wrap: nowrap;
+      overflow-x: auto; justify-content: flex-start; border-radius: 14px;
+    }
+    .switcher .tag { display: none; }
+    .switcher button { white-space: nowrap; font-size: .8rem; padding: .5rem .7rem; }
+    .frame { margin: .75rem .6rem 6.5rem; }
+    .proto-nav .links { display: none; }
+    .home-section { padding: 2.2rem 1.25rem 2.75rem; }
+    .section-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+    .section-heading .ghost { font-size: 3.2rem; margin-bottom: .6rem; }
+    .section-heading h2 { font-size: 2rem; }
+    .v-a .statement { font-size: 1.65rem; }
+    .v-b .row { grid-template-columns: 1fr; gap: .35rem; }
+    .v-b .row .act { justify-self: start; }
+    .v-c .direct-card { padding: 1.2rem; }
+    .v-c .seg { display: flex; width: 100%; }
+    .v-c .seg button { flex: 1; padding: .55rem .4rem; }
+    .v-c .addr { font-size: .92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <nav class="proto-nav" aria-label="Prototype navigation">
+    <span class="mark">JO<span style="color:var(--accent-bright)">.</span></span>
+    <span class="brand">Joey O'Brien<span class="dot">.</span></span>
+    <span class="links">
+      <a href="#">Home</a> &nbsp; <a href="#">Expertise</a> &nbsp; <a href="#">Publications</a> &nbsp;
+      <a href="#">Posts</a> &nbsp; <a href="#">Media &amp; Speaking</a> &nbsp; <a href="#">Portfolio</a> &nbsp;
+      <a href="#" class="active">Contact</a>
+    </span>
+    <span class="spacer"></span>
+    <i class="fas fa-search" aria-hidden="true"></i>
+  </nav>
+
+  <section class="home-section">
+    <div class="section-grid">
+      <div class="section-heading">
+        <span class="ghost" aria-hidden="true">06</span>
+        <h2>Contact</h2>
+        <p>Get in touch</p>
+      </div>
+
+      <div class="section-content">
+
+        <!-- Current baseline -->
+        <div data-variant-panel="cur" hidden>
+          <ul class="cur-list">
+            <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:obrienjoeyd@gmail.com">obrienjoeyd@gmail.com</a></li>
+            <li><i class="fab fa-x-twitter" aria-hidden="true"></i><a href="https://x.com/obrienj_">DM Me</a></li>
+            <li><i class="fab fa-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/joeyobrien/">Connect</a></li>
+          </ul>
+        </div>
+
+        <!-- Variant A: Statement -->
+        <div data-variant-panel="a" hidden>
+          <div class="v-a">
+            <h3 class="statement">A question on XVA validation, an ORE migration, or a speaking invitation?</h3>
+            <p class="support">Tell me about the model, the event, or the paper — a sentence or two is enough to start.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="mailto:obrienjoeyd@gmail.com"><i class="far fa-envelope" aria-hidden="true"></i> Email me</a>
+              <span class="text-links">
+                <a href="https://x.com/obrienj_">DM on X</a>
+                <a href="https://www.linkedin.com/in/joeyobrien/">Connect on LinkedIn</a>
+              </span>
+            </div>
+            <p class="fineprint">Speaking, podcast, and research enquiries are especially welcome by email.</p>
+          </div>
+        </div>
+
+        <!-- Variant B: Ledger rows -->
+        <div data-variant-panel="b" hidden>
+          <div class="v-b">
+            <ul class="rows">
+              <li class="row">
+                <div>
+                  <h3>Model validation and XVA</h3>
+                  <p>Counterparty credit risk, CVA and FVA, SS1/23, and reproducible challenger pricing.</p>
+                </div>
+                <a class="act" href="mailto:obrienjoeyd@gmail.com?subject=Model%20validation%20or%20XVA%20question">Email &#8594;</a>
+              </li>
+              <li class="row">
+                <div>
+                  <h3>ORE and risk engines</h3>
+                  <p>Open-source risk engine implementation, vendor replacement, and Python trade translation.</p>
+                </div>
+                <a class="act" href="mailto:obrienjoeyd@gmail.com?subject=ORE%20implementation%20question">Email &#8594;</a>
+              </li>
+              <li class="row">
+                <div>
+                  <h3>Speaking and podcast</h3>
+                  <p>Keynotes, panels, labs, and podcast conversations. Past appearances are listed in Media &amp; Speaking.</p>
+                </div>
+                <a class="act" href="mailto:obrienjoeyd@gmail.com?subject=Speaking%20or%20podcast%20enquiry">Email &#8594;</a>
+              </li>
+              <li class="row">
+                <div>
+                  <h3>Research</h3>
+                  <p>Applied probability and network science, and the data pipelines behind the papers.</p>
+                </div>
+                <a class="act" href="mailto:obrienjoeyd@gmail.com?subject=Research%20question">Email &#8594;</a>
+              </li>
+            </ul>
+            <p class="social-line">Prefer social?
+              <a href="https://x.com/obrienj_">DM on X</a> ·
+              <a href="https://www.linkedin.com/in/joeyobrien/">Connect on LinkedIn</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Variant C: Direct card -->
+        <div data-variant-panel="c" hidden>
+          <div class="v-c">
+            <div class="direct-card">
+              <div class="seg" role="tablist" aria-label="Reason for contacting">
+                <button type="button" role="tab" data-topic="work" aria-selected="true">Work</button>
+                <button type="button" role="tab" data-topic="speaking" aria-selected="false">Speaking</button>
+                <button type="button" role="tab" data-topic="research" aria-selected="false">Research</button>
+              </div>
+              <p class="topic-note" id="topicNote"><strong>Work.</strong> XVA and counterparty risk validation, model governance under SS1/23, and ORE implementations.</p>
+              <div class="addr-row">
+                <code class="addr" id="addrText">obrienjoeyd@gmail.com</code>
+                <button type="button" class="copy-btn" id="copyBtn">Copy address</button>
+              </div>
+              <div class="cta-row">
+                <a class="btn-primary" id="topicMail" href="mailto:obrienjoeyd@gmail.com?subject=Work%20question"><i class="far fa-envelope" aria-hidden="true"></i> <span id="topicMailLabel">Email about work</span></a>
+                <span class="text-links">
+                  <a href="https://x.com/obrienj_">DM on X</a>
+                  <a href="https://www.linkedin.com/in/joeyobrien/">Connect on LinkedIn</a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <p class="frame-note">section frame held constant across variants; only the right-hand content changes.</p>
+</div>
+
+<nav class="switcher" aria-label="Prototype variant switcher">
+  <span class="tag">CONTACT PROTOTYPE</span>
+  <button type="button" data-set-variant="cur">Current</button>
+  <button type="button" data-set-variant="a">A · Statement</button>
+  <button type="button" data-set-variant="b">B · Ledger rows</button>
+  <button type="button" data-set-variant="c">C · Direct card</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="darkToggle" aria-pressed="false">Dark</button>
+</nav>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var order = ["cur", "a", "b", "c"];
+  var current = params.get("variant");
+  if (order.indexOf(current) < 0) current = "cur";
+
+  function show(v) {
+    current = v;
+    document.querySelectorAll("[data-variant-panel]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-variant-panel") !== v;
+    });
+    document.querySelectorAll("[data-set-variant]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-variant") === v ? "true" : "false");
+    });
+    var url = new URL(location.href);
+    url.searchParams.set("variant", v);
+    history.replaceState(null, "", url);
+  }
+  document.querySelectorAll("[data-set-variant]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-set-variant")); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var i = order.indexOf(current);
+    var n = e.key === "ArrowRight" ? (i + 1) % order.length : (i + order.length - 1) % order.length;
+    show(order[n]);
+  });
+
+  var darkToggle = document.getElementById("darkToggle");
+  function setDark(on) {
+    document.body.classList.toggle("dark", on);
+    darkToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    darkToggle.textContent = on ? "Light" : "Dark";
+  }
+  darkToggle.addEventListener("click", function () { setDark(!document.body.classList.contains("dark")); });
+  if (params.get("dark") === "1") setDark(true);
+
+  /* Variant C interactions */
+  var topics = {
+    work: {
+      note: "<strong>Work.</strong> XVA and counterparty risk validation, model governance under SS1/23, and ORE implementations.",
+      subject: "Work question", label: "Email about work"
+    },
+    speaking: {
+      note: "<strong>Speaking.</strong> Keynotes, panels, labs, and podcast conversations — past appearances are in Media &amp; Speaking.",
+      subject: "Speaking or podcast enquiry", label: "Email about speaking"
+    },
+    research: {
+      note: "<strong>Research.</strong> Applied probability and network science, and reproducible pipelines behind the papers.",
+      subject: "Research question", label: "Email about research"
+    }
+  };
+  var note = document.getElementById("topicNote");
+  var mail = document.getElementById("topicMail");
+  var mailLabel = document.getElementById("topicMailLabel");
+  document.querySelectorAll(".v-c .seg button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".v-c .seg button").forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+      btn.setAttribute("aria-selected", "true");
+      var t = topics[btn.getAttribute("data-topic")];
+      note.innerHTML = t.note;
+      mail.href = "mailto:obrienjoeyd@gmail.com?subject=" + encodeURIComponent(t.subject);
+      mailLabel.textContent = t.label;
+    });
+  });
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function () {
+    var addr = "obrienjoeyd@gmail.com";
+    function done() {
+      copyBtn.textContent = "Copied";
+      setTimeout(function () { copyBtn.textContent = "Copy address"; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = addr; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done();
+    }
+  });
+
+  show(current);
+})();
+</script>
+</body>
+</html>
