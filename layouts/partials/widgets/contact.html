@@ -1,0 +1,30 @@
+{{ $ := .root }}
+{{ $page := .page }}
+
+{{/* Custom Contact widget — Variant A "Statement" (prototype-contact.html,
+     chosen over Ledger rows / Direct card). Shadows the theme contact
+     widget: instead of a bare link list, one statement sentence naming
+     the topics, one primary email action, everything else as text links.
+     Copy lives below; destinations come from params (email, contact_links). */}}
+<div class="row">
+  <div class="col-12 col-lg-4 section-heading">
+    <h1>{{ $page.Title | default "Contact" }}</h1>
+    <p>{{ $page.Params.subtitle | default "Get in touch" }}</p>
+  </div>
+  <div class="col-12 col-lg-8">
+    <p class="contact-statement">A question on XVA validation, an ORE migration, or a speaking invitation?</p>
+    <p class="contact-support">Tell me about the model, the event, or the paper — a sentence or two is enough to start.</p>
+    <div class="proto-cta-row contact-cta-row">
+      <a class="proto-btn-primary" href="mailto:{{ site.Params.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+      <span class="proto-cta-links">
+        {{ range site.Params.contact_links }}
+          {{ $label := .name }}
+          {{ if eq .icon "x-twitter" }}{{ $label = "DM on X" }}{{ end }}
+          {{ if eq .icon "linkedin" }}{{ $label = "Connect on LinkedIn" }}{{ end }}
+          <a href="{{ .link }}" target="_blank" rel="noopener">{{ $label }}</a>
+        {{ end }}
+      </span>
+    </div>
+    <p class="contact-fineprint">Speaking, podcast, and research enquiries are especially welcome by email.</p>
+  </div>
+</div>

@@ -3076,6 +3076,49 @@ body.dark {
 }
 
 // =============================================================================
+// CONTACT STATEMENT — Variant A winner from prototype-contact.html.
+// One editorial sentence naming the topics, one primary email action
+// (reuses .proto-btn-primary / .proto-cta-links from the hero), socials
+// as text links. Copy lives in layouts/partials/widgets/contact.html.
+// =============================================================================
+.contact-statement {
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--p-ink-strong);
+  margin: 0 0 1rem;
+  max-width: 34ch;
+}
+
+.contact-support {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--p-ink-body);
+  margin: 0 0 1.6rem;
+  max-width: 52ch;
+}
+
+.contact-cta-row {
+  margin-top: 0;
+  margin-bottom: 1.4rem;
+}
+
+.contact-fineprint {
+  font-size: 0.9rem;
+  color: var(--p-ink-soft);
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .contact-statement {
+    font-size: 1.65rem;
+  }
+}
+
+// =============================================================================
 // P0 RESPONSIVE FIXES — nav squeeze and stacked dossier rows at lg,
 // stacked-hero card width below lg, compact mobile dossier. Below lg the
 // hero stacks, so cap the dossier card width instead of stretching it to
