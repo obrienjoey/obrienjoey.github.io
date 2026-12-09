@@ -9,6 +9,7 @@ $accent-soft: #fbeef0;   // soft accent tint (was #f0fdfa)
 $paper: #f6f3ed;         // bone / ledger paper (was #f8fafc)
 $paper-card: #fffdf9;    // card surface (was #ffffff)
 $hairline: #e7e1d6;      // warm hairline (was #e2e8f0)
+$hairline-strong: #d8cfbf; // card hover border on bone (single source)
 
 // Warm Ink Text Scale (on bone) — replaces the cool slate greys on light surfaces.
 // Dark chrome (nav, footer, code panels, .dark overrides) keeps its slate on purpose.
@@ -49,6 +50,23 @@ $text-meta: 0.8125rem;  // 13px floor: dates, labels, chips, captions
   --p-ink-soft: #{$ink-soft};
   --p-ink-meta: #{$ink-soft-fixed};
   --p-ghost: #cfc3ae;
+  // Always-dark chrome surfaces (nav bar, footer, spotlight/feature
+  // cards): navy in BOTH modes, so these tokens are intentionally not
+  // overridden under body.dark. Dark-mode rules use the mode-aware
+  // --p-* tokens above; chrome rules use these. Values mirror the
+  // dark-mode --p-* values so a surface reads identically either way.
+  --p-chrome: #0f172a;
+  --p-chrome-lift: #111e33;
+  --p-chrome-2: #1e293b;
+  --p-chrome-2h: #24324d;
+  --p-chrome-3: #334155;
+  --p-chrome-4: #475569;
+  --p-chrome-5: #64748b;
+  --p-chrome-deep: #090e17;
+  --p-chrome-text: #94a3b8;
+  --p-chrome-bright: #cbd5e1;
+  --p-chrome-paper: #f8fafc;
+  --p-chrome-mist: #e2e8f0;
 }
 
 body.dark {
@@ -188,7 +206,7 @@ p {
     height: 30px;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.22);
-    background: linear-gradient(135deg, #1e293b, #0f172a);
+    background: linear-gradient(135deg, var(--p-chrome-2), var(--p-chrome));
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -288,7 +306,7 @@ p {
 }
 
 .dark .wg-about .ul-interests li {
-  color: #cbd5e1;
+  color: var(--p-ink-body);
 }
 
 // Compact mobile hero (Variant B from prototype/mobile-hero) — the stacked
@@ -335,13 +353,13 @@ p {
 }
 
 .dark .wg-about #profile .portrait {
-  border-color: #334155;
+  border-color: var(--p-ghost);
 }
 .dark .wg-about #profile .portrait-title h3 {
-  color: #94a3b8;
+  color: var(--p-ink-soft);
 }
 .dark .wg-about #profile .network-icon li a {
-  color: #94a3b8;
+  color: var(--p-ink-soft);
   &:hover { color: $accent-bright; }
 }
 
@@ -372,14 +390,14 @@ p {
 
 .dark .article-style table {
   th {
-    background: #1e293b;
-    border-bottom-color: #334155;
+    background: var(--p-wash);
+    border-bottom-color: var(--p-ghost);
   }
   td {
-    border-bottom-color: #334155;
+    border-bottom-color: var(--p-ghost);
   }
   tr:nth-child(even) td {
-    background: #0f172a;
+    background: var(--p-paper);
   }
 }
 
@@ -481,8 +499,8 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   #media .section-heading,
   #news .section-heading,
   #contact .section-heading {
-    h1 { color: #f8fafc; }
-    p { color: #94a3b8; }
+    h1 { color: var(--p-ink-strong); }
+    p { color: var(--p-ink-soft); }
   }
 
   #expertise .section-heading::before,
@@ -491,7 +509,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   #media .section-heading::before,
   #news .section-heading::before,
   #contact .section-heading::before {
-    -webkit-text-stroke-color: #334155;
+    -webkit-text-stroke-color: var(--p-ghost);
   }
 }
 
@@ -584,7 +602,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   &:focus {
     background: $accent-bright;
     border-color: $accent-bright;
-    color: #0f172a;
+    color: var(--p-paper);
   }
 }
 
@@ -597,7 +615,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     color: $accent-bright;
     &:hover,
     &:focus {
-      color: #ea7d86;
+      color: var(--p-accent-strong);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -617,12 +635,12 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
 .dark .hero-cta-group {
   .btn-outline-secondary {
-    color: #94a3b8;
-    border-color: #475569;
+    color: var(--p-ink-soft);
+    border-color: var(--p-chrome-4);
     &:hover {
-      background: #1e293b;
-      color: #f8fafc;
-      border-color: #64748b;
+      background: var(--p-wash);
+      color: var(--p-ink-strong);
+      border-color: var(--p-chrome-5);
     }
   }
 }
@@ -641,7 +659,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   transition: border-color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    border-color: #d8cfbf;
+    border-color: $hairline-strong;
   }
 
   .article-title {
@@ -689,7 +707,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   transition: border-color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    border-color: #d8cfbf;
+    border-color: $hairline-strong;
   }
 
   .pub-card-header {
@@ -793,59 +811,59 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 // Dark Mode Overrides for Cards & Publications
 .dark {
   .stream-item, .card-simple {
-    background: #0f172a;
-    border-color: #1e293b;
+    background: var(--p-paper);
+    border-color: var(--p-wash);
     &:hover {
-      border-color: #334155;
+      border-color: var(--p-ghost);
     }
     .article-title a {
-      color: #f8fafc;
+      color: var(--p-ink-strong);
       &:hover { color: $accent-bright; }
     }
     .article-style {
-      color: #94a3b8;
+      color: var(--p-ink-soft);
     }
     .stream-meta.article-metadata {
-      color: #94a3b8;
+      color: var(--p-ink-soft);
     }
   }
 
   .pub-list-item {
-    background: #0f172a;
-    border-color: #1e293b;
+    background: var(--p-paper);
+    border-color: var(--p-wash);
     border-left-color: $accent-bright;
     &:hover {
       border-color: rgba($accent-bright, 0.4);
     }
     .badge-journal {
-      background: #1e293b;
-      color: #cbd5e1;
-      border-color: #334155;
+      background: var(--p-wash);
+      color: var(--p-ink-body);
+      border-color: var(--p-ghost);
     }
     .pub-year {
-      color: #94a3b8;
+      color: var(--p-ink-soft);
     }
     .pub-title a {
-      color: #f8fafc;
+      color: var(--p-ink-strong);
       &:hover { color: $accent-bright; }
     }
     .pub-authors {
-      color: #94a3b8;
-      strong { color: #f8fafc; }
+      color: var(--p-ink-soft);
+      strong { color: var(--p-ink-strong); }
     }
     .pub-abstract {
-      color: #94a3b8;
+      color: var(--p-ink-soft);
     }
   }
 
   .badge, .article-tags .badge, .btn-tag {
-    background: #1e293b !important;
-    color: #cbd5e1 !important;
-    border-color: #334155 !important;
+    background: var(--p-wash) !important;
+    color: var(--p-ink-body) !important;
+    border-color: var(--p-ghost) !important;
     &:hover {
-      background: #24324d !important;
-      color: #f8fafc !important;
-      border-color: #475569 !important;
+      background: var(--p-chrome-2h) !important;
+      color: var(--p-ink-strong) !important;
+      border-color: var(--p-chrome-4) !important;
     }
   }
 
@@ -885,11 +903,11 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 // Featured Broadcast Spotlight Card
 // -----------------------------------------------------------------------------
 .spotlight-media-frame {
-  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(145deg, var(--p-chrome) 0%, var(--p-chrome-2) 100%);
   border-radius: 16px;
   padding: 1.75rem;
   color: #ffffff;
-  border: 1px solid #334155;
+  border: 1px solid var(--p-chrome-3);
   border-left: 3px solid $accent-bright;
   box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.4);
   margin-bottom: 2rem;
@@ -933,7 +951,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     }
     .spotlight-series {
       font-size: $text-meta;
-      color: #94a3b8;
+      color: var(--p-chrome-text);
       font-family: $font-mono;
     }
   }
@@ -1001,7 +1019,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     justify-content: space-between;
     font-family: $font-mono;
     font-size: $text-meta;
-    color: #94a3b8;
+    color: var(--p-chrome-text);
     margin-top: 0.35rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1009,7 +1027,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 
   .spotlight-summary {
     font-size: $text-small;
-    color: #cbd5e1;
+    color: var(--p-chrome-bright);
     line-height: 1.6;
     margin-bottom: 1.1rem;
   }
@@ -1022,7 +1040,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     font-size: $text-small;
     margin-bottom: 1rem;
     strong { color: $accent-bright; display: block; margin-bottom: 0.35rem; }
-    ul { padding-left: 1.2rem; margin-bottom: 0; color: #94a3b8; }
+    ul { padding-left: 1.2rem; margin-bottom: 0; color: var(--p-chrome-text); }
   }
 
   .spotlight-action .btn {
@@ -1152,29 +1170,29 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 // Dark Mode Overrides for Media & Speaking
 // -----------------------------------------------------------------------------
 .dark {
-  .media-main-title { color: #f8fafc; }
-  .media-main-subtitle { color: #94a3b8; }
+  .media-main-title { color: var(--p-ink-strong); }
+  .media-main-subtitle { color: var(--p-ink-soft); }
   .media-timeline-feed {
     .feed-heading {
-      color: #f8fafc;
+      color: var(--p-ink-strong);
 
       i { color: $accent-bright; }
     }
-    .timeline-items-list { border-color: #1e293b; }
+    .timeline-items-list { border-color: var(--p-wash); }
     .timeline-item {
       .timeline-marker {
-        background: #0f172a;
-        border-color: #475569;
+        background: var(--p-paper);
+        border-color: var(--p-chrome-4);
       }
-      .timeline-title a { color: #f8fafc; &:hover { color: $accent-bright; } }
-      .timeline-desc { color: #94a3b8; }
+      .timeline-title a { color: var(--p-ink-strong); &:hover { color: $accent-bright; } }
+      .timeline-desc { color: var(--p-ink-soft); }
       .timeline-links .timeline-link-btn { color: $accent-bright; &:hover { color: $accent-bright; } }
       .timeline-meta {
-        .timeline-date { color: #94a3b8; }
-        .timeline-loc { color: #94a3b8; }
+        .timeline-date { color: var(--p-ink-soft); }
+        .timeline-loc { color: var(--p-ink-soft); }
         .timeline-badge {
-          &.badge-pod { background: #1e293b; color: #cbd5e1; border-color: #334155; }
-          &.badge-pres { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+          &.badge-pod { background: var(--p-wash); color: var(--p-ink-body); border-color: var(--p-ghost); }
+          &.badge-pres { background: var(--p-wash); color: var(--p-ink-body); border-color: var(--p-ghost); }
         }
       }
     }
@@ -1202,13 +1220,13 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   background: $ink-soft;
 }
 .dark ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: var(--p-paper);
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--p-ghost);
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--p-chrome-4);
 }
 
 // Cohesive Text Selection
@@ -1543,45 +1561,45 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 // -----------------------------------------------------------------------------
 .dark .technical-article {
   .article-header-wrapper {
-    border-color: #1e293b;
+    border-color: var(--p-wash);
     .article-series-badge .series-pill {
       background: rgba($accent-bright, 0.12);
       color: $accent-bright;
       border-color: rgba($accent-bright, 0.3);
     }
-    .article-main-title { color: #f8fafc; }
-    .article-main-subtitle { color: #94a3b8; }
+    .article-main-title { color: var(--p-ink-strong); }
+    .article-main-subtitle { color: var(--p-ink-soft); }
     .article-meta-bar {
-      color: #94a3b8;
+      color: var(--p-ink-soft);
       .meta-tags-list .tech-tag-pill {
-        background: #1e293b;
-        color: #cbd5e1;
+        background: var(--p-wash);
+        color: var(--p-ink-body);
       }
     }
   }
 
   .article-featured-image-box {
-    border-color: #1e293b;
+    border-color: var(--p-wash);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     .article-img-caption {
-      background: #0f172a;
-      border-color: #1e293b;
-      color: #94a3b8;
+      background: var(--p-paper);
+      border-color: var(--p-wash);
+      color: var(--p-ink-soft);
     }
   }
 
   .code-block-wrapper {
     pre {
-      background: #0f172a !important;
-      border-color: #1e293b;
+      background: var(--p-paper) !important;
+      border-color: var(--p-wash);
       code {
-        color: #f8fafc;
+        color: var(--p-ink-strong);
       }
     }
     .code-copy-btn {
       background: rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.15);
-      color: #cbd5e1;
+      color: var(--p-ink-body);
       &:hover {
         background: rgba(255, 255, 255, 0.2);
         color: #ffffff;
@@ -1590,29 +1608,29 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .technical-body {
-    color: #cbd5e1;
-    h2, h3 { color: #f8fafc; border-color: #1e293b; }
-    strong { color: #f8fafc; }
+    color: var(--p-ink-body);
+    h2, h3 { color: var(--p-ink-strong); border-color: var(--p-wash); }
+    strong { color: var(--p-ink-strong); }
     blockquote {
-      background: #111e33;
+      background: var(--p-card);
       border-left-color: $accent-bright;
-      color: #cbd5e1;
+      color: var(--p-ink-body);
       h3, h4 { color: $accent-bright; }
     }
   }
 
   .sticky-toc-wrapper {
-    background: #0f172a;
-    border-color: #1e293b;
-    .toc-header { color: #f8fafc; border-color: #1e293b; }
+    background: var(--p-paper);
+    border-color: var(--p-wash);
+    .toc-header { color: var(--p-ink-strong); border-color: var(--p-wash); }
     .custom-toc ul li a {
-      color: #94a3b8;
+      color: var(--p-ink-soft);
       &:hover { color: $accent-bright; }
     }
-    .custom-toc ul li ul { border-color: #1e293b; }
+    .custom-toc ul li ul { border-color: var(--p-wash); }
     // The theme draws its TOC rule as #eee; on the navy card that is a bright
     // line, so take the site's dark hairline instead.
-    nav#TableOfContents { border-left-color: #1e293b; }
+    nav#TableOfContents { border-left-color: var(--p-wash); }
     .sidebar-action-box .back-to-top-link { color: $accent-bright; }
   }
 }
@@ -1628,9 +1646,9 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
 // Rather than fork the theme partial, the site re-points each of those
 // surfaces at the navy the chrome already uses.
 // =============================================================================
-$dark-page: #0f172a;   // the page itself — same navy as nav, footer, cards
-$dark-lift: #111e33;   // odd home sections, striped table rows, flat panels
-$dark-field: #1e293b;  // inputs and selects — a step up so fields read as fields
+$dark-page: var(--p-chrome);      // the page itself — same navy as nav, footer, cards
+$dark-lift: var(--p-chrome-lift); // odd home sections, striped table rows, flat panels
+$dark-field: var(--p-chrome-2);   // inputs and selects — a step up so fields read as fields
 
 body.dark {
   background-color: $dark-page;
@@ -1650,13 +1668,13 @@ body.dark {
   input,
   .form-control,
   .form-control:focus,
-  select { background-color: $dark-field; border-color: #334155; }
+  select { background-color: $dark-field; border-color: var(--p-ghost); }
 
   // List and taxonomy pages fall through to the theme's slate-grey headings —
   // the article and home layouts already set their own near-white.
   .universal-wrapper h1,
   .universal-wrapper h2,
-  .search-header h1 { color: #f8fafc; }
+  .search-header h1 { color: var(--p-ink-strong); }
 
   // Tables: the theme striped odd rows with a slate grey. Stripe them with the
   // section lift instead so the zebra stays inside the navy.
@@ -1666,9 +1684,9 @@ body.dark {
 
   // Publication cards and the pagination chips on the taxonomy pages. The chip
   // text needs the bright accent — oxblood on navy is ~2.4:1.
-  .card-simple { background-color: $dark-lift; border-color: #1e293b; }
+  .card-simple { background-color: $dark-lift; border-color: var(--p-wash); }
   .pagination li > a,
-  .pagination li > span { background-color: $dark-lift; border-color: #1e293b; color: $accent-bright; }
+  .pagination li > span { background-color: $dark-lift; border-color: var(--p-wash); color: $accent-bright; }
 }
 
 // =============================================================================
@@ -1676,10 +1694,10 @@ body.dark {
 // =============================================================================
 
 .custom-site-footer {
-  background: #0f172a;
-  color: #94a3b8;
+  background: var(--p-chrome);
+  color: var(--p-chrome-text);
   padding: 3rem 0 2.25rem 0;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--p-chrome-2);
   margin-top: 0;
 
   .footer-curve-rule {
@@ -1730,7 +1748,7 @@ body.dark {
 
   .footer-tagline {
     font-size: $text-small;
-    color: #94a3b8;
+    color: var(--p-chrome-text);
     margin: 0;
   }
 
@@ -1745,7 +1763,7 @@ body.dark {
       height: auto;
       border-radius: 0;
       background: transparent;
-      color: #cbd5e1;
+      color: var(--p-chrome-bright);
       border: none;
       font-family: $font-mono;
       font-size: $text-meta;
@@ -1774,7 +1792,7 @@ body.dark {
     gap: 1rem;
     padding-top: 1.75rem;
     font-size: $text-meta;
-    color: #94a3b8; // #64748b was ~3.7:1 on slate navy — under AA for small text
+    color: var(--p-chrome-text); // #64748b was ~3.7:1 on slate navy — under AA for small text
   }
 
   .footer-copyright {
@@ -1786,7 +1804,7 @@ body.dark {
     font-family: $font-sans;
     font-size: $text-meta;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--p-chrome-text);
     text-decoration: none;
     transition: color 0.2s ease;
     display: inline-flex;
@@ -1827,8 +1845,8 @@ body.dark {
 
 .pub-list-item.pub-feature,
 .stream-item.stream-feature {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  border: 1px solid #334155;
+  background: linear-gradient(135deg, var(--p-chrome) 0%, var(--p-chrome-2) 100%);
+  border: 1px solid var(--p-chrome-3);
   border-left: 3px solid $accent-bright;
   border-radius: 16px;
   overflow: hidden;
@@ -1857,7 +1875,7 @@ body.dark {
   .pub-year {
     font-family: $font-mono;
     font-size: $text-meta;
-    color: #94a3b8;
+    color: var(--p-chrome-text);
   }
 
   .pub-title {
@@ -1883,21 +1901,21 @@ body.dark {
 
   .pub-authors {
     font-size: $text-small;
-    color: #cbd5e1;
+    color: var(--p-chrome-bright);
     margin-bottom: 0.6rem;
     strong { color: #ffffff; }
   }
 
   .pub-abstract {
     font-size: $text-small;
-    color: #cbd5e1;
+    color: var(--p-chrome-bright);
     line-height: 1.6;
     margin-bottom: 1rem;
   }
 
   .article-style {
     font-size: $text-small;
-    color: #cbd5e1;
+    color: var(--p-chrome-bright);
     line-height: 1.6;
     margin-bottom: 0.75rem;
   }
@@ -1905,10 +1923,10 @@ body.dark {
   .stream-meta.article-metadata {
     font-family: $font-mono;
     font-size: $text-meta;
-    color: #94a3b8;
+    color: var(--p-chrome-text);
 
     a {
-      color: #cbd5e1;
+      color: var(--p-chrome-bright);
 
       &:hover,
       &:focus {
@@ -1942,7 +1960,7 @@ body.dark {
       margin: 0.85rem 0.85rem 0.85rem 0;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      background: #090e17;
+      background: var(--p-chrome-deep);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1979,7 +1997,7 @@ body.dark {
         margin: 0 1.25rem 1.25rem;
         border-radius: 10px;
         border: 1px solid rgba(255, 255, 255, 0.12);
-        background: #090e17;
+        background: var(--p-chrome-deep);
         height: auto;
         max-height: 220px;
         display: flex;
@@ -2103,22 +2121,22 @@ body.dark {
 .dark {
   .pub-list-item.pub-compact,
   .stream-item.stream-compact {
-    border-color: #1e293b;
+    border-color: var(--p-wash);
     background: transparent;
     &:hover { background: rgba(255, 255, 255, 0.04); }
-    .pub-compact-year { color: #94a3b8; }
-    .pub-compact-title a { color: #f8fafc; &:hover { color: $accent-bright; } }
+    .pub-compact-year { color: var(--p-ink-soft); }
+    .pub-compact-title a { color: var(--p-ink-strong); &:hover { color: $accent-bright; } }
     .pub-compact-journal {
-      background: #1e293b;
-      color: #cbd5e1;
-      border-color: #334155;
+      background: var(--p-wash);
+      color: var(--p-ink-body);
+      border-color: var(--p-ghost);
     }
   }
 
   .pub-list-item.pub-feature,
   .stream-item.stream-feature {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border-color: #1e293b;
+    background: linear-gradient(135deg, var(--p-paper) 0%, var(--p-wash) 100%);
+    border-color: var(--p-wash);
     border-left-color: $accent-bright;
   }
 }
@@ -2135,7 +2153,7 @@ body.dark {
 // Menu links: full #e2e8f0 instead of 70% white — AA on slate.
 .navbar .navbar-nav .nav-link,
 .navbar .nav-icons .nav-link {
-  color: #e2e8f0;
+  color: var(--p-chrome-mist);
 }
 
 // 44px minimum targets on toggler + icons.
@@ -2287,18 +2305,18 @@ body.joey-sheet-open {
   .navbar-toggler.joey-sheet-trigger { display: none; }
 }
 .dark {
-  .joey-sheet { background: #0f172a; border-color: #1e293b; }
-  .joey-sheet-head { border-color: #1e293b; }
-  .joey-sheet-title { color: #f8fafc; small { color: #94a3b8; } }
-  .joey-sheet-close { background: #1e293b; border-color: #334155; color: #f8fafc; }
+  .joey-sheet { background: var(--p-paper); border-color: var(--p-wash); }
+  .joey-sheet-head { border-color: var(--p-wash); }
+  .joey-sheet-title { color: var(--p-ink-strong); small { color: var(--p-ink-soft); } }
+  .joey-sheet-close { background: var(--p-wash); border-color: var(--p-ghost); color: var(--p-ink-strong); }
   .joey-sheet nav a {
-    border-color: #1e293b;
-    &:hover { background: #1e293b; }
+    border-color: var(--p-wash);
+    &:hover { background: var(--p-wash); }
     .n { color: $accent-bright; } // oxblood default is ~2.7:1 on navy
-    .tt { color: #f8fafc; }
-    .ss { color: #94a3b8; }
+    .tt { color: var(--p-ink-strong); }
+    .ss { color: var(--p-ink-soft); }
   }
-  .joey-sheet-foot a { border-color: #334155; color: #f8fafc; }
+  .joey-sheet-foot a { border-color: var(--p-ghost); color: var(--p-ink-strong); }
 }
 
 // =============================================================================
@@ -2389,15 +2407,15 @@ body.joey-sheet-open {
 .dark .pub {
   .featured-image-wrapper > div,
   .article-header:not(.featured-image-wrapper) {
-    background: #0f172a;
-    border-color: #1e293b;
+    background: var(--p-paper);
+    border-color: var(--p-wash);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   }
 
   .article-header-caption {
-    background: #0f172a;
-    border-color: #1e293b;
-    color: #94a3b8;
+    background: var(--p-paper);
+    border-color: var(--p-wash);
+    color: var(--p-ink-soft);
 
     a {
       color: $accent-bright;
@@ -2430,7 +2448,7 @@ body.joey-sheet-open {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    border-color: #d8cfbf;
+    border-color: $hairline-strong;
   }
 
   .portfolio-card-head {
@@ -2559,33 +2577,33 @@ body.joey-sheet-open {
 }
 
 .dark .portfolio-card {
-  background: #0f172a;
-  border-color: #1e293b;
+  background: var(--p-paper);
+  border-color: var(--p-wash);
 
   &:hover {
-    border-color: #334155;
+    border-color: var(--p-ghost);
   }
 
   .portfolio-kind {
-    background: #1e293b;
-    color: #cbd5e1;
-    border-color: #334155;
+    background: var(--p-wash);
+    color: var(--p-ink-body);
+    border-color: var(--p-ghost);
   }
-  .portfolio-year { color: #94a3b8; }
+  .portfolio-year { color: var(--p-ink-soft); }
   .portfolio-title a {
-    color: #f8fafc;
+    color: var(--p-ink-strong);
     &:hover,
     &:focus { color: $accent-bright; }
   }
-  .portfolio-summary { color: #94a3b8; }
-  .portfolio-actions { border-color: #1e293b; }
+  .portfolio-summary { color: var(--p-ink-soft); }
+  .portfolio-actions { border-color: var(--p-wash); }
   .portfolio-primary {
     color: $accent-bright;
     &:hover,
-    &:focus { color: #ea7d86; }
+    &:focus { color: var(--p-accent-strong); }
   }
   .portfolio-links a {
-    color: #94a3b8;
+    color: var(--p-ink-soft);
     &:hover,
     &:focus { color: $accent-bright; }
   }
@@ -2933,24 +2951,24 @@ body.dark {
   .proto-btn-primary {
     background: var(--p-accent-bright);
     border-color: var(--p-accent-bright);
-    color: #0f172a !important;
+    color: var(--p-paper) !important;
 
     &:hover,
     &:focus {
-      background: #ea7d86;
-      border-color: #ea7d86;
-      color: #0f172a !important;
+      background: var(--p-accent-strong);
+      border-color: var(--p-accent-strong);
+      color: var(--p-paper) !important;
     }
   }
 
   .proto-btn-outline {
-    border-color: #334155;
-    color: #f8fafc !important;
+    border-color: var(--p-ghost);
+    color: var(--p-ink-strong) !important;
 
     &:hover,
     &:focus {
-      background: #1e293b;
-      border-color: #475569;
+      background: var(--p-wash);
+      border-color: var(--p-chrome-4);
     }
   }
 
@@ -2969,7 +2987,7 @@ body.dark {
   }
 
   .home-portfolio-showcase {
-    border-top-color: #1e293b;
+    border-top-color: var(--p-wash);
   }
 
   .home-portfolio-kicker {
@@ -2977,7 +2995,7 @@ body.dark {
   }
 
   .home-portfolio-more {
-    color: #94a3b8;
+    color: var(--p-ink-soft);
 
     &:hover,
     &:focus {
