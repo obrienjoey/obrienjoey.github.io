@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+PROTOTYPE — throwaway, not production.
+Question: custom.scss declares 44 distinct font sizes (110 uses),
+39 of them <13px. The design skill locks body copy to at most 3
+sizes with nothing <13px above the fold. What should the locked
+scale be?
+
+One shared sample stack (hero/dossier, publications, media
+timeline, reading body, footer strip) rendered at CURRENT sizes
+(baseline, from production CSS), switchable via ?variant=
+cur|a|b|c (default cur), floating bar + arrow keys, ?dark=1.
+
+  A Strict-3    Body 1.05rem / Small .875rem / Meta .8125rem (13px floor)
+  B Two-step    Body 1rem / Small .875rem (meta merges into Small;
+                nothing under 14px, hierarchy carried by weight/colour)
+  C Harmonised-5 Snap today's sizes to the 5 nearest steps
+                (1.05 / 1.0 lead / .9375 abstract / .875 small / .8125 meta)
+                — preserves current hierarchy, kills micro-steps.
+
+Headings/display sizes are held constant (skill-exempt) so only the
+body/meta remapping is judged. Roles: .r-body .r-lead .r-small
+.r-abstract .r-meta — production implementation would tokenise
+exactly these roles. Chips/eyebrow removal is a separate later
+pass (review #9/#10); badges here only change size.
+============================================================ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE — Type scale lock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Fraunces:600,600i,700%7CInter:400,400i,500,600,600i,700,700i%7CJetBrains+Mono:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --accent: #b4232e; --accent-strong: #8e1a24; --accent-bright: #e05a66;
+    --paper: #f6f3ed; --card: #fffdf9; --wash: #f0eadd; --hairline: #e7e1d6;
+    --ink-strong: #262019; --ink-body: #3d3830; --ink: #4d4437; --ink-soft: #574d3e;
+    --navy: #0f172a; --navy-2: #1e293b;
+    --display: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  body.dark {
+    --accent: #e05a66; --paper: #0f172a; --card: #111e33; --wash: #1e293b;
+    --hairline: #273549; --ink-strong: #f8fafc; --ink-body: #cbd5e1;
+    --ink: #cbd5e1; --ink-soft: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ddd6c8; color: var(--ink-body); font-family: var(--sans); }
+  body.dark { background: #070c16; }
+  .frame { max-width: 1180px; margin: 1.5rem auto 7rem; background: var(--paper); box-shadow: 0 18px 50px rgba(15,23,42,.22); border-radius: 4px; overflow: hidden; }
+  .proto-nav { background: rgba(15,23,42,.95); color: #e2e8f0; display: flex; align-items: center; gap: 1.4rem; padding: .8rem 1.6rem; font-size: .92rem; }
+  .proto-nav .brand { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #fff; letter-spacing: -.03em; }
+  .proto-nav .brand .dot { color: var(--accent-bright); }
+  .proto-nav .mark { border: 1px solid rgba(255,255,255,.22); border-radius: 6px; padding: .15rem .4rem; font-weight: 700; font-size: .78rem; }
+  .proto-nav a { color: #e2e8f0; text-decoration: none; }
+  .proto-nav .spacer { flex: 1; }
+  .samples { padding: 2.75rem 3rem 1rem; max-width: 1080px; margin: 0 auto; }
+  .specimen {
+    font-family: var(--mono); font-size: .82rem; color: var(--ink-soft);
+    border: 1px dashed var(--hairline); border-radius: 10px; padding: .8rem 1.1rem; margin-bottom: 2.5rem;
+    background: var(--card);
+  }
+  .specimen b { color: var(--accent); }
+  .sample-label { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+  .sample { margin-bottom: 3rem; }
+  .sample:last-child { margin-bottom: 1.5rem; }
+
+  /* ===== role remapping (the whole point of the prototype) ===== */
+  body[data-variant="a"] .r-body, body[data-variant="a"] .r-lead { font-size: 1.05rem; }
+  body[data-variant="a"] .r-small, body[data-variant="a"] .r-abstract { font-size: .875rem; }
+  body[data-variant="a"] .r-meta { font-size: .8125rem; }
+  body[data-variant="b"] .r-body, body[data-variant="b"] .r-lead { font-size: 1rem; }
+  body[data-variant="b"] .r-small, body[data-variant="b"] .r-abstract, body[data-variant="b"] .r-meta { font-size: .875rem; }
+  body[data-variant="c"] .r-body { font-size: 1.05rem; }
+  body[data-variant="c"] .r-lead { font-size: 1rem; }
+  body[data-variant="c"] .r-small { font-size: .875rem; }
+  body[data-variant="c"] .r-abstract { font-size: .9375rem; }
+  body[data-variant="c"] .r-meta { font-size: .8125rem; }
+
+  /* ===== HR1 hero sample (current sizes) ===== */
+  .hero-grid { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: start; }
+  .dossier { background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; padding: 1.4rem; text-align: center; }
+  .dossier img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--hairline); margin-bottom: .7rem; }
+  .dossier .d-name { font-family: var(--display); font-size: 1.35rem; font-weight: 600; color: var(--ink-strong); margin: 0 0 .2rem; }
+  .dossier .d-sub { font-family: var(--mono); font-size: .74rem; color: var(--ink-soft); margin-bottom: 1rem; }
+  .dossier ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+  .dossier li { display: flex; justify-content: space-between; gap: .5rem; padding: .38rem 0; border-bottom: 1px dashed var(--hairline); font-family: var(--mono); font-size: .72rem; }
+  .dossier li:last-child { border-bottom: 0; }
+  .dossier .dk { color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+  .dossier .dv { color: var(--ink-strong); font-weight: 500; text-align: right; }
+  .hero-h { font-family: var(--display); font-size: 2.45rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; color: var(--ink-strong); margin: 0 0 .9rem; }
+  .hero-lead { font-size: 1.02rem; line-height: 1.7; color: var(--ink-body); margin: 0 0 1.25rem; max-width: 58ch; }
+  .pillar { background: var(--card); border: 1px solid var(--hairline); border-top: 3px solid var(--accent); border-radius: 12px; padding: 1rem 1.05rem; max-width: 300px; }
+  .pillar .p-num { font-family: var(--mono); font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: .35rem; }
+  body.dark .pillar .p-num { color: var(--accent-bright); }
+  .pillar h3 { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--ink-strong); margin: 0 0 .35rem; }
+  .pillar p { font-size: .84rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+
+  /* ===== publications sample ===== */
+  .pub-feature { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid #334155; border-left: 3px solid var(--accent-bright); border-radius: 16px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem; }
+  .pub-feature .pf-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem; }
+  .badge-journal { font-family: var(--mono); font-size: .72rem; font-weight: 500; color: var(--accent-bright); background: rgba(224,90,102,.12); border: 1px solid rgba(224,90,102,.3); padding: .2rem .55rem; border-radius: 5px; text-transform: uppercase; letter-spacing: .04em; }
+  .pub-year { font-family: var(--mono); font-size: .76rem; font-weight: 600; color: #94a3b8; }
+  .pub-feature h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; color: #fff; margin: 0 0 .45rem; }
+  .pub-authors { font-size: .85rem; color: #cbd5e1; margin-bottom: .5rem; }
+  .pub-authors strong { color: #fff; }
+  .pub-abstract { font-size: .9rem; color: #cbd5e1; line-height: 1.6; margin: 0 0 .9rem; max-width: 62ch; }
+  .btn-links a { font-size: .82rem; font-weight: 600; color: var(--accent-bright); border: 1px solid rgba(224,90,102,.45); border-radius: 6px; padding: .3rem .7rem; text-decoration: none; display: inline-block; }
+  .compact { display: flex; align-items: baseline; gap: 1rem; padding: .7rem .25rem; border-bottom: 1px solid var(--hairline); }
+  .compact .c-year { font-family: var(--mono); font-size: .75rem; color: var(--ink-soft); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .compact .c-title { font-family: var(--display); font-size: .98rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink-strong); flex: 1; margin: 0; }
+  .compact .c-journal { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); background: var(--wash); border: 1px solid var(--hairline); padding: .1rem .5rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+
+  /* ===== media timeline sample ===== */
+  .timeline { position: relative; border-left: 2px solid var(--hairline); padding-left: 1.35rem; margin-left: .4rem; }
+  .t-item { position: relative; margin-bottom: 1.4rem; }
+  .t-item:last-child { margin-bottom: .3rem; }
+  .t-marker { position: absolute; left: -1.78rem; top: .25rem; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid #b9ac96; }
+  .t-meta { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .35rem; }
+  .t-date { font-family: var(--mono); font-size: .75rem; color: var(--ink-soft); }
+  .t-badge { font-size: .65rem; font-weight: 700; padding: .12rem .45rem; border-radius: 4px; letter-spacing: .04em; background: var(--wash); color: var(--ink); border: 1px solid var(--hairline); }
+  .t-loc { font-size: .75rem; color: var(--ink-soft); }
+  .t-title { font-family: var(--display); font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink-strong); margin: 0 0 .3rem; }
+  .t-desc { font-size: .85rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 .5rem; max-width: 58ch; }
+  .t-link { font-size: .78rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+  body.dark .t-link { color: var(--accent-bright); }
+
+  /* ===== reading sample ===== */
+  .reading p { font-size: 1.05rem; line-height: 1.75; color: var(--ink-body); margin: 0 0 1.2rem; max-width: 65ch; }
+  .reading blockquote { background: var(--paper); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1rem 1.4rem; margin: 0 0 1.2rem; }
+  .reading blockquote p { margin: 0; }
+  .reading table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 1.2rem; max-width: 65ch; }
+  .reading th { background: var(--wash); font-weight: 600; text-align: left; padding: .65rem 1rem; border-bottom: 2px solid var(--hairline); color: var(--ink-strong); }
+  .reading td { padding: .55rem 1rem; border-bottom: 1px solid var(--hairline); color: var(--ink-body); }
+  .reading pre { background: var(--paper); border: 1px solid var(--hairline); border-radius: 10px; padding: 1.1rem 1.25rem; margin: 0; max-width: 65ch; overflow-x: auto; }
+  .reading code { font-family: var(--mono); font-size: .88rem; line-height: 1.6; color: var(--ink-strong); }
+  .reading .cap { font-size: .85rem; font-style: italic; color: var(--ink-soft); text-align: center; margin-top: .5rem; }
+
+  /* ===== footer sample ===== */
+  .foot { background: #0f172a; color: #94a3b8; padding: 1.6rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .foot .f-logo { font-family: var(--display); font-size: 1.35rem; font-weight: 600; color: #fff; }
+  .foot .f-logo .dot { color: var(--accent-bright); }
+  .foot .f-tag { font-size: .88rem; margin: .25rem 0 0; }
+  .foot .f-social { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: #cbd5e1; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .foot .f-copy { font-family: var(--mono); font-size: .78rem; width: 100%; }
+
+  .frame-note { max-width: 1080px; margin: 0 auto; padding: 0 3rem 2.25rem; font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
+  .frame-note::before { content: "Prototype — "; color: var(--accent); }
+
+  .switcher {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.1rem; z-index: 50;
+    display: flex; align-items: center; gap: .3rem; background: #0f172a; color: #e2e8f0;
+    border-radius: 999px; padding: .45rem .55rem; box-shadow: 0 12px 32px rgba(15,23,42,.35);
+    font-size: .85rem; max-width: calc(100vw - 1.5rem); flex-wrap: nowrap; overflow-x: auto;
+  }
+  .switcher .tag { font-family: var(--mono); font-size: .72rem; color: #94a3b8; padding: 0 .4rem; white-space: nowrap; }
+  .switcher button { font-family: var(--sans); font-weight: 600; font-size: .85rem; color: #e2e8f0; background: transparent; border: 0; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 36px; white-space: nowrap; }
+  .switcher button[aria-pressed="true"] { background: var(--accent-bright); color: #0f172a; }
+  .switcher .sep { width: 1px; height: 20px; background: #334155; margin: 0 .25rem; flex: none; }
+
+  @media (max-width: 900px) {
+    .frame { margin: .75rem .6rem 7rem; }
+    .proto-nav .links { display: none; }
+    .samples { padding: 1.8rem 1.25rem .5rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero-h { font-size: 1.9rem; }
+    .pillar { max-width: none; }
+    .foot { padding: 1.4rem 1.25rem; }
+    .frame-note { padding: 0 1.25rem 1.75rem; }
+    .switcher { left: .6rem; right: .6rem; transform: none; border-radius: 14px; }
+    .switcher .tag { display: none; }
+    .switcher button { font-size: .8rem; padding: .5rem .7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body data-variant="cur">
+<div class="frame">
+  <nav class="proto-nav" aria-label="Prototype navigation">
+    <span class="mark">JO<span style="color:var(--accent-bright)">.</span></span>
+    <span class="brand">Joey O'Brien<span class="dot">.</span></span>
+    <span class="links"><a href="#">Home</a> &nbsp; <a href="#">Expertise</a> &nbsp; <a href="#">Publications</a> &nbsp; <a href="#">Posts</a> &nbsp; <a href="#">Media &amp; Speaking</a> &nbsp; <a href="#">Portfolio</a> &nbsp; <a href="#">Contact</a></span>
+    <span class="spacer"></span><i class="fas fa-search" aria-hidden="true"></i>
+  </nav>
+
+  <div class="samples">
+    <p class="specimen" id="specimen"><b>Current</b> — production sizes as-is (44 distinct sizes site-wide in custom.scss; samples show the real per-component values).</p>
+
+    <!-- HERO -->
+    <p class="sample-label">Sample — Hero / dossier</p>
+    <div class="sample hero-grid">
+      <div class="dossier">
+        <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+        <p class="d-name">Joey O'Brien</p>
+        <p class="d-sub r-meta">Principal Consultant · LSEG</p>
+        <ul>
+          <li><span class="dk r-meta">Division</span><span class="dv r-meta">Quant Services</span></li>
+          <li><span class="dk r-meta">Doctorate</span><span class="dv r-meta">Applied Math, UL</span></li>
+          <li><span class="dk r-meta">Focus</span><span class="dv r-meta">XVA · CCR · SS1/23</span></li>
+          <li><span class="dk r-meta">Stack</span><span class="dv r-meta">Python · C++ · R · ORE</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="hero-h">Quantitative risk modelling, open-source pricing engines, and complex data.</h2>
+        <p class="hero-lead r-lead">I partner with investment banks, hedge funds, and risk technology teams at LSEG to validate counterparty credit risk and XVA models. Away from client engagements, I write practical notes on ORE workflows and publish research rooted in applied probability and network science.</p>
+        <div class="pillar">
+          <p class="p-num r-meta">Pillar I</p>
+          <h3>Quant Finance &amp; XVA</h3>
+          <p class="r-small">CVA, FVA, PFE, and SIMM validation built around reproducible challenger pricing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICATIONS -->
+    <p class="sample-label">Sample — Publications</p>
+    <div class="sample">
+      <div class="pub-feature">
+        <div class="pf-head">
+          <span class="badge-journal r-meta">LSEG</span>
+          <span class="pub-year r-meta">2024</span>
+        </div>
+        <h3>Backtesting Future Risk Factors Case Study</h3>
+        <p class="pub-authors r-small"><strong>Joseph D O'Brien</strong></p>
+        <p class="pub-abstract r-abstract">This case study focuses on backtesting methodologies for Future Risk Factors within derivative exposure models, validating Simulated Exposure profiles against actual historical market realizations to meet regulatory expectations.</p>
+        <p class="btn-links" style="margin:0"><a class="r-meta" href="#">Source Document</a></p>
+      </div>
+      <div class="compact">
+        <span class="c-year r-meta">2024</span>
+        <p class="c-title">Persistence of chimera states and the challenge for synchronization in real-world networks</p>
+        <span class="c-journal r-meta">Eur. Phys. J. B</span>
+      </div>
+      <div class="compact">
+        <span class="c-year r-meta">2021</span>
+        <p class="c-title">Calibrating COVID-19 models with time-varying effective contact rates</p>
+        <span class="c-journal r-meta">Phil. Trans. R. Soc. A</span>
+      </div>
+      <div class="compact">
+        <span class="c-year r-meta">2020</span>
+        <p class="c-title">A generalization of the classical Kelly betting formula to the case of temporal correlation</p>
+        <span class="c-journal r-meta">IEEE Control Syst. Lett.</span>
+      </div>
+    </div>
+
+    <!-- MEDIA TIMELINE -->
+    <p class="sample-label">Sample — Media timeline</p>
+    <div class="sample timeline">
+      <div class="t-item">
+        <span class="t-marker" aria-hidden="true"></span>
+        <p class="t-meta" style="margin-top:0">
+          <span class="t-date r-meta">Nov 2026</span>
+          <span class="t-badge r-meta">PANEL</span>
+          <span class="t-loc r-meta"><i class="fas fa-map-pin" aria-hidden="true"></i> Frankfurt, Germany</span>
+        </p>
+        <h3 class="t-title">Panel: Experiences with AI in the Context of QuantLib and ORE</h3>
+        <p class="t-desc r-small">Joined Luigi Ballabio (Co-Founder, QuantLib), Peter Caspers (Quantitative Dev Lead, LSEG), and moderator Roland Lichters on the panel.</p>
+        <a class="t-link r-meta" href="#">Event Info</a>
+      </div>
+      <div class="t-item">
+        <span class="t-marker" aria-hidden="true"></span>
+        <p class="t-meta" style="margin-top:0">
+          <span class="t-date r-meta">Jul 2026</span>
+          <span class="t-badge r-meta">PODCAST</span>
+          <span class="t-loc r-meta"><i class="fas fa-map-pin" aria-hidden="true"></i> Online</span>
+        </p>
+        <h3 class="t-title">LSEG Ahead of the Curve Podcast: Agentic AI in Quantitative Risk Management</h3>
+        <p class="t-desc r-small">Discussing the real-world impact and future of Agentic AI in quantitative risk management alongside Xabier Anduaga and Stuart Smith.</p>
+        <a class="t-link r-meta" href="#">Listen &amp; Watch</a>
+      </div>
+    </div>
+
+    <!-- READING -->
+    <p class="sample-label">Sample — Reading (post body)</p>
+    <div class="sample reading">
+      <p class="r-body">Historical simulation turns a set of past market moves into a VaR number: take a window of scenarios, reprice the portfolio under each one, and read off a quantile. The method is transparent enough to check by hand — which is exactly what makes it useful as a challenger to a vendor analytic.</p>
+      <blockquote><p class="r-body">One window repriced by hand, checked against ORE, then sanity-checked against the handbook.</p></blockquote>
+      <table class="r-abstract">
+        <tr><th>Scenario</th><th>PV change</th><th>Weight</th></tr>
+        <tr><td>2022-09-23</td><td>-1,240,882</td><td>1/250</td></tr>
+        <tr><td>2020-03-16</td><td>-3,105,417</td><td>1/250</td></tr>
+      </table>
+      <pre><code class="r-small">con = ore.Conundrum()
+con.load_trades("trades.xml")</code></pre>
+      <p class="cap r-small">Figure 1. Scenario window repriced in ORE.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div>
+      <span class="f-logo">Joey O'Brien<span class="dot">.</span></span>
+      <p class="f-tag r-small">Principal Consultant in Quantitative Risk • LSEG • PhD in Applied Mathematics</p>
+    </div>
+    <div class="f-social"><span class="r-meta">LinkedIn</span><span class="r-meta">GitHub</span><span class="r-meta">Scholar</span><span class="r-meta">ORCID</span><span class="r-meta">Email</span></div>
+    <p class="f-copy r-meta">© 2026 Joseph D. O'Brien, PhD. All rights reserved.</p>
+  </footer>
+  <p class="frame-note">one sample stack, four size remappings; headings held constant.</p>
+</div>
+
+<nav class="switcher" aria-label="Prototype variant switcher">
+  <span class="tag">TYPE SCALE PROTOTYPE</span>
+  <button type="button" data-set-variant="cur">Current</button>
+  <button type="button" data-set-variant="a">A · Strict-3</button>
+  <button type="button" data-set-variant="b">B · Two-step</button>
+  <button type="button" data-set-variant="c">C · Harmonised-5</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="darkToggle" aria-pressed="false">Dark</button>
+</nav>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var order = ["cur", "a", "b", "c"];
+  var specs = {
+    cur: "<b>Current</b> — production sizes as-is (44 distinct sizes site-wide in custom.scss; samples show the real per-component values).",
+    a: "<b>A · Strict-3</b> — Body/Lead 1.05rem (17px) · Small/Abstract .875rem (14px) · Meta .8125rem (13px floor). Skill-literal lock.",
+    b: "<b>B · Two-step</b> — Body/Lead 1rem (16px) · everything else .875rem (14px). Meta merges into Small; hierarchy by weight + colour only.",
+    c: "<b>C · Harmonised-5</b> — Body 1.05 / Lead 1.0 / Abstract .9375 / Small .875 / Meta .8125. Snaps today's sizes to nearest steps; preserves hierarchy."
+  };
+  var current = params.get("variant");
+  if (order.indexOf(current) < 0) current = "cur";
+  var specimen = document.getElementById("specimen");
+  function show(v) {
+    current = v;
+    document.body.setAttribute("data-variant", v);
+    specimen.innerHTML = specs[v];
+    document.querySelectorAll("[data-set-variant]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-variant") === v ? "true" : "false");
+    });
+    var url = new URL(location.href);
+    url.searchParams.set("variant", v);
+    history.replaceState(null, "", url);
+  }
+  document.querySelectorAll("[data-set-variant]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-set-variant")); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var i = order.indexOf(current);
+    show(order[e.key === "ArrowRight" ? (i + 1) % order.length : (i + order.length - 1) % order.length]);
+  });
+  var darkToggle = document.getElementById("darkToggle");
+  function setDark(on) {
+    document.body.classList.toggle("dark", on);
+    darkToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    darkToggle.textContent = on ? "Light" : "Dark";
+  }
+  darkToggle.addEventListener("click", function () { setDark(!document.body.classList.contains("dark")); });
+  if (params.get("dark") === "1") setDark(true);
+  show(current);
+})();
+</script>
+</body>
+</html>
