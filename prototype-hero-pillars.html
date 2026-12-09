@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+PROTOTYPE — throwaway, not production.
+Question: the hero's three "Pillar" cards restate the Expertise
+"Stages" below them, the lead paragraph runs ~42 words, and the
+card row pushes the CTAs down (on mobile, below the fold). What
+should the hero say instead? (Review step 2 / item #11.)
+
+Variants switchable via ?variant=cur|a|b|c (default cur), floating
+bottom bar + arrow keys; ?dark=1 forces dark mode. Dossier facts,
+socials and links are the real ones; lead sentences are drafts.
+
+  Current — dossier + thesis + 42-word lead + 3 pillar cards + CTA row.
+  A Deletion — pillar cards removed, lead trimmed to 23 words,
+    headline scaled up (2.9rem) to hold the column. AI/research
+    mentions leave the hero (dossier stack row still implies them).
+    Cost: content edit in authors/admin/_index.md + one CSS size.
+  B Typographic strip — cards and roman numerals removed; the
+    three topics become one borderless 3-column strip under a
+    22-word lead (keeps the AI mention). Cost: content edit +
+    small strip CSS; no layout restructure.
+  C Monumental — thesis headline full-width at display size,
+    dossier demoted to a horizontal bar (avatar, name/role, facts,
+    socials), 22-word lead, one CTA row. Skill §2 hero pattern;
+    revisits the earlier dossier decision. Cost: about-widget
+    restructure (superuser branch) + CSS — largest of the three.
+
+Below the fold (unchanged in all variants): Expertise Stages I–III
+cover calibration/pricing, XVA engine, and validation governance.
+============================================================ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE — Hero pillars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Fraunces:600,600i,700%7CInter:400,400i,500,600,600i,700,700i%7CJetBrains+Mono:400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --accent: #b4232e; --accent-strong: #8e1a24; --accent-bright: #e05a66;
+    --paper: #f6f3ed; --card: #fffdf9; --wash: #f0eadd; --hairline: #e7e1d6;
+    --ink-strong: #262019; --ink-body: #3d3830; --ink: #4d4437; --ink-soft: #574d3e;
+    --display: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  body.dark {
+    --accent: #e05a66; --paper: #0f172a; --card: #111e33; --wash: #1e293b;
+    --hairline: #273549; --ink-strong: #f8fafc; --ink-body: #cbd5e1;
+    --ink: #cbd5e1; --ink-soft: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #ddd6c8; color: var(--ink-body); font-family: var(--sans); min-height: 100vh; }
+  body.dark { background: #070c16; }
+  .frame { max-width: 1240px; margin: 1.5rem auto 7rem; background: var(--paper); box-shadow: 0 18px 50px rgba(15,23,42,.22); border-radius: 4px; overflow: hidden; }
+  .proto-nav { background: rgba(15,23,42,.95); color: #e2e8f0; display: flex; align-items: center; gap: 1.4rem; padding: .8rem 1.6rem; font-size: .92rem; }
+  .proto-nav .brand { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #fff; letter-spacing: -.03em; }
+  .proto-nav .brand .dot { color: var(--accent-bright); }
+  .proto-nav .mark { border: 1px solid rgba(255,255,255,.22); border-radius: 6px; padding: .15rem .4rem; font-weight: 700; font-size: .78rem; }
+  .proto-nav a { color: #e2e8f0; text-decoration: none; }
+  .proto-nav a.active { color: var(--accent-bright); font-weight: 600; }
+  .proto-nav .spacer { flex: 1; }
+  .home-section { padding: 2.75rem 3rem 3.25rem; background-image: radial-gradient(rgba(38,32,25,.05) 1px, transparent 1px); background-size: 24px 24px; }
+  body.dark .home-section { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); }
+  .container { max-width: 1140px; margin: 0 auto; }
+
+  /* ===== shared dossier (cur/a/b: left column) ===== */
+  .hero-grid { display: grid; grid-template-columns: 340px 1fr; gap: 2.75rem; align-items: start; }
+  .dossier { background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; padding: 1.55rem; text-align: center; box-shadow: 0 6px 20px rgba(15,23,42,.04); }
+  .dossier img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--hairline); margin-bottom: .85rem; }
+  .dossier .d-name { font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; color: var(--ink-strong); margin: 0 0 .25rem; }
+  .dossier .d-sub { font-family: var(--mono); font-size: .8125rem; color: var(--ink-soft); padding-bottom: 1.15rem; border-bottom: 1px solid var(--hairline); margin-bottom: 1.15rem; }
+  .dossier ul { list-style: none; margin: 0 0 1.2rem; padding: 0; text-align: left; }
+  .dossier li { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .42rem 0; border-bottom: 1px dashed var(--hairline); font-family: var(--mono); font-size: .8125rem; }
+  .dossier li:last-child { border-bottom: 0; }
+  .dossier .dk { color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+  .dossier .dv { color: var(--ink-strong); font-weight: 500; text-align: right; }
+  .socials { display: flex; justify-content: center; gap: .35rem; flex-wrap: wrap; }
+  .socials a { width: 44px; height: 44px; border-radius: 8px; background: var(--wash); border: 1px solid var(--hairline); color: var(--ink-strong); display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; text-decoration: none; }
+  .socials a:hover { border-color: var(--accent); color: var(--accent); }
+  body.dark .socials a:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+
+  /* ===== shared thesis pieces ===== */
+  .thesis { font-family: var(--display); font-size: 2.45rem; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; color: var(--ink-strong); margin: 0 0 .9rem; }
+  .lead { font-size: 1.05rem; line-height: 1.7; color: var(--ink-body); margin: 0 0 1.25rem; max-width: 60ch; }
+  .btn-primary { display: inline-flex; align-items: center; gap: .45rem; padding: .62rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: .875rem; text-decoration: none; background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  body.dark .btn-primary { color: #0f172a; }
+  body.dark .btn-primary:hover { background: #ea7d86; border-color: #ea7d86; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+  .text-links { display: inline-flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: center; }
+  .text-links a { font-weight: 600; font-size: .875rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline); }
+  .text-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  body.dark .text-links a:hover { color: var(--accent-bright); text-decoration-color: var(--accent-bright); }
+
+  /* ===== current pillars ===== */
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .9rem; margin: 1.25rem 0 .5rem; }
+  .pillar { background: var(--card); border: 1px solid var(--hairline); border-top: 3px solid var(--accent); border-radius: 12px; padding: 1rem 1.05rem; }
+  body.dark .pillar { border-top-color: var(--accent-bright); }
+  .pillar .p-num { font-family: var(--mono); font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: .35rem; }
+  body.dark .pillar .p-num { color: var(--accent-bright); }
+  .pillar h3 { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--ink-strong); margin: 0 0 .35rem; }
+  .pillar p { font-size: .875rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+
+  /* ===== variant A ===== */
+  .v-a .thesis { font-size: 2.9rem; }
+
+  /* ===== variant B strip ===== */
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; border-top: 1px solid var(--hairline); padding-top: 1.15rem; margin-top: .35rem; }
+  .strip h3 { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--ink-strong); margin: 0 0 .3rem; }
+  .strip p { font-size: .875rem; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+
+  /* ===== variant C monumental ===== */
+  .v-c .thesis-big {
+    font-family: var(--display); font-size: clamp(3rem, 6.2vw, 5.2rem); font-weight: 600;
+    letter-spacing: -.035em; line-height: 1.02; color: var(--ink-strong); margin: 0 0 1.4rem;
+  }
+  .v-c .bar {
+    display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap;
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    padding: .95rem 0; margin-bottom: 1.4rem;
+  }
+  .v-c .bar img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--hairline); flex: none; }
+  .v-c .bar .who { line-height: 1.3; }
+  .v-c .bar .b-name { font-family: var(--display); font-size: 1.25rem; font-weight: 600; color: var(--ink-strong); margin: 0; }
+  .v-c .bar .b-role { font-family: var(--mono); font-size: .8125rem; color: var(--ink-soft); margin: 0; }
+  .v-c .bar .facts { font-family: var(--mono); font-size: .8125rem; color: var(--ink); margin: 0; }
+  .v-c .bar .facts b { color: var(--ink-strong); font-weight: 500; }
+  .v-c .bar .socials { margin-left: auto; }
+  .v-c .lead { font-size: 1.1rem; }
+
+  .below-note { max-width: 1140px; margin: 0 auto; padding: 0 3rem 2rem; font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
+  .below-note::before { content: "Below the fold (all variants): "; color: var(--accent); }
+
+  .switcher {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.1rem; z-index: 50;
+    display: flex; align-items: center; gap: .3rem; background: #0f172a; color: #e2e8f0;
+    border-radius: 999px; padding: .45rem .55rem; box-shadow: 0 12px 32px rgba(15,23,42,.35);
+    font-size: .85rem; max-width: calc(100vw - 1.5rem); flex-wrap: nowrap; overflow-x: auto;
+  }
+  .switcher .tag { font-family: var(--mono); font-size: .72rem; color: #94a3b8; padding: 0 .4rem; white-space: nowrap; }
+  .switcher button { font-family: var(--sans); font-weight: 600; font-size: .85rem; color: #e2e8f0; background: transparent; border: 0; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 36px; white-space: nowrap; }
+  .switcher button[aria-pressed="true"] { background: var(--accent-bright); color: #0f172a; }
+  .switcher .sep { width: 1px; height: 20px; background: #334155; margin: 0 .25rem; flex: none; }
+
+  @media (max-width: 900px) {
+    .frame { margin: .75rem .6rem 7rem; }
+    .proto-nav .links { display: none; }
+    .home-section { padding: 1.8rem 1.25rem 2.25rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+    .thesis { font-size: 1.9rem; }
+    .v-a .thesis { font-size: 2.1rem; }
+    .pillars, .strip { grid-template-columns: 1fr; gap: 1rem; }
+    .v-c .bar .socials { margin-left: 0; }
+    .below-note { padding: 0 1.25rem 1.5rem; }
+    .switcher { left: .6rem; right: .6rem; transform: none; border-radius: 14px; }
+    .switcher .tag { display: none; }
+    .switcher button { font-size: .8rem; padding: .5rem .7rem; }
+    .dossier { padding: 1.05rem 1.2rem; }
+    .dossier img { width: 64px; height: 64px; margin-bottom: .5rem; }
+    .dossier .d-name { font-size: 1.3rem; }
+    .dossier .d-sub { padding-bottom: .65rem; margin-bottom: .65rem; }
+    .dossier li { padding: .3rem 0; }
+    .dossier ul { margin-bottom: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <nav class="proto-nav" aria-label="Prototype navigation">
+    <span class="mark">JO<span style="color:var(--accent-bright)">.</span></span>
+    <span class="brand">Joey O'Brien<span class="dot">.</span></span>
+    <span class="links"><a href="#" class="active">Home</a> &nbsp; <a href="#">Expertise</a> &nbsp; <a href="#">Publications</a> &nbsp; <a href="#">Posts</a> &nbsp; <a href="#">Media &amp; Speaking</a> &nbsp; <a href="#">Portfolio</a> &nbsp; <a href="#">Contact</a></span>
+    <span class="spacer"></span><i class="fas fa-search" aria-hidden="true"></i>
+  </nav>
+
+  <section class="home-section">
+    <div class="container">
+
+      <!-- CURRENT -->
+      <div data-variant-panel="cur" hidden>
+        <div class="hero-grid">
+          <div class="dossier">
+            <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+            <p class="d-name">Joey O'Brien</p>
+            <p class="d-sub">Principal Consultant · LSEG</p>
+            <ul>
+              <li><span class="dk">Division</span><span class="dv">Quant Services</span></li>
+              <li><span class="dk">Doctorate</span><span class="dv">Applied Math, UL</span></li>
+              <li><span class="dk">Focus</span><span class="dv">XVA · CCR · SS1/23</span></li>
+              <li><span class="dk">Stack</span><span class="dv">Python · C++ · R · ORE</span></li>
+            </ul>
+            <div class="socials">
+              <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+              <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+              <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+              <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div>
+            <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+            <p class="lead">I partner with investment banks, hedge funds, and risk technology teams at LSEG to validate counterparty credit risk and XVA models. Away from client engagements, I write practical notes on ORE workflows and publish research rooted in applied probability and network science.</p>
+            <div class="pillars">
+              <div class="pillar"><p class="p-num">Pillar I</p><h3>Quant Finance &amp; XVA</h3><p>CVA, FVA, PFE, and SIMM validation built around reproducible challenger pricing.</p></div>
+              <div class="pillar"><p class="p-num">Pillar II</p><h3>Risk Engines &amp; ORE</h3><p>End-to-end risk engine implementation, vendor replacement, and production ORE migrations.</p></div>
+              <div class="pillar"><p class="p-num">Pillar III</p><h3>AI &amp; Risk Workflows</h3><p>Integrating agentic AI into risk workflows, alongside reproducible Python and R data pipelines.</p></div>
+            </div>
+            <div class="cta-row">
+              <a class="btn-primary" href="#">See Lifecycle Expertise</a>
+              <span class="text-links"><a href="#">Podcast &amp; Talks</a><a href="#">Research &amp; Papers</a><a href="#">Get in Touch</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT A: Deletion -->
+      <div data-variant-panel="a" hidden>
+        <div class="hero-grid v-a">
+          <div class="dossier">
+            <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+            <p class="d-name">Joey O'Brien</p>
+            <p class="d-sub">Principal Consultant · LSEG</p>
+            <ul>
+              <li><span class="dk">Division</span><span class="dv">Quant Services</span></li>
+              <li><span class="dk">Doctorate</span><span class="dv">Applied Math, UL</span></li>
+              <li><span class="dk">Focus</span><span class="dv">XVA · CCR · SS1/23</span></li>
+              <li><span class="dk">Stack</span><span class="dv">Python · C++ · R · ORE</span></li>
+            </ul>
+            <div class="socials">
+              <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+              <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+              <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+              <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div>
+            <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+            <p class="lead">I help banks, hedge funds, and risk teams validate counterparty credit risk and XVA models at LSEG, and write on open-source risk engines.</p>
+            <div class="cta-row" style="margin-top:1.75rem">
+              <a class="btn-primary" href="#">See Lifecycle Expertise</a>
+              <span class="text-links"><a href="#">Podcast &amp; Talks</a><a href="#">Research &amp; Papers</a><a href="#">Get in Touch</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT B: Typographic strip -->
+      <div data-variant-panel="b" hidden>
+        <div class="hero-grid">
+          <div class="dossier">
+            <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+            <p class="d-name">Joey O'Brien</p>
+            <p class="d-sub">Principal Consultant · LSEG</p>
+            <ul>
+              <li><span class="dk">Division</span><span class="dv">Quant Services</span></li>
+              <li><span class="dk">Doctorate</span><span class="dv">Applied Math, UL</span></li>
+              <li><span class="dk">Focus</span><span class="dv">XVA · CCR · SS1/23</span></li>
+              <li><span class="dk">Stack</span><span class="dv">Python · C++ · R · ORE</span></li>
+            </ul>
+            <div class="socials">
+              <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+              <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+              <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+              <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div>
+            <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+            <p class="lead">I validate counterparty credit risk and XVA models at LSEG, build on open-source risk engines, and write about agentic AI in risk.</p>
+            <div class="strip">
+              <div><h3>Quant finance &amp; XVA</h3><p>CVA, FVA, PFE and SIMM validation.</p></div>
+              <div><h3>Risk engines &amp; ORE</h3><p>Implementation, vendor replacement, migrations.</p></div>
+              <div><h3>AI risk workflows</h3><p>Agentic AI, Python and R pipelines.</p></div>
+            </div>
+            <div class="cta-row">
+              <a class="btn-primary" href="#">See Lifecycle Expertise</a>
+              <span class="text-links"><a href="#">Podcast &amp; Talks</a><a href="#">Research &amp; Papers</a><a href="#">Get in Touch</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT C: Monumental -->
+      <div data-variant-panel="c" hidden>
+        <div class="v-c">
+          <h1 class="thesis-big">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+          <div class="bar">
+            <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+            <div class="who">
+              <p class="b-name">Joey O'Brien</p>
+              <p class="b-role">Principal Consultant · LSEG</p>
+            </div>
+            <p class="facts"><b>Quant Services</b> · Applied Math doctorate, UL · <b>XVA · CCR · SS1/23</b> · Python · C++ · R · ORE</p>
+            <div class="socials">
+              <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+              <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+              <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+              <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <p class="lead">I validate counterparty credit risk and XVA models at LSEG, build on open-source risk engines, and write about agentic AI in risk.</p>
+          <div class="cta-row" style="margin-top:1.5rem">
+            <a class="btn-primary" href="#">See Lifecycle Expertise</a>
+            <span class="text-links"><a href="#">Podcast &amp; Talks</a><a href="#">Research &amp; Papers</a><a href="#">Get in Touch</a></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <p class="below-note">Expertise Stages I–III follow immediately below the hero in every variant.</p>
+</div>
+
+<nav class="switcher" aria-label="Prototype variant switcher">
+  <span class="tag">HERO PILLARS PROTOTYPE</span>
+  <button type="button" data-set-variant="cur">Current</button>
+  <button type="button" data-set-variant="a">A · Deletion</button>
+  <button type="button" data-set-variant="b">B · Strip</button>
+  <button type="button" data-set-variant="c">C · Monumental</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="darkToggle" aria-pressed="false">Dark</button>
+</nav>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var order = ["cur", "a", "b", "c"];
+  var current = params.get("variant");
+  if (order.indexOf(current) < 0) current = "cur";
+  function show(v) {
+    current = v;
+    document.querySelectorAll("[data-variant-panel]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-variant-panel") !== v;
+    });
+    document.querySelectorAll("[data-set-variant]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-variant") === v ? "true" : "false");
+    });
+    var url = new URL(location.href);
+    url.searchParams.set("variant", v);
+    history.replaceState(null, "", url);
+  }
+  document.querySelectorAll("[data-set-variant]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-set-variant")); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var i = order.indexOf(current);
+    show(order[e.key === "ArrowRight" ? (i + 1) % order.length : (i + order.length - 1) % order.length]);
+  });
+  var darkToggle = document.getElementById("darkToggle");
+  function setDark(on) {
+    document.body.classList.toggle("dark", on);
+    darkToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    darkToggle.textContent = on ? "Light" : "Dark";
+  }
+  darkToggle.addEventListener("click", function () { setDark(!document.body.classList.contains("dark")); });
+  if (params.get("dark") === "1") setDark(true);
+  show(current);
+})();
+</script>
+</body>
+</html>
