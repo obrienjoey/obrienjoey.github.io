@@ -420,11 +420,11 @@ p {
 }
 
 // =============================================================================
-// MARGIN INDEX — ledger section headers (Variant B from prototype-section-typography)
-// Every homepage section below the About hero shows a ghost folio numeral
-// (01–06) above a sticky title in the left margin, mirroring the mobile sheet.
+// MARGIN INDEX — section headers (Variant B from prototype-section-typography)
+// Every homepage section below the About hero shows a sticky title in the
+// left margin. Decorative folio numerals were removed in the skill pass:
+// section order is navigation, not a genuine sequence.
 // =============================================================================
-$ghost-stroke: #d5cab6; // outlined numeral on bone
 
 #expertise .section-heading,
 #publications .section-heading,
@@ -452,30 +452,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 }
 
-#expertise .section-heading::before { content: "01"; }
-#publications .section-heading::before { content: "02"; }
-#posts .section-heading::before { content: "03"; }
-#media .section-heading::before { content: "04"; }
-#news .section-heading::before { content: "05"; }
-#contact .section-heading::before { content: "06"; }
-
-#expertise .section-heading::before,
-#publications .section-heading::before,
-#posts .section-heading::before,
-#media .section-heading::before,
-#news .section-heading::before,
-#contact .section-heading::before {
-  display: block;
-  font-family: $font-mono;
-  font-size: 4.25rem;
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px $ghost-stroke;
-  margin-bottom: 1.1rem;
-}
-
 @media (max-width: 991px) {
   #expertise .section-heading,
   #publications .section-heading,
@@ -484,11 +460,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   #news .section-heading,
   #contact .section-heading {
     position: static;
-
-    &::before {
-      font-size: 3.4rem;
-      margin-bottom: 0.5rem;
-    }
   }
 }
 
@@ -503,14 +474,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     p { color: var(--p-ink-soft); }
   }
 
-  #expertise .section-heading::before,
-  #publications .section-heading::before,
-  #posts .section-heading::before,
-  #media .section-heading::before,
-  #news .section-heading::before,
-  #contact .section-heading::before {
-    -webkit-text-stroke-color: var(--p-ghost);
-  }
 }
 
 // Reusable Admonition/Callout styling
@@ -721,12 +684,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       font-size: $text-meta;
       font-weight: 500;
       color: $ink;
-      background: $wash;
-      border: 1px solid $hairline;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .pub-year {
@@ -789,22 +746,23 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   margin-bottom: 0.35rem !important;
 }
 
-// Modern Tag Pills — deliberately neutral; the accent is reserved for
-// links, the primary CTA, and the feature-card edge.
+// Tags — interactive links carried by plain typographic hierarchy, no pill
+// chrome. !important stays so the theme's badge skin cannot re-box them.
 .badge, .article-tags .badge, .btn-tag {
   font-size: $text-meta;
   font-weight: 600;
-  border-radius: 6px;
-  padding: 0.25em 0.6em;
-  background: $wash !important;
+  background: transparent !important;
   color: $ink !important;
-  border: 1px solid $hairline !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  border: none !important;
+  padding: 0;
+  text-decoration: none;
+  transition: color 0.2s ease;
 
-  &:hover {
-    background: $paper-card !important;
-    color: $ink-strong !important;
-    border-color: $ink-soft !important;
+  &:hover,
+  &:focus {
+    color: $accent !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
@@ -836,9 +794,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       border-color: rgba($accent-bright, 0.4);
     }
     .badge-journal {
-      background: var(--p-wash);
       color: var(--p-ink-body);
-      border-color: var(--p-ghost);
     }
     .pub-year {
       color: var(--p-ink-soft);
@@ -857,13 +813,12 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   }
 
   .badge, .article-tags .badge, .btn-tag {
-    background: var(--p-wash) !important;
+    background: transparent !important;
     color: var(--p-ink-body) !important;
-    border-color: var(--p-ghost) !important;
-    &:hover {
-      background: var(--p-chrome-2h) !important;
-      color: var(--p-ink-strong) !important;
-      border-color: var(--p-chrome-4) !important;
+    border: none !important;
+    &:hover,
+    &:focus {
+      color: $accent-bright !important;
     }
   }
 
@@ -942,12 +897,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       font-size: $text-meta;
       font-weight: 700;
       color: $accent-bright;
-      background: rgba($accent-bright, 0.12);
-      border: 1px solid rgba($accent-bright, 0.3);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
     .spotlight-series {
       font-size: $text-meta;
@@ -1021,8 +970,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
     font-size: $text-meta;
     color: var(--p-chrome-text);
     margin-top: 0.35rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .spotlight-summary {
@@ -1109,21 +1056,10 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
         color: $ink-soft;
       }
       .timeline-badge {
+        font-family: $font-mono;
         font-size: $text-meta;
-        font-weight: 700;
-        padding: 0.12rem 0.45rem;
-        border-radius: 4px;
-        letter-spacing: 0.04em;
-        &.badge-pod {
-          background: $wash;
-          color: $ink;
-          border: 1px solid $hairline;
-        }
-        &.badge-pres {
-          background: $wash;
-          color: $ink;
-          border: 1px solid $hairline;
-        }
+        font-weight: 600;
+        color: $ink-soft-fixed;
       }
       .timeline-loc {
         font-size: $text-meta;
@@ -1190,10 +1126,7 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       .timeline-meta {
         .timeline-date { color: var(--p-ink-soft); }
         .timeline-loc { color: var(--p-ink-soft); }
-        .timeline-badge {
-          &.badge-pod { background: var(--p-wash); color: var(--p-ink-body); border-color: var(--p-ghost); }
-          &.badge-pres { background: var(--p-wash); color: var(--p-ink-body); border-color: var(--p-ghost); }
-        }
+        .timeline-badge { color: var(--p-ink-soft); }
       }
     }
   }
@@ -1290,14 +1223,8 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       .series-pill {
         font-family: $font-sans;
         font-size: $text-meta;
-        font-weight: 700;
+        font-weight: 600;
         color: $accent;
-        background: $accent-soft;
-        border: 1px solid rgba($accent, 0.25);
-        padding: 0.25rem 0.65rem;
-        border-radius: 6px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
       }
     }
 
@@ -1341,10 +1268,12 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
           font-family: $font-sans;
           font-size: $text-meta;
           font-weight: 600;
-          background: $wash;
           color: $ink;
-          padding: 0.15rem 0.5rem;
-          border-radius: 4px;
+          &:not(:last-child)::after {
+            content: "·";
+            margin-left: 0.5rem;
+            color: $ink-faint;
+          }
         }
       }
     }
@@ -1422,8 +1351,6 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
       font-family: $font-sans;
       font-size: $text-small;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: $ink-strong;
       margin-bottom: 1rem;
       padding-bottom: 0.5rem;
@@ -1563,16 +1490,13 @@ $ghost-stroke: #d5cab6; // outlined numeral on bone
   .article-header-wrapper {
     border-color: var(--p-wash);
     .article-series-badge .series-pill {
-      background: rgba($accent-bright, 0.12);
       color: $accent-bright;
-      border-color: rgba($accent-bright, 0.3);
     }
     .article-main-title { color: var(--p-ink-strong); }
     .article-main-subtitle { color: var(--p-ink-soft); }
     .article-meta-bar {
       color: var(--p-ink-soft);
       .meta-tags-list .tech-tag-pill {
-        background: var(--p-wash);
         color: var(--p-ink-body);
       }
     }
@@ -1768,8 +1692,6 @@ body.dark {
       font-family: $font-mono;
       font-size: $text-meta;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       transition: color 0.2s ease;
       text-decoration: none;
       padding: 0.25rem 0;
@@ -1827,12 +1749,6 @@ body.dark {
   font-size: $text-meta;
   font-weight: 700;
   color: $accent-bright;
-  background: rgba($accent-bright, 0.12);
-  border: 1px solid rgba($accent-bright, 0.3);
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .pub-title-on-dark {
@@ -1895,8 +1811,6 @@ body.dark {
 
   .badge-journal.badge-journal-on-dark {
     color: $accent-bright;
-    background: rgba($accent-bright, 0.12);
-    border-color: rgba($accent-bright, 0.3);
   }
 
   .pub-authors {
@@ -2072,15 +1986,7 @@ body.dark {
     font-family: $font-mono;
     font-size: $text-meta;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: $ink;
-    background: $wash;
-    border: 1px solid $hairline;
-    padding: 0.1rem 0.5rem;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
 
     p { margin: 0; display: inline; }
   }
@@ -2089,7 +1995,7 @@ body.dark {
   @media (max-width: 640px) {
     display: grid;
     // minmax(0, …) both tracks: a bare `1fr` refuses to shrink below the
-    // journal chip's min-content, which pushed the whole row past a 320px
+    // journal label's min-content, which pushed the whole row past a 320px
     // viewport on the home page ("IEEE Transactions on Automatic Control").
     grid-template-columns: minmax(0, auto) minmax(0, 1fr);
     grid-template-rows: auto auto;
@@ -2105,7 +2011,7 @@ body.dark {
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
-      // Let the chip wrap once the track is narrower than the journal name,
+      // Let the label wrap once the track is narrower than the journal name,
       // instead of forcing the grid (and the title with it) wider.
       white-space: normal;
     }
@@ -2127,9 +2033,7 @@ body.dark {
     .pub-compact-year { color: var(--p-ink-soft); }
     .pub-compact-title a { color: var(--p-ink-strong); &:hover { color: $accent-bright; } }
     .pub-compact-journal {
-      background: var(--p-wash);
       color: var(--p-ink-body);
-      border-color: var(--p-ghost);
     }
   }
 
@@ -2228,8 +2132,6 @@ body.dark {
     font-weight: 400;
     font-size: $text-meta;
     color: $ink-soft-fixed;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 }
 .joey-sheet-close {
@@ -2251,13 +2153,6 @@ body.dark {
   text-decoration: none;
   border-bottom: 1px solid $hairline;
   &:hover { background: $wash; }
-  .n {
-    font-family: $font-mono;
-    font-size: $text-meta;
-    color: $accent;
-    flex: none;
-    width: 2ch;
-  }
   .tt {
     font-family: $font-display;
     font-variation-settings: "SOFT" 0, "WONK" 0;
@@ -2269,8 +2164,6 @@ body.dark {
     font-family: $font-mono;
     font-size: $text-meta;
     color: $ink-soft-fixed;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 }
 .joey-sheet-foot {
@@ -2427,7 +2320,7 @@ body.joey-sheet-open {
 // PORTFOLIO — project cards (/portfolio/)
 // Three peer artifacts, so they get equal weight: same card grammar as
 // .pub-list-item / .stream-item (bone surface, hairline, 14px radius), a
-// kind + year eyebrow at the top, destinations anchored to the bottom edge.
+// kind + year meta line at the top, destinations anchored to the bottom edge.
 // =============================================================================
 
 .portfolio-col {
@@ -2464,14 +2357,7 @@ body.joey-sheet-open {
     font-family: $font-mono;
     font-size: $text-meta;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     color: $ink;
-    background: $wash;
-    border: 1px solid $hairline;
-    padding: 0.15rem 0.5rem;
-    border-radius: 5px;
-    white-space: nowrap;
   }
 
   .portfolio-year {
@@ -2554,8 +2440,6 @@ body.joey-sheet-open {
       font-family: $font-mono;
       font-size: $text-meta;
       font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: $ink-soft-fixed;
       text-decoration: none;
       white-space: nowrap;
@@ -2585,9 +2469,7 @@ body.joey-sheet-open {
   }
 
   .portfolio-kind {
-    background: var(--p-wash);
     color: var(--p-ink-body);
-    border-color: var(--p-ghost);
   }
   .portfolio-year { color: var(--p-ink-soft); }
   .portfolio-title a {
@@ -2761,8 +2643,6 @@ body.dark .proto-cta-links a {
 
   .dk {
     color: var(--p-ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   .dv {
@@ -2883,8 +2763,6 @@ body.dark .proto-cta-links a {
   font-family: $font-mono;
   font-size: $text-meta;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--p-accent);
   margin-bottom: 0.3rem;
 }
@@ -2939,8 +2817,6 @@ body.dark .proto-cta-links a {
   figcaption {
     font-family: $font-mono;
     font-size: $text-meta;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--p-ink-soft);
     text-align: center;
     margin-top: 0.35rem;
@@ -2991,7 +2867,7 @@ body.dark {
   }
 
   .home-portfolio-kicker {
-    color: var(--p-accent-bright);
+    color: var(--p-ink-strong);
   }
 
   .home-portfolio-more {
@@ -3023,12 +2899,14 @@ body.dark {
 }
 
 .home-portfolio-kicker {
-  font-family: $font-mono;
-  font-size: $text-meta;
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-size: 1.35rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--p-accent);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--p-ink-strong);
+  margin: 0;
 }
 
 .home-portfolio-more {
@@ -3232,6 +3110,18 @@ body.dark {
   .proto-thesis-b {
     margin-bottom: 0.65rem;
   }
+}
+
+// =============================================================================
+// THEME UPPERCASE NEUTRALISATION — the frozen Academic theme uppercases card
+// titles (/publication/), "see all" links and prev/next labels. Sentence case
+// site-wide (skill pass); Bootstrap utilities (.text-uppercase, .initialism)
+// and numbered-figure captions are left alone.
+// =============================================================================
+.card h4,
+.see-all,
+.post-nav-item .meta-nav {
+  text-transform: none;
 }
 
 // =============================================================================

@@ -15,7 +15,7 @@
     <!-- High-Impact Featured Broadcast Spotlight Card -->
     <div class="spotlight-media-frame">
       <div class="spotlight-badge-row">
-        <span class="spotlight-pill"><i class="fas fa-podcast mr-1"></i> FEATURED PODCAST</span>
+        <span class="spotlight-pill"><i class="fas fa-podcast mr-1" aria-hidden="true"></i> Featured podcast</span>
         <span class="spotlight-series">LSEG Ahead of the Curve</span>
       </div>
 
@@ -83,7 +83,7 @@
               <div class="timeline-meta">
                 <span class="timeline-date">{{ .Date.Format "Jan 2006" }}</span>
                 <span class="timeline-badge {{ if $is_podcast }}badge-pod{{ else }}badge-pres{{ end }}">
-                  {{ if $is_podcast }}PODCAST{{ else if $is_panel }}PANEL{{ else }}PRESENTATION{{ end }}
+                  {{ if $is_podcast }}Podcast{{ else if $is_panel }}Panel{{ else }}Presentation{{ end }}
                 </span>
                 {{ with .Params.location }}<span class="timeline-loc"><i class="fas fa-map-pin mr-1"></i>{{ . }}</span>{{ end }}
               </div>
@@ -108,7 +108,7 @@
       </div>
 
       <div class="mt-4 pt-2">
-        <a href="/talk/" class="btn btn-outline-primary btn-sm"><i class="fas fa-archive mr-1"></i> View Full Speaking Archive ({{ len $talks }} Appearances) &rarr;</a>
+        <a href="/talk/" class="timeline-link-btn">View full speaking archive ({{ len $talks }} appearances) &rarr;</a>
       </div>
     </div>
 

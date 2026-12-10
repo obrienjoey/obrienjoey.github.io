@@ -19,7 +19,7 @@ subtitle = "Quantitative Risk & Model Validation"
 <div class="proto-lifecycle">
   <div class="proto-stage-card">
     <div class="proto-stage-body">
-      <div class="proto-stage-kicker">Stage I · Calibration &amp; Pricing</div>
+      <div class="proto-stage-kicker">Stage I · Calibration &amp; pricing</div>
       <h3>Curves, Derivatives &amp; Market Data</h3>
       <div class="proto-stage-pair">
         <div class="proto-stage-sub"><strong>Derivative Pricing</strong><span>Multi-curve SOFR bootstrapping, swaps, caps, floors, swaptions, credit, and FX instruments.</span></div>
@@ -30,7 +30,7 @@ subtitle = "Quantitative Risk & Model Validation"
   </div>
   <div class="proto-stage-card">
     <div class="proto-stage-body">
-      <div class="proto-stage-kicker">Stage II · Exposure &amp; Valuation</div>
+      <div class="proto-stage-kicker">Stage II · Exposure &amp; valuation</div>
       <h3>Counterparty Credit &amp; XVA Engine</h3>
       <div class="proto-stage-pair">
         <div class="proto-stage-sub"><strong>XVA Modelling</strong><span>CVA, DVA, FVA, MVA, and KVA attribution alongside Jacobian par sensitivities.</span></div>
@@ -41,7 +41,7 @@ subtitle = "Quantitative Risk & Model Validation"
   </div>
   <div class="proto-stage-card">
     <div class="proto-stage-body">
-      <div class="proto-stage-kicker">Stage III · Independent Challenge</div>
+      <div class="proto-stage-kicker">Stage III · Independent challenge</div>
       <h3>Validation &amp; Supervisory Governance</h3>
       <div class="proto-stage-pair">
         <div class="proto-stage-sub"><strong>Model Validation</strong><span>Historical risk-factor backtesting, challenger prototypes, and stress testing.</span></div>
