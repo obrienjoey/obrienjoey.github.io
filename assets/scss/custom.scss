@@ -1690,11 +1690,10 @@ body.dark {
   }
 
   .footer-logo {
-    font-family: $font-display;
-    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-family: $font-sans;
     font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: #ffffff;
     text-decoration: none;
     display: block;
@@ -2640,11 +2639,12 @@ body.dark .proto-cta-links a {
 }
 
 .proto-dossier-name {
-  font-family: $font-display;
-  font-variation-settings: "SOFT" 0, "WONK" 0;
+  // Inter, like the navbar wordmark: Fraunces' hooked ball-terminal J
+  // reads as a blob even at this size when followed by "oey".
+  font-family: $font-sans;
   font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--p-ink-strong);
   margin: 0 0 0.25rem;
 }
