@@ -8,3 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {{- end -}}
+{{/* Fraunces as a variable font (opsz axis, SOFT/WONK pinned to the 0 the
+     stylesheet requests). The theme's css1 loader cannot serve axes, and
+     ranges for SOFT/WONK are rejected by css2 (400) — fixed tuple values
+     are the supported form; optical sizing still varies with font-size. */}}
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,0&display=swap" rel="stylesheet">

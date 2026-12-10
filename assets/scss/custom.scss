@@ -156,6 +156,7 @@ body {
 // Custom Typography Overrides
 h1, h2, h3, h4, h5, h6 {
   font-family: $font-display;
+  font-optical-sizing: auto;
   font-variation-settings: "SOFT" 0, "WONK" 0;
   letter-spacing: -0.025em;
   font-weight: 600;
@@ -217,10 +218,11 @@ p {
   }
 
   .navbar-brand-text {
-    font-family: $font-display;
-    font-variation-settings: "SOFT" 0, "WONK" 0;
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    // Inter, not Fraunces: at 1.15rem Fraunces' hooked ball-terminal J
+    // merges into the following "o". Sans matches the JO. mark beside it.
+    font-family: $font-sans;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     font-size: 1.15rem;
     color: #ffffff;
 
@@ -1692,7 +1694,7 @@ body.dark {
     font-variation-settings: "SOFT" 0, "WONK" 0;
     font-size: 1.4rem;
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     color: #ffffff;
     text-decoration: none;
     display: block;
@@ -2642,7 +2644,7 @@ body.dark .proto-cta-links a {
   font-variation-settings: "SOFT" 0, "WONK" 0;
   font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   color: var(--p-ink-strong);
   margin: 0 0 0.25rem;
 }
