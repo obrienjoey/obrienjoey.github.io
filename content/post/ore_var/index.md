@@ -218,7 +218,9 @@ Before trusting a simulation engine, check the number with a back-of-the-envelop
 
 1. **Portfolio delta.** The book has a net USD exposure of EUR 29.4M, translating to EUR 294k per 1% move in USDEUR spot, verified by a finite difference repricing at $\pm 1\%$.
 2. **Historical volatility.** Across the 715 historical windows, the sample standard deviation of 10-day USDEUR log-returns is 1.184%.
-3. **Parametric VaR.** Under a normal distribution, the 99% one-tailed quantile corresponds to $z_{0.99} = 2.326$. Multiplying gives $2.326 \times 0.01184 \times \text{EUR } 29.4\text{M} \approx \text{EUR } 810\text{k}$.
+3. **Parametric VaR.** Under a normal distribution, the 99% one-tailed quantile corresponds to $z_{0.99} = 2.326$. Multiplying gives:
+
+   $$2.326 \times 0.01184 \times \text{EUR } 29.4\text{M} \approx \text{EUR } 810\text{k}$$
 
 | Method | 95% | 99% |
 | :--- | ---: | ---: |

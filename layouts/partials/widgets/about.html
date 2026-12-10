@@ -27,7 +27,7 @@
           <img class="proto-dossier-avatar" src="https://s.gravatar.com/avatar/{{ md5 $person.email }}?s=200" alt="{{ $person.name }}">
           {{ else if $avatar }}
           {{ $avatar_image := $avatar.Fill "250x250 Center" }}
-          <img class="proto-dossier-avatar" src="{{ $avatar_image.RelPermalink }}" alt="{{ $person.name }}">
+          <img class="proto-dossier-avatar" src="{{ $avatar_image.RelPermalink }}" width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}" decoding="async" alt="{{ $person.name }}">
           {{ end }}
           <h2 class="proto-dossier-name">{{ $person.name }}</h2>
           <div class="proto-dossier-sub">{{ $person.role | markdownify | emojify }}{{ range first 1 $person.organizations }} · {{ .name }}{{ end }}</div>
@@ -108,7 +108,7 @@
       <img class="portrait" src="https://s.gravatar.com/avatar/{{ md5 $person.email }}?s=200" alt="Avatar">
       {{ else if $avatar }}
       {{ $avatar_image := $avatar.Fill "250x250 Center" }}
-      <img class="portrait" src="{{ $avatar_image.RelPermalink }}" alt="Avatar">
+      <img class="portrait" src="{{ $avatar_image.RelPermalink }}" width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}" decoding="async" alt="Avatar">
       {{ end }}
 
       <div class="portrait-title">

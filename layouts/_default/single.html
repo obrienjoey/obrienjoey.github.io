@@ -42,8 +42,9 @@
 
       {{ $featured := (.Resources.ByType "image").GetMatch "*featured*" }}
       {{ with $featured }}
+      {{ $featured_img := .Resize "1200x q82" }}
       <div class="article-featured-image-box mt-4">
-        <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" class="article-featured-img">
+        <img src="{{ $featured_img.RelPermalink }}" width="{{ $featured_img.Width }}" height="{{ $featured_img.Height }}" alt="{{ $.Title }}" class="article-featured-img">
         {{ with $.Params.image.caption }}
         <div class="article-img-caption">{{ . | markdownify | emojify }}</div>
         {{ end }}
@@ -106,14 +107,24 @@
 
 <script>
 (function() {
-  // Reading Progress Bar
-  window.addEventListener('scroll', function() {
+  // Reading Progress Bar — rAF-throttled, transform-only (no layout thrash)
+  var progressBar = document.getElementById('reading-progress-bar');
+  var progressTicking = false;
+  function updateProgress() {
+    progressTicking = false;
+    if (!progressBar) return;
     var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
     var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var scrolled = (winScroll / height) * 100;
-    var bar = document.getElementById('reading-progress-bar');
-    if (bar) bar.style.width = scrolled + '%';
-  });
+    var ratio = height > 0 ? winScroll / height : 0;
+    progressBar.style.transform = 'scaleX(' + ratio + ')';
+  }
+  window.addEventListener('scroll', function() {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  updateProgress();
 
   // Code Block Copy Buttons
   document.addEventListener('DOMContentLoaded', function() {

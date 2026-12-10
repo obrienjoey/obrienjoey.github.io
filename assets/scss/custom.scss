@@ -436,7 +436,7 @@ p {
   top: 90px; // 70px navbar + air
   align-self: flex-start; // flex children stretch by default, which pins sticky
 
-  h1 {
+  h2 {
     font-family: $font-display;
     font-variation-settings: "SOFT" 0, "WONK" 0;
     font-size: 2.3rem;
@@ -470,7 +470,7 @@ p {
   #media .section-heading,
   #news .section-heading,
   #contact .section-heading {
-    h1 { color: var(--p-ink-strong); }
+    h2 { color: var(--p-ink-strong); }
     p { color: var(--p-ink-soft); }
   }
 
@@ -1204,9 +1204,11 @@ p {
 
 #reading-progress-bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: $accent;
-  transition: width 0.1s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
 }
 
 .technical-article {
@@ -1310,6 +1312,36 @@ p {
 
     p {
       margin-bottom: 1.35rem;
+    }
+
+    // Long bare URLs (autolinks in generated posts) must break, not stretch.
+    a {
+      overflow-wrap: anywhere;
+    }
+
+    // Inline diagrams (mermaid output is ~667px wide) scale to the column.
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    // Wide tables (e.g. the 13-column trade dump) scroll within the column
+    // on small screens instead of stretching the whole page.
+    @media (max-width: 767.98px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    // Display equations can exceed a phone viewport; let them scroll locally
+    // instead of stretching the whole page (measured: 451px at 390px wide).
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding-bottom: 0.5rem;
     }
 
     strong {
@@ -1598,7 +1630,7 @@ body.dark {
   // the article and home layouts already set their own near-white.
   .universal-wrapper h1,
   .universal-wrapper h2,
-  .search-header h1 { color: var(--p-ink-strong); }
+  .search-header h2 { color: var(--p-ink-strong); }
 
   // Tables: the theme striped odd rows with a slate grey. Stripe them with the
   // section lift instead so the zebra stays inside the navy.

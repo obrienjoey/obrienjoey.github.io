@@ -61,7 +61,7 @@
 {{ if $featured }}
 {{ $media := "" }}
 {{ with $item.Resources.GetMatch "featured*" }}
-  {{ $media = (.Resize "640x q85").RelPermalink }}
+  {{ $media = .Resize "640x q85" }}
 {{ end }}
 {{ $kicker_series := "" }}
 {{ if and $item.Params.series (reflect.IsSlice $item.Params.series) }}
@@ -103,7 +103,7 @@
   </div>
   {{ with $media }}
   <div class="stream-feature-media">
-    <img src="{{ . }}" alt="" loading="lazy">
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">
     <div class="stream-feature-overlay"></div>
   </div>
   {{ end }}
