@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+PROTOTYPE — throwaway, not production. (mattpocock/skills prototype, UI branch, sub-shape B per repo convention: standalone prototype-*.html on a prototype/* branch.)
+Question: should the three stacked Expertise stage cards — each with
+a "Stage I/II/III" kicker and a boxed thumbnail viz — become one
+interactive lifecycle stage instead? (Proposal 2 of the Gemini-skill audit.)
+
+Answer shape: 4 panels on one route, switchable via ?variant=cur|a|b|c
+(default cur), floating bottom bar (arrows + label + arrow keys),
+?dark=1 forces dark mode. Run: python -m http.server 8092  (repo root)
+then /prototype-expertise-lifecycle.html?variant=b — or double-click.
+Inside variant B, the stage segmented control is the real control;
+in variant C, scroll the rows and the sticky viz follows.
+
+  Cur  Current (shipped) — 3 bordered stage cards, Stage I/II/III
+    kickers, paired sub-blocks, boxed mini-SVG viz per card.
+  A    Flat rows — no cards, no kickers, unboxed viz; stages carry
+    themselves as hairline-divided rows under the margin heading.
+    Cheapest: content + CSS only, no JS.
+  B    Segmented stage — one stage at a time behind a connected
+    segmented control (Calibration | Exposure | Validation);
+    copy left, large animated viz right (curve draws, XVA bars
+    grow, backtest line sweeps). Cost: JS + markup rewrite of
+    expertise.md content, new CSS.
+  C    Pinned stepper — viz pinned left while the three stage rows
+    scroll past it; active row highlights, viz cross-swaps.
+    Cost: JS (IntersectionObserver) + restructure; scroll feel is
+    the thing being judged, esp. on mobile.
+
+Stage copy and viz data are the real shipped content. A slim hero
+stub and Publications stub bound the section so length/fold can be judged.
+
+VERDICT (2026-12-12): B (segmented stage) wins. Folded into
+content/home/expertise.md + custom.scss on master (production
+rewrite, not this file). This file remains on
+prototype/expertise-lifecycle as the primary source.
+============================================================ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE — Expertise lifecycle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,0&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --accent:#b4232e; --accent-strong:#8e1a24; --accent-bright:#e05a66;
+    --paper:#f6f3ed; --card:#fffdf9; --wash:#f0eadd; --hairline:#e7e1d6;
+    --ink-strong:#262019; --ink-body:#3d3830; --ink:#4d4437; --ink-soft:#574d3e;
+    --blue:#1e3a5f; --green:#2d5a4c;
+    --display:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  body.dark {
+    --accent:#e05a66; --paper:#0f172a; --card:#111e33; --wash:#1e293b;
+    --hairline:#273549; --ink-strong:#f8fafc; --ink-body:#cbd5e1; --ink:#cbd5e1; --ink-soft:#94a3b8;
+    --blue:#60a5fa; --green:#34d399;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:#ddd6c8; color:var(--ink-body); font-family:var(--sans); min-height:100vh; }
+  body.dark { background:#070c16; }
+  .frame { max-width:1240px; margin:1.5rem auto 0; background:var(--paper); box-shadow:0 18px 50px rgba(15,23,42,.22); border-radius:4px; overflow:hidden; }
+  .proto-nav { background:rgba(15,23,42,.95); color:#e2e8f0; display:flex; align-items:center; gap:1.4rem; padding:.8rem 1.6rem; font-size:.92rem; }
+  .proto-nav .brand { font-family:var(--sans); font-weight:700; font-size:1.15rem; color:#fff; letter-spacing:-.01em; }
+  .proto-nav .brand .dot, .proto-nav a.active { color:var(--accent-bright); }
+  .proto-nav .mark { border:1px solid rgba(255,255,255,.22); border-radius:6px; padding:.3rem .45rem; font-weight:700; font-size:.78rem; }
+  .proto-nav a { color:#e2e8f0; text-decoration:none; }
+  .proto-nav a.active { font-weight:600; }
+  .proto-nav .spacer { flex:1; }
+  @media (max-width:760px){ .proto-nav a:not(.brand){display:none;} }
+  .hero-stub { padding:1.1rem 3rem; border-bottom:1px dashed var(--hairline); font-family:var(--mono); font-size:.8125rem; color:var(--ink-soft); text-align:center; }
+  .section { padding:2.75rem 3rem 3rem; }
+  .section-grid { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:280px 1fr; gap:2.75rem; align-items:start; }
+  @media (max-width:900px){ .section{padding:2rem 1.25rem 2.5rem;} .section-grid{grid-template-columns:1fr; gap:1.5rem;} .hero-stub{padding:1.1rem 1.25rem;} }
+  .section-heading { position:sticky; top:90px; }
+  @media (max-width:900px){ .section-heading{position:static;} }
+  .section-heading h2 { font-family:var(--display); font-size:2.3rem; font-weight:600; letter-spacing:-.03em; line-height:1.05; color:var(--ink-strong); margin:0 0 .5rem; }
+  .section-heading p { font-size:1.05rem; color:var(--ink-soft); margin:0; }
+  .stage-h3 { font-family:var(--display); font-size:1.22rem; font-weight:600; letter-spacing:-.02em; color:var(--ink-strong); margin:0 0 .6rem; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+  @media (max-width:640px){ .pair{grid-template-columns:1fr;} }
+  .sub strong { display:block; font-size:.875rem; color:var(--ink-strong); margin-bottom:.2rem; }
+  .sub span { display:block; font-size:.875rem; line-height:1.45; color:var(--ink-soft); }
+  .viz { background:var(--paper); border:1px solid var(--hairline); border-radius:10px; padding:.65rem; margin:0; }
+  .viz svg { display:block; width:100%; height:auto; }
+  .viz figcaption { font-family:var(--mono); font-size:.8125rem; color:var(--ink-soft); text-align:center; margin-top:.35rem; }
+  .kicker { font-family:var(--mono); font-size:.8125rem; font-weight:600; color:var(--accent); margin-bottom:.3rem; }
+
+  /* cur: shipped cards */
+  .lifecycle { display:flex; flex-direction:column; gap:1.15rem; }
+  .stage-card { display:grid; grid-template-columns:1fr 185px; gap:1.25rem; align-items:center; background:var(--card); border:1px solid var(--hairline); border-left:3px solid var(--accent); border-radius:14px; padding:1.25rem 1.4rem; }
+  @media (max-width:640px){ .stage-card{grid-template-columns:1fr;} }
+
+  /* a: flat rows */
+  .flat-row { display:grid; grid-template-columns:1fr 230px; gap:1.75rem; align-items:center; padding:1.6rem 0; border-top:1px solid var(--hairline); }
+  .flat-row:first-child { border-top:0; padding-top:.25rem; }
+  .flat-row .viz { background:transparent; border:0; padding:0; }
+  .flat-row .viz figcaption { text-align:left; margin-top:.45rem; }
+  @media (max-width:760px){ .flat-row{grid-template-columns:1fr; gap:.9rem;} .flat-row .viz{max-width:320px;} }
+
+  /* b: segmented stage */
+  .seg { display:inline-flex; border:1px solid var(--hairline-strong, #d8cfbf); border:1px solid var(--hairline); border-radius:999px; padding:3px; background:var(--card); margin-bottom:1.4rem; flex-wrap:wrap; }
+  body:not(.dark) .seg { border-color:#d8cfbf; }
+  .seg button { appearance:none; border:0; background:transparent; color:var(--ink); font:inherit; font-size:.875rem; font-weight:600; padding:.5rem 1.05rem; border-radius:999px; cursor:pointer; transition:background-color .15s ease,color .15s ease; }
+  .seg button:hover { color:var(--ink-strong); }
+  .seg button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .seg button[aria-selected="true"] { background:var(--accent); color:#fff; }
+  body.dark .seg button[aria-selected="true"] { background:var(--accent-bright); color:#0f172a; }
+  .stage-panel { display:grid; grid-template-columns:1fr 1.05fr; gap:2rem; align-items:center; }
+  @media (max-width:860px){ .stage-panel{grid-template-columns:1fr; gap:1.1rem;} }
+  @media (max-width:640px){
+    .seg{ display:flex; flex-direction:column; width:100%; border-radius:18px; padding:4px; }
+    .seg button{ text-align:left; padding:.6rem .9rem; }
+  }
+  .stage-panel .viz { padding:1rem; }
+  .stage-panel .viz figcaption { margin-top:.6rem; }
+
+  /* c: pinned stepper */
+  .pinned { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start; }
+  .pinned-viz { position:sticky; top:90px; }
+  .pinned-viz .viz { padding:1rem; }
+  .pin-row { padding:1.4rem 0 1.4rem 1.25rem; border-left:3px solid var(--hairline); opacity:.45; transition:opacity .2s ease,border-color .2s ease; min-height:46vh; display:flex; flex-direction:column; justify-content:center; }
+  .pin-row.is-active { opacity:1; border-left-color:var(--accent); }
+  .pin-row .stage-h3 { font-size:1.45rem; }
+  @media (max-width:860px){
+    .pinned{grid-template-columns:1fr; gap:1rem;}
+    .pinned-viz{top:12px; z-index:5; background:var(--paper); padding:.4rem 0;}
+    .pin-row{min-height:0; padding:1.2rem 0 1.2rem 1rem;}
+  }
+
+  /* viz animations (b + c, run when .play is present) */
+  @keyframes drawline { from { stroke-dashoffset: var(--len, 600); } to { stroke-dashoffset: 0; } }
+  @keyframes growbar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes fadein { from { opacity:0; } to { opacity:1; } }
+  .play .draw { stroke-dasharray: var(--len, 600); animation: drawline .9s cubic-bezier(.22,1,.36,1) both; }
+  .play .bar { transform-box: fill-box; transform-origin: bottom; animation: growbar .7s cubic-bezier(.22,1,.36,1) both; }
+  .play .bar-neg { transform-origin: top; }
+  .play .fade-late { animation: fadein .6s ease .55s both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+
+  .next-stub { max-width:1140px; margin:0 auto; padding:0 3rem 3rem; }
+  .next-stub{padding-left:0;padding-right:0;}
+  .next-inner { border-top:1px solid var(--hairline); padding-top:1.5rem; display:flex; justify-content:space-between; font-family:var(--mono); font-size:.8125rem; color:var(--ink-soft); }
+
+  /* prototype chrome (not part of any variant) */
+  .state-line { max-width:1240px; margin:.9rem auto 6.5rem; padding:0 1rem; font-family:var(--mono); font-size:.8125rem; color:#3d3830; text-align:center; }
+  body.dark .state-line { color:#94a3b8; }
+  .switcher { position:fixed; left:50%; transform:translateX(-50%); bottom:1.1rem; z-index:50; display:flex; align-items:center; gap:.55rem; background:#0f172a; color:#e2e8f0; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:.5rem .6rem; box-shadow:0 14px 36px rgba(0,0,0,.38); font-family:var(--sans); }
+  .switcher .tag { font-weight:700; font-size:.68rem; letter-spacing:.06em; color:var(--accent-bright); padding:0 .35rem 0 .6rem; }
+  .switcher button { appearance:none; border:1px solid rgba(255,255,255,.18); background:transparent; color:#e2e8f0; border-radius:999px; padding:.42rem .8rem; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+  .switcher button:hover, .switcher button:focus-visible { border-color:var(--accent-bright); color:#fff; outline:none; }
+  .switcher button[aria-pressed="true"] { background:var(--accent-bright); border-color:var(--accent-bright); color:#0f172a; }
+  .switcher .arrow { width:2.1rem; height:2.1rem; padding:0; font-size:1rem; line-height:1; }
+  .switcher .label { min-width:13rem; text-align:center; font-size:.82rem; font-weight:600; color:#fff; }
+  .switcher .sep { width:1px; height:1.4rem; background:rgba(255,255,255,.18); }
+  @media (max-width:640px){ .switcher{flex-wrap:wrap; justify-content:center; border-radius:18px; max-width:calc(100vw - 1.5rem);} .switcher .label{min-width:9rem;} }
+</style>
+</head>
+<body>
+<div class="frame">
+  <nav class="proto-nav" aria-label="Prototype navigation (stub)">
+    <span class="mark">JO.</span><span class="brand">Joey O&rsquo;Brien<span class="dot">.</span></span>
+    <a href="#" class="active">Expertise</a><a href="#">Publications</a><a href="#">Posts</a><a href="#">Media &amp; Speaking</a><a href="#">Portfolio</a><a href="#">Contact</a>
+    <span class="spacer"></span><span>⌕</span><span>☾</span>
+  </nav>
+  <div class="hero-stub">— hero above (unchanged in all variants) —</div>
+
+  <!-- ================= CUR ================= -->
+  <section class="section" data-variant-panel="cur" hidden>
+    <div class="section-grid">
+      <div class="section-heading"><h2>Expertise</h2><p>Quantitative Risk &amp; Model Validation</p></div>
+      <div class="lifecycle">
+        <div class="stage-card">
+          <div>
+            <div class="kicker">Stage I · Calibration &amp; pricing</div>
+            <h3 class="stage-h3">Curves, Derivatives &amp; Market Data</h3>
+            <div class="pair">
+              <div class="sub"><strong>Derivative Pricing</strong><span>Multi-curve SOFR bootstrapping, swaps, caps, floors, swaptions, credit, and FX instruments.</span></div>
+              <div class="sub"><strong>Open Source Risk Engine</strong><span>XML market configuration, Python trade adaptors, and C++ QuantLib parity checks.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 160 66" aria-hidden="true"><line x1="8" y1="54" x2="152" y2="54" stroke="var(--hairline)" stroke-width="1"/><path d="M12 46 C 40 34, 72 22, 108 18 S 136 16, 148 14" fill="none" stroke="var(--accent)" stroke-width="2.2"/><circle cx="12" cy="46" r="2.8" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="58" cy="27" r="2.8" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="108" cy="18" r="2.8" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="148" cy="14" r="2.8" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8"/></svg><figcaption>Discount &amp; Fwd Spline</figcaption></figure>
+        </div>
+        <div class="stage-card">
+          <div>
+            <div class="kicker">Stage II · Exposure &amp; valuation</div>
+            <h3 class="stage-h3">Counterparty Credit &amp; XVA Engine</h3>
+            <div class="pair">
+              <div class="sub"><strong>XVA Modelling</strong><span>CVA, DVA, FVA, MVA, and KVA attribution alongside Jacobian par sensitivities.</span></div>
+              <div class="sub"><strong>Counterparty Risk</strong><span>Monte Carlo PFE profiles, ISDA SIMM initial margin, and CSA netting mechanics.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 160 66" aria-hidden="true"><line x1="8" y1="42" x2="152" y2="42" stroke="var(--hairline)" stroke-width="1"/><rect x="16" y="14" width="22" height="28" rx="2" fill="var(--accent)"/><rect x="46" y="42" width="22" height="14" rx="2" fill="var(--green)"/><rect x="76" y="22" width="22" height="20" rx="2" fill="var(--blue)"/><rect x="106" y="29" width="22" height="13" rx="2" fill="var(--ink-soft)"/><g fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle"><text x="27" y="10">CVA</text><text x="57" y="64">DVA</text><text x="87" y="18">FVA</text><text x="117" y="25">KVA</text></g></svg><figcaption>XVA Bridge</figcaption></figure>
+        </div>
+        <div class="stage-card">
+          <div>
+            <div class="kicker">Stage III · Independent challenge</div>
+            <h3 class="stage-h3">Validation &amp; Supervisory Governance</h3>
+            <div class="pair">
+              <div class="sub"><strong>Model Validation</strong><span>Historical risk-factor backtesting, challenger prototypes, and stress testing.</span></div>
+              <div class="sub"><strong>Regulatory Compliance</strong><span>Audit-ready documentation aligned with PRA SS1/23, FRTB, and Basel IV.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 160 66" aria-hidden="true"><rect x="8" y="10" width="96" height="44" rx="3" fill="var(--green)" opacity="0.14"/><rect x="104" y="10" width="28" height="44" rx="3" fill="#f59e0b" opacity="0.18"/><rect x="132" y="10" width="20" height="44" rx="3" fill="var(--accent)" opacity="0.18"/><path d="M12 46 Q 48 16, 74 28 T 148 48" fill="none" stroke="var(--ink-strong)" stroke-width="1.8"/><line x1="104" y1="8" x2="104" y2="56" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 2"/></svg><figcaption>Traffic-Light Backtest</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A: FLAT ROWS ================= -->
+  <section class="section" data-variant-panel="a" hidden>
+    <div class="section-grid">
+      <div class="section-heading"><h2>Expertise</h2><p>Quantitative Risk &amp; Model Validation</p></div>
+      <div>
+        <div class="flat-row">
+          <div>
+            <h3 class="stage-h3">Curves, Derivatives &amp; Market Data</h3>
+            <div class="pair">
+              <div class="sub"><strong>Derivative Pricing</strong><span>Multi-curve SOFR bootstrapping, swaps, caps, floors, swaptions, credit, and FX instruments.</span></div>
+              <div class="sub"><strong>Open Source Risk Engine</strong><span>XML market configuration, Python trade adaptors, and C++ QuantLib parity checks.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 160 66" aria-hidden="true"><line x1="8" y1="54" x2="152" y2="54" stroke="var(--hairline)" stroke-width="1"/><path d="M12 46 C 40 34, 72 22, 108 18 S 136 16, 148 14" fill="none" stroke="var(--accent)" stroke-width="2.2"/><circle cx="12" cy="46" r="2.8" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="58" cy="27" r="2.8" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="108" cy="18" r="2.8" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="148" cy="14" r="2.8" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/></svg><figcaption>Discount &amp; Fwd Spline</figcaption></figure>
+        </div>
+        <div class="flat-row">
+          <div>
+            <h3 class="stage-h3">Counterparty Credit &amp; XVA Engine</h3>
+            <div class="pair">
+              <div class="sub"><strong>XVA Modelling</strong><span>CVA, DVA, FVA, MVA, and KVA attribution alongside Jacobian par sensitivities.</span></div>
+              <div class="sub"><strong>Counterparty Risk</strong><span>Monte Carlo PFE profiles, ISDA SIMM initial margin, and CSA netting mechanics.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 160 66" aria-hidden="true"><line x1="8" y1="42" x2="152" y2="42" stroke="var(--hairline)" stroke-width="1"/><rect x="16" y="14" width="22" height="28" rx="2" fill="var(--accent)"/><rect x="46" y="42" width="22" height="14" rx="2" fill="var(--green)"/><rect x="76" y="22" width="22" height="20" rx="2" fill="var(--blue)"/><rect x="106" y="29" width="22" height="13" rx="2" fill="var(--ink-soft)"/><g fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle"><text x="27" y="10">CVA</text><text x="57" y="64">DVA</text><text x="87" y="18">FVA</text><text x="117" y="25">KVA</text></g></svg><figcaption>XVA Bridge</figcaption></figure>
+        </div>
+        <div class="flat-row">
+          <div>
+            <h3 class="stage-h3">Validation &amp; Supervisory Governance</h3>
+            <div class="pair">
+              <div class="sub"><strong>Model Validation</strong><span>Historical risk-factor backtesting, challenger prototypes, and stress testing.</span></div>
+              <div class="sub"><strong>Regulatory Compliance</strong><span>Audit-ready documentation aligned with PRA SS1/23, FRTB, and Basel IV.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 160 66" aria-hidden="true"><rect x="8" y="10" width="96" height="44" rx="3" fill="var(--green)" opacity="0.14"/><rect x="104" y="10" width="28" height="44" rx="3" fill="#f59e0b" opacity="0.18"/><rect x="132" y="10" width="20" height="44" rx="3" fill="var(--accent)" opacity="0.18"/><path d="M12 46 Q 48 16, 74 28 T 148 48" fill="none" stroke="var(--ink-strong)" stroke-width="1.8"/><line x1="104" y1="8" x2="104" y2="56" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 2"/></svg><figcaption>Traffic-Light Backtest</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B: SEGMENTED STAGE ================= -->
+  <section class="section" data-variant-panel="b" hidden>
+    <div class="section-grid">
+      <div class="section-heading"><h2>Expertise</h2><p>Quantitative Risk &amp; Model Validation</p></div>
+      <div>
+        <div class="seg" role="tablist" aria-label="Lifecycle stage">
+          <button type="button" role="tab" data-stage-btn="cal" aria-selected="true">Calibration &amp; pricing</button>
+          <button type="button" role="tab" data-stage-btn="xva" aria-selected="false">Exposure &amp; valuation</button>
+          <button type="button" role="tab" data-stage-btn="val" aria-selected="false">Independent challenge</button>
+        </div>
+
+        <div class="stage-panel" data-stage-panel="cal">
+          <div>
+            <h3 class="stage-h3">Curves, Derivatives &amp; Market Data</h3>
+            <div class="pair">
+              <div class="sub"><strong>Derivative Pricing</strong><span>Multi-curve SOFR bootstrapping, swaps, caps, floors, swaptions, credit, and FX instruments.</span></div>
+              <div class="sub"><strong>Open Source Risk Engine</strong><span>XML market configuration, Python trade adaptors, and C++ QuantLib parity checks.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="162" x2="456" y2="162" stroke="var(--hairline)" stroke-width="1.5"/><path class="draw" style="--len:480" d="M36 132 C 130 96, 230 62, 330 50 S 428 42, 448 38" fill="none" stroke="var(--accent)" stroke-width="3.5"/><g class="fade-late"><circle cx="36" cy="132" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><circle cx="168" cy="84" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><circle cx="330" cy="50" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><circle cx="448" cy="38" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/></g></svg><figcaption>Discount &amp; Fwd Spline</figcaption></figure>
+        </div>
+
+        <div class="stage-panel" data-stage-panel="xva" hidden>
+          <div>
+            <h3 class="stage-h3">Counterparty Credit &amp; XVA Engine</h3>
+            <div class="pair">
+              <div class="sub"><strong>XVA Modelling</strong><span>CVA, DVA, FVA, MVA, and KVA attribution alongside Jacobian par sensitivities.</span></div>
+              <div class="sub"><strong>Counterparty Risk</strong><span>Monte Carlo PFE profiles, ISDA SIMM initial margin, and CSA netting mechanics.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="100" x2="456" y2="100" stroke="var(--hairline)" stroke-width="1.5"/><rect class="bar" style="animation-delay:.05s" x="66" y="34" width="58" height="66" rx="4" fill="var(--accent)"/><rect class="bar bar-neg" style="animation-delay:.18s" x="166" y="100" width="58" height="40" rx="4" fill="var(--green)"/><rect class="bar" style="animation-delay:.31s" x="266" y="54" width="58" height="46" rx="4" fill="var(--blue)"/><rect class="bar" style="animation-delay:.44s" x="366" y="68" width="58" height="32" rx="4" fill="var(--ink-soft)"/><g class="fade-late" fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle"><text x="95" y="24">CVA</text><text x="195" y="162">DVA</text><text x="295" y="44">FVA</text><text x="395" y="58">KVA</text></g></svg><figcaption>XVA Bridge</figcaption></figure>
+        </div>
+
+        <div class="stage-panel" data-stage-panel="val" hidden>
+          <div>
+            <h3 class="stage-h3">Validation &amp; Supervisory Governance</h3>
+            <div class="pair">
+              <div class="sub"><strong>Model Validation</strong><span>Historical risk-factor backtesting, challenger prototypes, and stress testing.</span></div>
+              <div class="sub"><strong>Regulatory Compliance</strong><span>Audit-ready documentation aligned with PRA SS1/23, FRTB, and Basel IV.</span></div>
+            </div>
+          </div>
+          <figure class="viz"><svg viewBox="0 0 480 200" aria-hidden="true"><rect x="24" y="28" width="300" height="132" rx="6" fill="var(--green)" opacity="0.14"/><rect x="324" y="28" width="86" height="132" rx="6" fill="#f59e0b" opacity="0.18"/><rect x="410" y="28" width="46" height="132" rx="6" fill="var(--accent)" opacity="0.18"/><path class="draw" style="--len:520" d="M36 136 Q 130 52, 220 86 T 452 140" fill="none" stroke="var(--ink-strong)" stroke-width="3"/><line x1="324" y1="20" x2="324" y2="168" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/></svg><figcaption>Traffic-Light Backtest</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C: PINNED STEPPER ================= -->
+  <section class="section" data-variant-panel="c" hidden>
+    <div class="section-grid">
+      <div class="section-heading"><h2>Expertise</h2><p>Quantitative Risk &amp; Model Validation</p></div>
+      <div class="pinned" id="pinnedWrap">
+        <div class="pinned-viz">
+          <figure class="viz" data-pin-viz="cal"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="162" x2="456" y2="162" stroke="var(--hairline)" stroke-width="1.5"/><path d="M36 132 C 130 96, 230 62, 330 50 S 428 42, 448 38" fill="none" stroke="var(--accent)" stroke-width="3.5"/><circle cx="36" cy="132" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><circle cx="168" cy="84" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><circle cx="330" cy="50" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><circle cx="448" cy="38" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/></svg><figcaption>Discount &amp; Fwd Spline</figcaption></figure>
+          <figure class="viz" data-pin-viz="xva" hidden><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="100" x2="456" y2="100" stroke="var(--hairline)" stroke-width="1.5"/><rect x="66" y="34" width="58" height="66" rx="4" fill="var(--accent)"/><rect x="166" y="100" width="58" height="40" rx="4" fill="var(--green)"/><rect x="266" y="54" width="58" height="46" rx="4" fill="var(--blue)"/><rect x="366" y="68" width="58" height="32" rx="4" fill="var(--ink-soft)"/><g fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle"><text x="95" y="24">CVA</text><text x="195" y="162">DVA</text><text x="295" y="44">FVA</text><text x="395" y="58">KVA</text></g></svg><figcaption>XVA Bridge</figcaption></figure>
+          <figure class="viz" data-pin-viz="val" hidden><svg viewBox="0 0 480 200" aria-hidden="true"><rect x="24" y="28" width="300" height="132" rx="6" fill="var(--green)" opacity="0.14"/><rect x="324" y="28" width="86" height="132" rx="6" fill="#f59e0b" opacity="0.18"/><rect x="410" y="28" width="46" height="132" rx="6" fill="var(--accent)" opacity="0.18"/><path d="M36 136 Q 130 52, 220 86 T 452 140" fill="none" stroke="var(--ink-strong)" stroke-width="3"/><line x1="324" y1="20" x2="324" y2="168" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/></svg><figcaption>Traffic-Light Backtest</figcaption></figure>
+        </div>
+        <div>
+          <div class="pin-row is-active" data-pin-row="cal">
+            <h3 class="stage-h3">Curves, Derivatives &amp; Market Data</h3>
+            <div class="pair">
+              <div class="sub"><strong>Derivative Pricing</strong><span>Multi-curve SOFR bootstrapping, swaps, caps, floors, swaptions, credit, and FX instruments.</span></div>
+              <div class="sub"><strong>Open Source Risk Engine</strong><span>XML market configuration, Python trade adaptors, and C++ QuantLib parity checks.</span></div>
+            </div>
+          </div>
+          <div class="pin-row" data-pin-row="xva">
+            <h3 class="stage-h3">Counterparty Credit &amp; XVA Engine</h3>
+            <div class="pair">
+              <div class="sub"><strong>XVA Modelling</strong><span>CVA, DVA, FVA, MVA, and KVA attribution alongside Jacobian par sensitivities.</span></div>
+              <div class="sub"><strong>Counterparty Risk</strong><span>Monte Carlo PFE profiles, ISDA SIMM initial margin, and CSA netting mechanics.</span></div>
+            </div>
+          </div>
+          <div class="pin-row" data-pin-row="val">
+            <h3 class="stage-h3">Validation &amp; Supervisory Governance</h3>
+            <div class="pair">
+              <div class="sub"><strong>Model Validation</strong><span>Historical risk-factor backtesting, challenger prototypes, and stress testing.</span></div>
+              <div class="sub"><strong>Regulatory Compliance</strong><span>Audit-ready documentation aligned with PRA SS1/23, FRTB, and Basel IV.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-stub"><div class="next-inner"><span>Publications — next section (stub)</span><span>scroll ↓</span></div></div>
+</div>
+
+<p class="state-line" id="stateLine" aria-live="polite"></p>
+
+<nav class="switcher" aria-label="Prototype variant switcher">
+  <span class="tag">PROTOTYPE</span>
+  <button type="button" class="arrow" id="prevBtn" aria-label="Previous variant">‹</button>
+  <span class="label" id="variantLabel">—</span>
+  <button type="button" class="arrow" id="nextBtn" aria-label="Next variant">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="darkToggle" aria-pressed="false">Dark</button>
+</nav>
+
+<script>
+(function () {
+  var variants = [
+    { key: "cur", name: "Current (shipped)", note: "state: ?variant=cur — 3 bordered cards, Stage kickers, boxed mini-viz. Baseline to beat." },
+    { key: "a",   name: "A · Flat rows",     note: "state: ?variant=a — cards + kickers + viz boxes removed, hairline rows. Cost: content + CSS, no JS." },
+    { key: "b",   name: "B · Segmented stage", note: "state: ?variant=b — segmented control swaps copy + animated large viz. Cost: JS + markup rewrite." },
+    { key: "c",   name: "C · Pinned stepper", note: "state: ?variant=c — sticky viz follows rows as you scroll. Cost: JS + restructure; judge the scroll feel." }
+  ];
+  var params = new URLSearchParams(location.search);
+  var current = params.get("variant") || "cur";
+  function idx() { return Math.max(0, variants.findIndex(function (v) { return v.key === current; })); }
+  function show(v) {
+    current = v;
+    document.querySelectorAll("[data-variant-panel]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-variant-panel") !== v;
+    });
+    var cur = variants[idx()];
+    document.getElementById("variantLabel").textContent = cur.key.toUpperCase() + " — " + cur.name;
+    document.getElementById("stateLine").textContent = cur.note;
+    var url = new URL(location.href);
+    url.searchParams.set("variant", v);
+    history.replaceState(null, "", url);
+    if (v === "b") playStage(document.querySelector('[aria-selected="true"]')?.dataset.stageBtn || "cal");
+  }
+  function cycle(dir) {
+    var i = idx();
+    show(variants[(i + dir + variants.length) % variants.length].key);
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () { cycle(1); });
+  document.getElementById("prevBtn").addEventListener("click", function () { cycle(-1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    /* in variant B the segmented tabs own arrow keys */
+    if (current === "b" && t && t.hasAttribute && t.hasAttribute("data-stage-btn")) return;
+    cycle(e.key === "ArrowRight" ? 1 : -1);
+  });
+
+  /* --- B: segmented stage --- */
+  function playStage(key) {
+    document.querySelectorAll("[data-stage-btn]").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.dataset.stageBtn === key ? "true" : "false");
+    });
+    document.querySelectorAll("[data-stage-panel]").forEach(function (p) {
+      var on = p.dataset.stagePanel === key;
+      p.hidden = !on;
+      p.classList.remove("play");
+      if (on) { void p.offsetWidth; p.classList.add("play"); }
+    });
+  }
+  document.querySelectorAll("[data-stage-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () { playStage(btn.dataset.stageBtn); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var btns = Array.prototype.slice.call(document.querySelectorAll("[data-stage-btn]"));
+      var i = btns.indexOf(btn);
+      var next = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      next.focus(); playStage(next.dataset.stageBtn);
+    });
+  });
+
+  /* --- C: pinned stepper --- */
+  var pinObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var key = en.target.dataset.pinRow;
+      document.querySelectorAll("[data-pin-row]").forEach(function (r) {
+        r.classList.toggle("is-active", r.dataset.pinRow === key);
+      });
+      document.querySelectorAll("[data-pin-viz]").forEach(function (fig) {
+        fig.hidden = fig.dataset.pinViz !== key;
+      });
+    });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  document.querySelectorAll("[data-pin-row]").forEach(function (r) { pinObs.observe(r); });
+
+  var darkToggle = document.getElementById("darkToggle");
+  function setDark(on) {
+    document.body.classList.toggle("dark", on);
+    darkToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    darkToggle.textContent = on ? "Light" : "Dark";
+  }
+  darkToggle.addEventListener("click", function () { setDark(!document.body.classList.contains("dark")); });
+  if (params.get("dark") === "1") setDark(true);
+  show(variants[idx()] && variants[idx()].key === current ? current : "cur");
+})();
+</script>
+</body>
+</html>
