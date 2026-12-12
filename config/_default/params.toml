@@ -161,7 +161,7 @@ link_authors = true
 
 # Load JS plugins
 #   E.g. To load `/assets/js/custom.js`, set `plugins_js = ["custom"]`.
-plugins_js  = []
+plugins_js  = ["expertise-tabs"]
 
 # Available address formats.
 [address_formats]
