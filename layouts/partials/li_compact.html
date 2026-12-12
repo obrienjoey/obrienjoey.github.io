@@ -71,7 +71,7 @@
   <div class="stream-feature-content">
     <div class="stream-feature-top">
       <div class="stream-feature-kicker">
-        <span class="badge-journal badge-journal-on-dark">{{ if $kicker_series }}Featured &middot; {{ $kicker_series }}{{ else }}Featured Post{{ end }}</span>
+        {{ with $kicker_series }}<span class="badge-journal badge-journal-on-dark">{{ . }}</span>{{ end }}
         <span class="pub-year">{{ if and $topic (ne $topic $kicker_series) }}{{ $topic }} &middot; {{ end }}{{ $item.Date.Format "2006" }}</span>
       </div>
       <h3 class="pub-title pub-title-on-dark">

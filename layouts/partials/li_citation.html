@@ -15,15 +15,15 @@
 <div class="pub-list-item pub-feature">
   <div class="pub-feature-top">
     <div class="pub-card-header">
+      {{ if or $item.Params.publication_short $item.Params.publication }}
       <div class="pub-journal-badge">
         {{ if $item.Params.publication_short }}
           <span class="badge-journal badge-journal-on-dark"><i class="fas fa-book-open mr-1"></i> {{ $item.Params.publication_short | markdownify }}</span>
-        {{ else if $item.Params.publication }}
-          <span class="badge-journal badge-journal-on-dark"><i class="fas fa-book-open mr-1"></i> {{ $item.Params.publication | markdownify }}</span>
         {{ else }}
-          <span class="badge-journal badge-journal-on-dark"><i class="fas fa-file-alt mr-1"></i> Research Paper</span>
+          <span class="badge-journal badge-journal-on-dark"><i class="fas fa-book-open mr-1"></i> {{ $item.Params.publication | markdownify }}</span>
         {{ end }}
       </div>
+      {{ end }}
       <div class="pub-year">
         {{ $item.Date.Format "2006" }}
       </div>
