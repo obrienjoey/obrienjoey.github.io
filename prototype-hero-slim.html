@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+PROTOTYPE — throwaway, not production. (mattpocock/skills prototype, UI branch, sub-shape B per repo convention: standalone prototype-*.html on a prototype/* branch.)
+Question: should the shipped hero lose its 3-column topic strip and
+its 3 secondary text links, and if the dossier card stays, how big
+should the thesis headline get? (Proposal 1 of the Gemini-skill audit.)
+
+Answer shape: 4 panels on one route, switchable via ?variant=cur|a|b|c
+(default cur), floating bottom bar (arrows + label + arrow keys),
+?dark=1 forces dark mode. Run: python -m http.server 8092  (repo root)
+then /prototype-hero-slim.html?variant=a  — or just double-click.
+
+  Cur  Current (shipped) — dossier card + thesis 2.45rem + 23-word
+    lead + 3-col typographic strip + primary CTA + 3 text links.
+  A    Deletion — literal proposal 1: strip and text links removed,
+    thesis scaled to 2.95rem inside the same dossier+thesis split,
+    single CTA. Cost: delete markup in authors/admin/_index.md,
+    one CSS size. No layout restructure.
+  B    Identity bar — dossier demoted to a horizontal masthead bar
+    (avatar, name/role, inline facts, socials); thesis commands the
+    full width at clamp(2.7rem,4.6vw,4.1rem); lead + single CTA on
+    the lower horizon. Cost: about-widget restructure (superuser
+    branch) + CSS.
+  C    Ledger sheet — no card at all: full-width thesis first, then
+    lead+CTA left, borderless dossier ledger (avatar, name, facts,
+    socials) as plain hairline rows right. Cost: about-widget
+    restructure, similar to B, different hierarchy.
+
+Below the fold (unchanged stub in all variants): Expertise margin
+heading + first lifecycle stage, so the fold/peeking can be judged.
+Dossier facts, socials, lead and thesis are the real shipped copy.
+
+VERDICT (2026-12-12): Current wins. No hero change shipped — the
+dossier split, typographic strip and secondary text links stay.
+This file remains on prototype/hero-slim as the primary source.
+============================================================ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE — Hero slim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,0&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --accent:#b4232e; --accent-strong:#8e1a24; --accent-bright:#e05a66;
+    --paper:#f6f3ed; --card:#fffdf9; --wash:#f0eadd; --hairline:#e7e1d6;
+    --ink-strong:#262019; --ink-body:#3d3830; --ink:#4d4437; --ink-soft:#574d3e;
+    --display:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  body.dark {
+    --accent:#e05a66; --paper:#0f172a; --card:#111e33; --wash:#1e293b;
+    --hairline:#273549; --ink-strong:#f8fafc; --ink-body:#cbd5e1; --ink:#cbd5e1; --ink-soft:#94a3b8;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:#ddd6c8; color:var(--ink-body); font-family:var(--sans); min-height:100vh; }
+  body.dark { background:#070c16; }
+  .frame { max-width:1240px; margin:1.5rem auto 0; background:var(--paper); box-shadow:0 18px 50px rgba(15,23,42,.22); border-radius:4px; overflow:hidden; }
+  .proto-nav { background:rgba(15,23,42,.95); color:#e2e8f0; display:flex; align-items:center; gap:1.4rem; padding:.8rem 1.6rem; font-size:.92rem; }
+  .proto-nav .brand { font-family:var(--sans); font-weight:700; font-size:1.15rem; color:#fff; letter-spacing:-.01em; }
+  .proto-nav .brand .dot, .proto-nav a.active { color:var(--accent-bright); }
+  .proto-nav .mark { border:1px solid rgba(255,255,255,.22); border-radius:6px; padding:.3rem .45rem; font-weight:700; font-size:.78rem; }
+  .proto-nav a { color:#e2e8f0; text-decoration:none; }
+  .proto-nav a.active { font-weight:600; }
+  .proto-nav .spacer { flex:1; }
+  @media (max-width:760px){ .proto-nav a:not(.brand){display:none;} }
+  .home-section { padding:2.5rem 3rem 3rem; background-image:radial-gradient(rgba(38,32,25,.06) 1px,transparent 1px); background-size:24px 24px; }
+  body.dark .home-section { background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px); }
+  .container { max-width:1140px; margin:0 auto; }
+  @media (max-width:760px){ .home-section{padding:2rem 1.25rem 2.5rem;} }
+
+  /* shared bits */
+  .thesis { font-family:var(--display); font-optical-sizing:auto; font-size:2.45rem; font-weight:600; line-height:1.15; letter-spacing:-.03em; color:var(--ink-strong); margin:0 0 .9rem; }
+  .lead { font-size:1.05rem; line-height:1.7; color:var(--ink-body); margin:0; max-width:60ch; }
+  .btn-primary { display:inline-flex; align-items:center; gap:.45rem; padding:.62rem 1.25rem; border-radius:8px; font-weight:600; font-size:.875rem; text-decoration:none; background:var(--accent); border:1px solid var(--accent); color:#fff; transition:background-color .15s ease,border-color .15s ease; }
+  .btn-primary:hover { background:var(--accent-strong); border-color:var(--accent-strong); }
+  body.dark .btn-primary { background:var(--accent-bright); border-color:var(--accent-bright); color:#0f172a; }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.25rem; margin-top:1.5rem; }
+  .text-links { display:inline-flex; flex-wrap:wrap; gap:.4rem 1.25rem; align-items:center; }
+  .text-links a { font-weight:600; font-size:.875rem; color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--hairline); }
+  .text-links a:hover { color:var(--accent); text-decoration-color:var(--accent); }
+  .socials { display:flex; gap:.35rem; flex-wrap:wrap; }
+  .socials a { width:44px; height:44px; border-radius:8px; background:var(--wash); border:1px solid var(--hairline); color:var(--ink-strong); display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; text-decoration:none; transition:border-color .15s ease,color .15s ease; }
+  .socials a:hover { border-color:var(--accent); color:var(--accent); }
+  .dossier ul, .ledger ul { list-style:none; margin:0; padding:0; }
+  .dossier li, .ledger li { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; padding:.42rem 0; border-bottom:1px dashed var(--hairline); font-family:var(--mono); font-size:.8125rem; }
+  .dossier li:last-child, .ledger li:last-child { border-bottom:0; }
+  .dk { color:var(--ink-soft); } .dv { color:var(--ink-strong); font-weight:500; text-align:right; }
+
+  /* cur + a: dossier split */
+  .hero-grid { display:grid; grid-template-columns:340px 1fr; gap:2.75rem; align-items:start; }
+  .dossier { background:var(--card); border:1px solid var(--hairline); border-radius:16px; padding:1.55rem; text-align:center; box-shadow:0 6px 20px rgba(15,23,42,.04); }
+  .dossier img { width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid var(--hairline); margin-bottom:.85rem; }
+  .dossier .d-name { font-family:var(--sans); font-weight:700; font-size:1.5rem; letter-spacing:-.01em; color:var(--ink-strong); margin:0 0 .25rem; }
+  .dossier .d-sub { font-family:var(--mono); font-size:.8125rem; color:var(--ink-soft); padding-bottom:1.15rem; border-bottom:1px solid var(--hairline); margin-bottom:1.15rem; }
+  .dossier ul { margin-bottom:1.2rem; text-align:left; }
+  .dossier .socials { justify-content:center; }
+  .strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; border-top:1px solid var(--hairline); padding-top:1.15rem; margin-top:1.35rem; }
+  .strip h3 { font-family:var(--display); font-size:1.08rem; font-weight:600; color:var(--ink-strong); margin:0 0 .3rem; }
+  .strip p { font-size:.875rem; line-height:1.55; color:var(--ink-soft); margin:0; }
+  .v-a .thesis { font-size:2.95rem; line-height:1.12; }
+  .v-a .lead { margin-bottom:.5rem; }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} .strip{grid-template-columns:1fr;} .v-a .thesis{font-size:2.2rem;} .thesis{font-size:1.9rem;} }
+
+  /* b: identity bar */
+  .idbar { display:flex; align-items:center; gap:1.1rem; padding-bottom:1.35rem; margin-bottom:1.9rem; border-bottom:1px solid var(--hairline); flex-wrap:wrap; }
+  .idbar img { width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid var(--hairline); flex:none; }
+  .idbar .who .b-name { font-family:var(--sans); font-weight:700; font-size:1.15rem; color:var(--ink-strong); margin:0; line-height:1.25; }
+  .idbar .who .b-role { font-family:var(--mono); font-size:.8125rem; color:var(--ink-soft); margin:.15rem 0 0; }
+  .idbar .facts { flex:1 1 320px; margin:0; font-family:var(--mono); font-size:.8125rem; line-height:1.7; color:var(--ink-soft); }
+  .idbar .facts b { color:var(--ink-strong); font-weight:500; }
+  .idbar .socials a { width:38px; height:38px; font-size:.85rem; }
+  .v-b .thesis { font-size:clamp(2.7rem,4.6vw,4.1rem); line-height:1.04; letter-spacing:-.035em; margin-bottom:1.4rem; max-width:22ch; }
+  .v-b .lower { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+  .v-b .cta-row { margin-top:0; flex:none; }
+  @media (max-width:760px){ .v-b .thesis{font-size:2.35rem;} .idbar .facts{flex-basis:100%;} }
+
+  /* c: ledger sheet */
+  .v-c .thesis { font-size:clamp(2.5rem,4.2vw,3.7rem); line-height:1.06; letter-spacing:-.035em; max-width:24ch; margin-bottom:1.75rem; }
+  .v-c .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:3rem; align-items:start; }
+  .ledger .who { display:flex; align-items:center; gap:.85rem; margin-bottom:1rem; }
+  .ledger img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--hairline); }
+  .ledger .l-name { font-family:var(--sans); font-weight:700; font-size:1.05rem; color:var(--ink-strong); margin:0; }
+  .ledger .l-role { font-family:var(--mono); font-size:.8125rem; color:var(--ink-soft); margin:.15rem 0 0; }
+  .ledger ul { margin-bottom:1.1rem; }
+  .v-c .cta-row { margin-top:1.6rem; }
+  @media (max-width:900px){ .v-c .cols{grid-template-columns:1fr; gap:1.75rem;} .v-c .thesis{font-size:2.2rem;} }
+
+  /* below-fold stub (same in all variants) */
+  .below { border-top:1px solid var(--hairline); background:var(--paper); padding:2.25rem 3rem 2.5rem; }
+  .below .container { display:grid; grid-template-columns:280px 1fr; gap:2.75rem; }
+  .below h2 { font-family:var(--display); font-size:2.3rem; font-weight:600; letter-spacing:-.03em; line-height:1.05; color:var(--ink-strong); margin:0 0 .5rem; }
+  .below .sub { font-size:1.05rem; color:var(--ink-soft); margin:0; }
+  .below .stage { border:1px solid var(--hairline); border-left:3px solid var(--accent); border-radius:14px; background:var(--card); padding:1.1rem 1.4rem; font-size:.875rem; color:var(--ink-soft); }
+  .below .stage b { display:block; font-family:var(--display); font-size:1.22rem; color:var(--ink-strong); margin-bottom:.3rem; }
+  @media (max-width:900px){ .below{padding:2rem 1.25rem;} .below .container{grid-template-columns:1fr;} }
+
+  /* prototype chrome (not part of any variant) */
+  .state-line { max-width:1240px; margin:.9rem auto 6.5rem; padding:0 1rem; font-family:var(--mono); font-size:.8125rem; color:#3d3830; text-align:center; }
+  body.dark .state-line { color:#94a3b8; }
+  .switcher { position:fixed; left:50%; transform:translateX(-50%); bottom:1.1rem; z-index:50; display:flex; align-items:center; gap:.55rem; background:#0f172a; color:#e2e8f0; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:.5rem .6rem; box-shadow:0 14px 36px rgba(0,0,0,.38); font-family:var(--sans); }
+  .switcher .tag { font-weight:700; font-size:.68rem; letter-spacing:.06em; color:var(--accent-bright); padding:0 .35rem 0 .6rem; }
+  .switcher button { appearance:none; border:1px solid rgba(255,255,255,.18); background:transparent; color:#e2e8f0; border-radius:999px; padding:.42rem .8rem; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+  .switcher button:hover, .switcher button:focus-visible { border-color:var(--accent-bright); color:#fff; outline:none; }
+  .switcher button[aria-pressed="true"] { background:var(--accent-bright); border-color:var(--accent-bright); color:#0f172a; }
+  .switcher .arrow { width:2.1rem; height:2.1rem; padding:0; font-size:1rem; line-height:1; }
+  .switcher .label { min-width:11.5rem; text-align:center; font-size:.82rem; font-weight:600; color:#fff; }
+  .switcher .sep { width:1px; height:1.4rem; background:rgba(255,255,255,.18); }
+  @media (max-width:640px){ .switcher{flex-wrap:wrap; justify-content:center; border-radius:18px; max-width:calc(100vw - 1.5rem);} .switcher .label{min-width:9rem;} }
+  @media (prefers-reduced-motion: reduce){ * { transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <nav class="proto-nav" aria-label="Prototype navigation (stub)">
+    <span class="mark">JO.</span><span class="brand">Joey O&rsquo;Brien<span class="dot">.</span></span>
+    <a href="#">Expertise</a><a href="#">Publications</a><a href="#" class="active">Posts</a><a href="#">Media &amp; Speaking</a><a href="#">Portfolio</a><a href="#">Contact</a>
+    <span class="spacer"></span><span>⌕</span><span>☾</span>
+  </nav>
+
+  <!-- CUR: shipped -->
+  <section class="home-section" data-variant-panel="cur" hidden>
+    <div class="container hero-grid">
+      <div class="dossier">
+        <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+        <p class="d-name">Joey O&rsquo;Brien</p>
+        <p class="d-sub">Principal Consultant · LSEG</p>
+        <ul>
+          <li><span class="dk">Division</span><span class="dv">Quant Services</span></li>
+          <li><span class="dk">Doctorate</span><span class="dv">Applied Math, UL</span></li>
+          <li><span class="dk">Focus</span><span class="dv">XVA · CCR · SS1/23</span></li>
+          <li><span class="dk">Stack</span><span class="dv">Python · C++ · R · ORE</span></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div>
+        <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+        <p class="lead">I validate counterparty credit risk and XVA models at <a href="#" style="color:var(--accent)">LSEG</a>, build on open-source risk engines, and write about agentic AI in risk.</p>
+        <div class="strip">
+          <div><h3>Quant finance &amp; XVA</h3><p>CVA, FVA, PFE and SIMM validation.</p></div>
+          <div><h3>Risk engines &amp; ORE</h3><p>Implementation, vendor replacement, migrations.</p></div>
+          <div><h3>AI risk workflows</h3><p>Agentic AI, Python and R pipelines.</p></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="#">See Lifecycle Expertise</a>
+          <span class="text-links"><a href="#">Podcast &amp; Talks</a><a href="#">Research &amp; Papers</a><a href="#">Get in Touch</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A: Deletion -->
+  <section class="home-section" data-variant-panel="a" hidden>
+    <div class="container hero-grid v-a">
+      <div class="dossier">
+        <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+        <p class="d-name">Joey O&rsquo;Brien</p>
+        <p class="d-sub">Principal Consultant · LSEG</p>
+        <ul>
+          <li><span class="dk">Division</span><span class="dv">Quant Services</span></li>
+          <li><span class="dk">Doctorate</span><span class="dv">Applied Math, UL</span></li>
+          <li><span class="dk">Focus</span><span class="dv">XVA · CCR · SS1/23</span></li>
+          <li><span class="dk">Stack</span><span class="dv">Python · C++ · R · ORE</span></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div>
+        <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+        <p class="lead">I validate counterparty credit risk and XVA models at <a href="#" style="color:var(--accent)">LSEG</a>, build on open-source risk engines, and write about agentic AI in risk.</p>
+        <div class="cta-row" style="margin-top:1.75rem">
+          <a class="btn-primary" href="#">See Lifecycle Expertise</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B: Identity bar -->
+  <section class="home-section" data-variant-panel="b" hidden>
+    <div class="container v-b">
+      <div class="idbar">
+        <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+        <div class="who">
+          <p class="b-name">Joey O&rsquo;Brien</p>
+          <p class="b-role">Principal Consultant · LSEG</p>
+        </div>
+        <p class="facts"><b>Quant Services</b> · Doctorate, Applied Math, UL · <b>Focus:</b> XVA · CCR · SS1/23 · <b>Stack:</b> Python · C++ · R · ORE</p>
+        <div class="socials">
+          <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+      <div class="lower">
+        <p class="lead">I validate counterparty credit risk and XVA models at <a href="#" style="color:var(--accent)">LSEG</a>, build on open-source risk engines, and write about agentic AI in risk.</p>
+        <div class="cta-row"><a class="btn-primary" href="#">See Lifecycle Expertise</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C: Ledger sheet -->
+  <section class="home-section" data-variant-panel="c" hidden>
+    <div class="container v-c">
+      <h1 class="thesis">Quantitative risk modelling, open-source pricing engines, and complex data.</h1>
+      <div class="cols">
+        <div>
+          <p class="lead">I validate counterparty credit risk and XVA models at <a href="#" style="color:var(--accent)">LSEG</a>, build on open-source risk engines, and write about agentic AI in risk.</p>
+          <div class="cta-row"><a class="btn-primary" href="#">See Lifecycle Expertise</a></div>
+        </div>
+        <div class="ledger">
+          <div class="who">
+            <img src="content/authors/admin/avatar.jpg" alt="Joey O'Brien">
+            <div>
+              <p class="l-name">Joey O&rsquo;Brien</p>
+              <p class="l-role">Principal Consultant · LSEG</p>
+            </div>
+          </div>
+          <ul>
+            <li><span class="dk">Division</span><span class="dv">Quant Services</span></li>
+            <li><span class="dk">Doctorate</span><span class="dv">Applied Math, UL</span></li>
+            <li><span class="dk">Focus</span><span class="dv">XVA · CCR · SS1/23</span></li>
+            <li><span class="dk">Stack</span><span class="dv">Python · C++ · R · ORE</span></li>
+          </ul>
+          <div class="socials">
+            <a href="#" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="#" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- unchanged below-fold stub -->
+  <div class="below">
+    <div class="container">
+      <div><h2>Expertise</h2><p class="sub">Quantitative Risk &amp; Model Validation</p></div>
+      <div class="stage"><b>Curves, Derivatives &amp; Market Data</b>Multi-curve SOFR bootstrapping, swaps, caps, floors, swaptions — first stage card, unchanged in all variants.</div>
+    </div>
+  </div>
+</div>
+
+<p class="state-line" id="stateLine" aria-live="polite"></p>
+
+<nav class="switcher" aria-label="Prototype variant switcher">
+  <span class="tag">PROTOTYPE</span>
+  <button type="button" class="arrow" id="prevBtn" aria-label="Previous variant">‹</button>
+  <span class="label" id="variantLabel">—</span>
+  <button type="button" class="arrow" id="nextBtn" aria-label="Next variant">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="darkToggle" aria-pressed="false">Dark</button>
+</nav>
+
+<script>
+(function () {
+  var variants = [
+    { key: "cur", name: "Current (shipped)", note: "state: ?variant=cur — dossier card + strip + 3 text links. Baseline to beat." },
+    { key: "a",   name: "A · Deletion",      note: "state: ?variant=a — strip + text links removed, thesis 2.95rem, single CTA. Cost: content deletion + one CSS size." },
+    { key: "b",   name: "B · Identity bar",  note: "state: ?variant=b — dossier demoted to masthead bar, full-width thesis. Cost: about-widget restructure." },
+    { key: "c",   name: "C · Ledger sheet",  note: "state: ?variant=c — thesis first, borderless ledger right. Cost: about-widget restructure, different hierarchy." }
+  ];
+  var params = new URLSearchParams(location.search);
+  var current = params.get("variant") || "cur";
+  function idx() { return Math.max(0, variants.findIndex(function (v) { return v.key === current; })); }
+  function show(v) {
+    current = v;
+    document.querySelectorAll("[data-variant-panel]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-variant-panel") !== v;
+    });
+    var cur = variants[idx()];
+    document.getElementById("variantLabel").textContent = cur.key.toUpperCase() + " — " + cur.name;
+    document.getElementById("stateLine").textContent = cur.note;
+    var url = new URL(location.href);
+    url.searchParams.set("variant", v);
+    history.replaceState(null, "", url);
+  }
+  function cycle(dir) {
+    var i = idx();
+    show(variants[(i + dir + variants.length) % variants.length].key);
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () { cycle(1); });
+  document.getElementById("prevBtn").addEventListener("click", function () { cycle(-1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    cycle(e.key === "ArrowRight" ? 1 : -1);
+  });
+  var darkToggle = document.getElementById("darkToggle");
+  function setDark(on) {
+    document.body.classList.toggle("dark", on);
+    darkToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    darkToggle.textContent = on ? "Light" : "Dark";
+  }
+  darkToggle.addEventListener("click", function () { setDark(!document.body.classList.contains("dark")); });
+  if (params.get("dark") === "1") setDark(true);
+  show(idx() >= 0 && variants[idx()].key === current ? current : "cur");
+})();
+</script>
+</body>
+</html>
