@@ -22,6 +22,9 @@
       {{ end }}
     {{ end }}
 
+    {{ $proj := . }}
+    {{ $card_img := "" }}
+    {{ with $meta.image }}{{ $card_img = $proj.Resources.GetMatch . }}{{ end }}
     {{ $project := .Title }}
     {{ $summary := "" }}
     {{ with $meta.summary }}{{ $summary = . }}{{ else }}
@@ -34,7 +37,8 @@
 
     <div class="col-12 col-md-6 col-lg-4 portfolio-col">
       <article class="portfolio-card">
-
+        {{ with $card_img }}{{ $resized := .Resize "900x q82" }}<img class="portfolio-card-img" src="{{ $resized.RelPermalink }}" width="{{ $resized.Width }}" height="{{ $resized.Height }}" alt="{{ $project }}" loading="lazy">{{ end }}
+        <div class="portfolio-body">
         <header class="portfolio-card-head">
           {{ with $meta.kind }}<span class="portfolio-kind">{{ . }}</span>{{ end }}
           <span class="portfolio-year">{{ .Date.Format "2006" }}</span>
@@ -59,7 +63,7 @@
           </nav>
           {{ end }}
         </div>
-
+        </div>
       </article>
     </div>
 
