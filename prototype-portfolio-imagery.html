@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+PROTOTYPE — throwaway, not production. Branch prototype/portfolio-imagery.
+(mattpocock/skills prototype, UI branch, sub-shape B per repo
+convention: standalone prototype-*.html on a prototype/* branch.)
+Question (Gemini-skill audit item 4): portfolio cards are three
+identical text-only boxes, in the homepage showcase and on
+/portfolio/, while every project already has a strong figure in
+its bundle. Should the figures be surfaced on the cards — and if
+so, image-led equal cards, a feature-first hierarchy, or plain
+editorial rows? (Skill §3: one unique visual per item; §2: don't
+drop into generic card rows.)
+
+One shared DOM (real projects, kinds, summaries, links), two
+contexts per variant: homepage compact showcase (inside #posts)
+and the full /portfolio/ grid. Switchable via ?variant=cur|a|b|c
+(default cur), floating bottom bar + arrow keys, ?dark=1 forces
+dark mode. Run: python -m http.server 8092 (repo root), then
+/prototype-portfolio-imagery.html?variant=a — or double-click.
+
+  Cur  Current (shipped) — equal text-only cards, same grammar
+       as posts/publications. Images exist in markup but hidden:
+       production has no <img> in the card at all.
+  A    Feature-first — newest project (spRingsteen, by date)
+       becomes a wide card, figure right at ~42%; the other two
+       drop to horizontal rows with small thumbs in bordered
+       cards. Hierarchy by recency, echoing posts/publications.
+  B    Image-led cards — equal cards, figure on top at a fixed
+       16/10 crop (object-fit: cover), kind/year meta, title,
+       summary, links anchored to the bottom. The conventional
+       portfolio grid, done consistently. Cost: image pipeline —
+       snooker's figure must be copied/resized into its bundle
+       (currently only in the snooker_OUP post bundle).
+  C    Editorial rows — no boxes: figure left (4:3), title and
+       summary centre, kind/year right as mono meta, hairline
+       dividers. Closest to the posts compact-list register.
+
+Figures used (existing assets, per project): spRingsteen plot
+(staticunnamed-chunk-3-1.png), covid_ni dashboard screenshot,
+snooker rankings (post bundle). Production would resize via Hugo
+resources; here the browser scales them.
+VERDICT: pending.
+============================================================ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE — Portfolio imagery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,0&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --accent:#b4232e; --accent-strong:#8e1a24; --accent-bright:#e05a66;
+    --paper:#f6f3ed; --card:#fffdf9; --wash:#f0eadd; --hairline:#e7e1d6; --hairline-strong:#d8cfbf;
+    --ink-strong:#262019; --ink-body:#3d3830; --ink:#4d4437; --ink-soft:#6e6353; --ink-meta:#574d3e;
+    --navy:#0f172a; --navy-2:#1e293b;
+    --display:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  body.dark {
+    --accent:#e05a66; --accent-strong:#ea7d86;
+    --paper:#0f172a; --card:#111e33; --wash:#1e293b; --hairline:#273549; --hairline-strong:#334155;
+    --ink-strong:#f8fafc; --ink-body:#cbd5e1; --ink:#cbd5e1; --ink-soft:#94a3b8; --ink-meta:#94a3b8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#ddd6c8; color:var(--ink-body); font-family:var(--sans); min-height:100vh; }
+  body.dark { background:#070c16; }
+  .frame { max-width:1240px; margin:1.5rem auto 0; background:var(--paper); box-shadow:0 18px 50px rgba(15,23,42,.22); border-radius:4px; overflow:hidden; }
+  .proto-nav { background:rgba(15,23,42,.95); color:#e2e8f0; display:flex; align-items:center; gap:1.4rem; padding:.8rem 1.6rem; font-size:.92rem; }
+  .proto-nav .brand { font-family:var(--sans); font-weight:700; font-size:1.15rem; color:#fff; letter-spacing:-.01em; }
+  .proto-nav .brand .dot, .proto-nav a.active { color:var(--accent-bright); }
+  .proto-nav .mark { border:1px solid rgba(255,255,255,.22); border-radius:6px; padding:.3rem .45rem; font-weight:700; font-size:.78rem; }
+  .proto-nav a { color:#e2e8f0; text-decoration:none; }
+  .proto-nav .spacer { flex:1; }
+  @media (max-width:760px){ .proto-nav a:not(.brand){display:none;} }
+  .container { max-width:1140px; margin:0 auto; padding:2.2rem 3rem; }
+  @media (max-width:760px){ .container{padding:2rem 1.25rem;} }
+  .page-title { font-family:var(--display); font-optical-sizing:auto; font-size:2.5rem; font-weight:600; letter-spacing:-.03em; color:var(--ink-strong); margin:0 0 .5rem; }
+  .page-sub { font-size:1.05rem; line-height:1.65; color:var(--ink-soft); margin:0 0 2rem; max-width:64ch; }
+  .ctx-label { font-family:var(--mono); font-size:.8125rem; color:var(--accent); margin:2.6rem 0 1rem; }
+  body.dark .ctx-label { color:var(--accent-bright); }
+  .showcase-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.5rem 1rem; margin-bottom:1.1rem; }
+  .showcase-head h2 { font-family:var(--display); font-size:1.35rem; font-weight:600; letter-spacing:-.02em; color:var(--ink-strong); margin:0; }
+  .showcase-head a { font-family:var(--mono); font-size:.8125rem; font-weight:600; color:var(--ink-meta); text-decoration:none; }
+  .section-head h2 { font-family:var(--display); font-size:2.3rem; font-weight:600; letter-spacing:-.03em; line-height:1.05; color:var(--ink-strong); margin:0 0 .5rem; }
+  .section-head p { font-size:1.05rem; color:var(--ink-soft); margin:0 0 1.6rem; }
+
+  /* shared card anatomy (production classes, condensed) */
+  .pgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+  .pcard { background:var(--card); border:1px solid var(--hairline); border-radius:14px; padding:1.35rem 1.6rem;
+           box-shadow:0 2px 10px rgba(15,23,42,.03); display:flex; flex-direction:column; overflow:hidden; }
+  .pcard:hover { border-color:var(--hairline-strong); }
+  .pimg { display:none; }
+  .pmain { display:flex; flex-direction:column; flex:1; min-width:0; }
+  .phead { display:flex; justify-content:space-between; align-items:center; gap:.75rem; margin-bottom:.9rem; }
+  .pkind { font-family:var(--mono); font-size:.8125rem; font-weight:500; color:var(--ink); }
+  .pyear { font-family:var(--mono); font-size:.8125rem; font-weight:500; color:var(--ink-meta); font-variant-numeric:tabular-nums; margin-left:auto; }
+  .ptitle { font-family:var(--display); font-size:1.15rem; font-weight:600; line-height:1.3; letter-spacing:-.02em; color:var(--ink-strong); margin:0 0 .45rem; }
+  .ptitle a { color:inherit; text-decoration:none; }
+  .ptitle a:hover { color:var(--accent); }
+  body.dark .ptitle a:hover { color:var(--accent-bright); }
+  .psum { font-size:.875rem; line-height:1.6; color:var(--ink-soft); margin:0 0 1.1rem; }
+  .pactions { margin-top:auto; padding-top:.9rem; border-top:1px solid var(--wash); display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
+  .pprimary { font-size:.875rem; font-weight:600; color:var(--accent); text-decoration:none; }
+  .pprimary:hover { color:var(--accent-strong); text-decoration:underline; text-underline-offset:3px; }
+  body.dark .pprimary { color:var(--accent-bright); }
+  .plinks { display:flex; flex-wrap:wrap; gap:.4rem .9rem; }
+  .plinks a { font-family:var(--mono); font-size:.8125rem; font-weight:500; color:var(--ink-meta); text-decoration:none; }
+  .plinks a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  body.dark .plinks a:hover { color:var(--accent-bright); }
+  .compact .pcard { padding:1.1rem 1.2rem; }
+  .compact .ptitle { font-size:1.02rem; }
+  .compact .pprimary { font-size:.8125rem; }
+
+  /* ===== A: feature-first ===== */
+  body[data-variant="a"] .pgrid { grid-template-columns:1fr; }
+  body[data-variant="a"] .pcard { flex-direction:row; padding:0; }
+  body[data-variant="a"] .pcard:first-child .pimg { display:block; order:2; width:42%; max-height:none; object-fit:cover; }
+  body[data-variant="a"] .pcard:first-child .pmain { padding:1.6rem 1.75rem; }
+  body[data-variant="a"] .pcard:first-child .ptitle { font-size:1.45rem; }
+  body[data-variant="a"] .pcard:not(:first-child) .pimg { display:block; width:190px; flex:none; object-fit:cover; }
+  body[data-variant="a"] .pcard:not(:first-child) .pmain { padding:1.1rem 1.3rem; }
+  body[data-variant="a"] .compact .pcard:first-child .pimg { width:38%; }
+  body[data-variant="a"] .compact .pcard:not(:first-child) .pimg { width:140px; }
+  @media (max-width:760px){
+    body[data-variant="a"] .pcard:first-child { flex-direction:column; }
+    body[data-variant="a"] .pcard:first-child .pimg { order:0; width:100%; aspect-ratio:16/9; }
+    body[data-variant="a"] .pcard:not(:first-child) .pimg { width:120px; }
+  }
+
+  /* ===== B: image-led equal cards ===== */
+  body[data-variant="b"] .pgrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body[data-variant="b"] .pcard { padding:0; }
+  body[data-variant="b"] .pimg { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--wash); }
+  body[data-variant="b"] .pmain { padding:1.15rem 1.35rem 1.3rem; }
+  body[data-variant="b"] .compact .pimg { aspect-ratio:16/8; }
+  @media (max-width:900px){ body[data-variant="b"] .pgrid{grid-template-columns:1fr;} body[data-variant="b"] .pimg{aspect-ratio:16/9;} }
+
+  /* ===== C: editorial rows, no boxes ===== */
+  body[data-variant="c"] .pgrid { grid-template-columns:1fr; gap:0; }
+  body[data-variant="c"] .pcard { flex-direction:row; align-items:center; gap:1.6rem; background:transparent; border:0; border-bottom:1px solid var(--hairline);
+                                   border-radius:0; box-shadow:none; padding:1.4rem 0; }
+  body[data-variant="c"] .pcard:hover { border-color:var(--hairline); background:var(--wash); }
+  body[data-variant="c"] .pimg { display:block; width:260px; flex:none; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:1px solid var(--hairline); }
+  body[data-variant="c"] .phead { margin-bottom:.4rem; }
+  body[data-variant="c"] .pactions { border-top:0; padding-top:.2rem; flex-direction:row; align-items:baseline; gap:1.2rem; flex-wrap:wrap; }
+  body[data-variant="c"] .compact .pimg { width:160px; }
+  @media (max-width:760px){
+    body[data-variant="c"] .pcard { flex-direction:column; align-items:stretch; gap:.9rem; }
+    body[data-variant="c"] .pimg { width:100%; aspect-ratio:16/9; }
+  }
+
+  @media (max-width:900px){ .pgrid{grid-template-columns:1fr;} }
+
+  /* below-context stub: posts compact register for harmony */
+  .below { border-top:1px solid var(--hairline); padding:2.25rem 3rem 2.6rem; }
+  .below .compact-row { display:flex; align-items:baseline; gap:1rem; padding:.7rem .25rem; border-bottom:1px solid var(--hairline); }
+  .below .c-year { font-family:var(--mono); font-size:.8125rem; color:var(--ink-meta); font-variant-numeric:tabular-nums; }
+  .below .c-title { font-family:var(--display); font-size:.98rem; font-weight:600; color:var(--ink-strong); flex:1; margin:0; }
+  .below .c-meta { font-family:var(--mono); font-size:.8125rem; color:var(--ink); }
+  @media (max-width:760px){ .below{padding:2rem 1.25rem;} }
+
+  .state-line { max-width:1240px; margin:.9rem auto 6.5rem; padding:0 1rem; font-family:var(--mono); font-size:.8125rem; color:#3d3830; text-align:center; }
+  body.dark .state-line { color:#94a3b8; }
+  .switcher { position:fixed; left:50%; transform:translateX(-50%); bottom:1.1rem; z-index:50; display:flex; align-items:center; gap:.55rem; background:#0f172a; color:#e2e8f0; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:.5rem .6rem; box-shadow:0 14px 36px rgba(0,0,0,.38); font-family:var(--sans); }
+  .switcher .tag { font-weight:700; font-size:.68rem; letter-spacing:.06em; color:var(--accent-bright); padding:0 .35rem 0 .6rem; }
+  .switcher button { appearance:none; border:1px solid rgba(255,255,255,.18); background:transparent; color:#e2e8f0; border-radius:999px; padding:.42rem .8rem; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+  .switcher button:hover, .switcher button:focus-visible { border-color:var(--accent-bright); color:#fff; outline:none; }
+  .switcher button[aria-pressed="true"] { background:var(--accent-bright); border-color:var(--accent-bright); color:#0f172a; }
+  .switcher .arrow { width:2.1rem; height:2.1rem; padding:0; font-size:1rem; line-height:1; }
+  .switcher .label { min-width:13rem; text-align:center; font-size:.82rem; font-weight:600; color:#fff; }
+  .switcher .sep { width:1px; height:1.4rem; background:rgba(255,255,255,.18); }
+  @media (max-width:640px){ .switcher{flex-wrap:wrap; justify-content:center; border-radius:18px; max-width:calc(100vw - 1.5rem);} .switcher .label{min-width:9rem;} }
+  @media (prefers-reduced-motion: reduce){ * { transition-duration:.01ms !important; } }
+</style>
+</head>
+<body data-variant="cur">
+<div class="frame">
+  <nav class="proto-nav" aria-label="Prototype navigation (stub)">
+    <span class="mark">JO.</span><span class="brand">Joey O&rsquo;Brien<span class="dot">.</span></span>
+    <a href="#">Expertise</a><a href="#">Publications</a><a href="#">Posts</a><a href="#">Media &amp; Speaking</a><a href="#" class="active">Portfolio</a><a href="#">Contact</a>
+    <span class="spacer"></span><span>⌕</span><span>☾</span>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Portfolio</h1>
+    <p class="page-sub">An R package, a data pipeline, and a network-science question about snooker — each written up in full.</p>
+
+    <p class="ctx-label">Context 1 — /portfolio/ grid</p>
+    <div class="pgrid" aria-label="Portfolio projects, full cards">
+      <article class="pcard">
+        <img class="pimg" src="content/portfolio/spRingsteen/staticunnamed-chunk-3-1.png" alt="spRingsteen gig-data plot" loading="lazy">
+        <div class="pmain">
+          <header class="phead"><span class="pkind">R package</span><span class="pyear">2022</span></header>
+          <h3 class="ptitle"><a href="#">spRingsteen</a></h3>
+          <p class="psum">Scraping Brucebase gig data and tidying it into a package you can install from CRAN.</p>
+          <div class="pactions"><a class="pprimary" href="#">Read the write-up →</a>
+            <nav class="plinks" aria-label="spRingsteen links"><a href="#">CRAN</a><a href="#">GitHub</a></nav></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img class="pimg" src="content/portfolio/covid_ni/covid_ni_dashboard.PNG" alt="COVID Northern Ireland dashboard" loading="lazy">
+        <div class="pmain">
+          <header class="phead"><span class="pkind">Data pipeline</span><span class="pyear">2022</span></header>
+          <h3 class="ptitle"><a href="#">COVID Northern Ireland</a></h3>
+          <p class="psum">Pipelines and dashboards built on Northern Ireland&rsquo;s open COVID-19 data.</p>
+          <div class="pactions"><a class="pprimary" href="#">Read the write-up →</a>
+            <nav class="plinks" aria-label="COVID Northern Ireland links"><a href="#">GitHub</a><a href="#">Blog post</a></nav></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img class="pimg" src="content/post/snooker_OUP/rankings.png" alt="Snooker rankings figure" loading="lazy">
+        <div class="pmain">
+          <header class="phead"><span class="pkind">Research</span><span class="pyear">2021</span></header>
+          <h3 class="ptitle"><a href="#">Data-Driven Snooker Rankings</a></h3>
+          <p class="psum">Ranking snooker careers with network science — the project behind the paper.</p>
+          <div class="pactions"><a class="pprimary" href="#">Read the write-up →</a>
+            <nav class="plinks" aria-label="Snooker rankings links"><a href="#">Paper</a><a href="#">GitHub</a></nav></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="ctx-label">Context 2 — homepage showcase (compact, inside #posts)</p>
+    <div class="compact">
+      <div class="showcase-head">
+        <h2>Open-source packages and data pipelines</h2>
+        <a href="#">Full portfolio →</a>
+      </div>
+      <div class="pgrid" aria-label="Portfolio projects, compact cards">
+        <article class="pcard">
+          <img class="pimg" src="content/portfolio/spRingsteen/staticunnamed-chunk-3-1.png" alt="" loading="lazy">
+          <div class="pmain">
+            <header class="phead"><span class="pkind">R package</span><span class="pyear">2022</span></header>
+            <h3 class="ptitle"><a href="#">spRingsteen</a></h3>
+            <p class="psum">Scraping Brucebase gig data and tidying it into a package you can install from CRAN.</p>
+            <div class="pactions"><a class="pprimary" href="#">Read the write-up →</a>
+              <nav class="plinks" aria-label="spRingsteen links"><a href="#">CRAN</a><a href="#">GitHub</a></nav></div>
+          </div>
+        </article>
+        <article class="pcard">
+          <img class="pimg" src="content/portfolio/covid_ni/covid_ni_dashboard.PNG" alt="" loading="lazy">
+          <div class="pmain">
+            <header class="phead"><span class="pkind">Data pipeline</span><span class="pyear">2022</span></header>
+            <h3 class="ptitle"><a href="#">COVID Northern Ireland</a></h3>
+            <p class="psum">Pipelines and dashboards built on Northern Ireland&rsquo;s open COVID-19 data.</p>
+            <div class="pactions"><a class="pprimary" href="#">Read the write-up →</a>
+              <nav class="plinks" aria-label="COVID Northern Ireland links"><a href="#">GitHub</a><a href="#">Blog post</a></nav></div>
+          </div>
+        </article>
+        <article class="pcard">
+          <img class="pimg" src="content/post/snooker_OUP/rankings.png" alt="" loading="lazy">
+          <div class="pmain">
+            <header class="phead"><span class="pkind">Research</span><span class="pyear">2021</span></header>
+            <h3 class="ptitle"><a href="#">Data-Driven Snooker Rankings</a></h3>
+            <p class="psum">Ranking snooker careers with network science — the project behind the paper.</p>
+            <div class="pactions"><a class="pprimary" href="#">Read the write-up →</a>
+              <nav class="plinks" aria-label="Snooker rankings links"><a href="#">Paper</a><a href="#">GitHub</a></nav></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="section-head"><h2>Recent posts</h2><p>Field notes — the register the portfolio cards sit beside on the homepage.</p></div>
+    <div class="compact-row"><span class="c-year">2026</span><p class="c-title">Historical simulation VaR in ORE</p><span class="c-meta">Oct 7</span></div>
+    <div class="compact-row"><span class="c-year">2026</span><p class="c-title">Sensitivity Analysis in ORE</p><span class="c-meta">Aug 25</span></div>
+  </div>
+</div>
+
+<p class="state-line" id="stateLine" aria-live="polite"></p>
+
+<nav class="switcher" aria-label="Prototype variant switcher">
+  <span class="tag">PORTFOLIO PROTOTYPE</span>
+  <button type="button" class="arrow" id="prevBtn" aria-label="Previous variant">‹</button>
+  <span class="label" id="variantLabel">—</span>
+  <button type="button" class="arrow" id="nextBtn" aria-label="Next variant">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="darkToggle" aria-pressed="false">Dark</button>
+</nav>
+
+<script>
+(function () {
+  var variants = [
+    { key: "cur", name: "Current (shipped)", note: "state: ?variant=cur — equal text-only cards in both contexts. Baseline; images hidden (production has none)." },
+    { key: "a",   name: "A · Feature-first", note: "state: ?variant=a — newest project wide with figure right, other two as horizontal thumb rows. Cost: card CSS restructure + snooker figure into bundle." },
+    { key: "b",   name: "B · Image-led cards", note: "state: ?variant=b — equal cards, figure on top at fixed crop. Cost: image pipeline (snooker copy/resize into bundle)." },
+    { key: "c",   name: "C · Editorial rows",  note: "state: ?variant=c — no boxes, figure left, meta right, hairline rows. Closest to the posts register below." }
+  ];
+  var params = new URLSearchParams(location.search);
+  var current = params.get("variant") || "cur";
+  function idx() { return Math.max(0, variants.findIndex(function (v) { return v.key === current; })); }
+  function show(v) {
+    current = v;
+    document.body.setAttribute("data-variant", v);
+    var cur = variants[idx()];
+    document.getElementById("variantLabel").textContent = cur.key.toUpperCase() + " — " + cur.name;
+    document.getElementById("stateLine").textContent = cur.note;
+    var url = new URL(location.href);
+    url.searchParams.set("variant", v);
+    history.replaceState(null, "", url);
+    window.scrollTo(0, 0);
+  }
+  function cycle(dir) {
+    var i = idx();
+    show(variants[(i + dir + variants.length) % variants.length].key);
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () { cycle(1); });
+  document.getElementById("prevBtn").addEventListener("click", function () { cycle(-1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    cycle(e.key === "ArrowRight" ? 1 : -1);
+  });
+  var darkToggle = document.getElementById("darkToggle");
+  function setDark(on) {
+    document.body.classList.toggle("dark", on);
+    darkToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    darkToggle.textContent = on ? "Light" : "Dark";
+    var url = new URL(location.href);
+    url.searchParams.set("dark", on ? "1" : "0");
+    history.replaceState(null, "", url);
+  }
+  darkToggle.addEventListener("click", function () { setDark(!document.body.classList.contains("dark")); });
+  if (params.get("dark") === "1") setDark(true);
+  show(variants[idx()].key === current ? current : "cur");
+})();
+</script>
+</body>
+</html>
