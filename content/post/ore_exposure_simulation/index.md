@@ -1,7 +1,7 @@
 ---
 title: "Exposure Simulation and the NPV Cube in ORE"
-subtitle: "Simulated Market Scenarios, Reduced to Trade-Level EE, EPE and PFE"
-summary: "How does ORE turn today's market into future counterparty exposure profiles? This hands-on walkthrough follows a single 20-year swap from model calibration and Monte Carlo scenarios to the NPV cube, then rebuilds ORE's EE, ENE and PFE reports from scratch in a few lines of Python."
+subtitle: "Simulated Market Scenarios, Reduced to Trade-Level EPE, ENE and PFE"
+summary: "How does ORE turn today's market into future counterparty exposure profiles? This hands-on walkthrough follows a single 20-year swap from model calibration and Monte Carlo scenarios to the NPV cube, then rebuilds ORE's EPE, ENE and PFE reports from scratch in a few lines of Python."
 date: 2026-12-15T00:00:00Z
 draft: false
 tags: ["ORE", "quant finance", "counterparty risk", "Exposure", "Python"]
@@ -13,9 +13,9 @@ Pricing a derivative is something many financial libraries can do. Given today's
 
 Answering this question requires more than today's NPV or a set of market risk sensitivities. It requires simulating the evolution of relevant market factors through time and repeatedly revaluing the portfolio along those simulated paths. The result is a distribution of future portfolio values from which exposure profiles and other counterparty risk measures can be derived. While many libraries provide derivative pricing capabilities, far fewer offer this kind of exposure simulation as an integrated capability. This is one of the key features that sets the Open Source Risk Engine (ORE) apart.
 
-This post, Part 6 of the ORE Fundamentals series, walks through how ORE builds that array and how to calculate exposures from it. We run ORE's own Legacy `Example_1` unchanged. Four steps do all the work: calibrate a cross-asset model to today's market, simulate future market scenarios, revalue the trade in every scenario into one array called the PV cube, and reduce that cube to expected exposure (EE), expected negative exposure (ENE) and potential future exposure (PFE). 
+This post, Part 6 of the ORE Fundamentals series, walks through how ORE builds that array and how to calculate exposures from it. We run ORE's own Legacy `Example_1` unchanged. Four steps do all the work: calibrate a cross-asset model to today's market, simulate future market scenarios, revalue the trade in every scenario into one array called the PV cube, and reduce that cube to expected positive exposure (EPE), expected negative exposure (ENE) and potential future exposure (PFE).
 
-Netting sets, collateral and XVA stay out of scope here. The next two posts will build directly on this cube, first showing how a CSA reshapes these profiles and then turning them into XVA numbers. Starting with one trade and one uncollateralised cube keeps every moving part visible.
+Netting sets, collateral and XVA stay out of scope here. The next two posts will build directly on this cube, first showing how a CSA reshapes these profiles and then turning them into XVA numbers. Starting with one trade and one uncollateralised cube lets us focus on the core component that all of those later calculations reuse.
 
 Everything runs on the pip-installed module alone:
 
@@ -193,17 +193,17 @@ The t₀ row is special. It is a single row at `DateIndex 0`, `Sample 0`, `Depth
 
 Desks read exposure profiles, not raw cubes, and turning one into the other takes very little arithmetic. Write $V[j,k]$ for the cube value at date index $j$ from 0 to 81 and sample $k$ from 1 to $M$, where $M = 1000$. Three formulas give the profiles:
 
-$$\text{EE}(t_j) = \frac{1}{M}\sum_{k=1}^{M}\max\big(V[j,k],\,0\big)$$
+$$\text{EPE}(t_j) = \frac{1}{M}\sum_{k=1}^{M}\max\big(V[j,k],\,0\big)$$
 
 $$\text{ENE}(t_j) = \frac{1}{M}\sum_{k=1}^{M}\max\big(-V[j,k],\,0\big)$$
 
 $$\text{PFE}(t_j) = \max\Big(\text{sort}_k\big(V[j,\cdot]\big)\big[\lfloor q(M-1)+0.5\rfloor\big],\,0\Big),\qquad q = 0.95$$
 
-EE is the mean of the positive values at a date. ENE is the mean of the negative side, and the two need not match. PFE is a quantile: sort the 1,000 values at that date ascending, read the 0-based index $\lfloor 0.95 \times 999 + 0.5 \rfloor = 949$, and floor the result at zero.
+EPE is the mean of the positive values at a date. ENE is the mean of the negative side, and the two need not match. PFE is a quantile: sort the 1,000 values at that date ascending, read the 0-based index $\lfloor 0.95 \times 999 + 0.5 \rfloor = 949$, and floor the result at zero.
 
 At t₀ there is no distribution to take a percentile of, only today's single NPV:
 
-$$\text{EE}(t_0) = \max(V_0, 0), \qquad \text{ENE}(t_0) = \max(-V_0, 0), \qquad \text{PFE}(t_0) = V_0$$
+$$\text{EPE}(t_0) = \max(V_0, 0), \qquad \text{ENE}(t_0) = \max(-V_0, 0), \qquad \text{PFE}(t_0) = V_0$$
 
 In Python, the entire reducer is four small functions:
 
@@ -211,7 +211,7 @@ In Python, the entire reducer is four small functions:
 def pfe_index(quantile, samples):
     return math.floor(quantile * (samples - 1) + 0.5)
 
-def ee(values):
+def epe(values):
     return sum(max(v, 0.0) for v in values) / len(values)
 
 def ene(values):
@@ -232,7 +232,7 @@ cube = pd.read_csv("Output/netcube.csv", comment="#", header=None,
                           "Sample", "Depth", "Value"])
 grid = cube[cube.DateIndex > 0]
 profile = grid.groupby("Date")["Value"].agg(
-    EE=ee, ENE=ene, PFE=pfe)
+    EPE=epe, ENE=ene, PFE=pfe)
 ```
 
 The bundle's `cross_check_exposure.py` does the full 82-row check using only Python's standard library. None of this code touches ORE or the model. Once the cube exists, exposure is purely a reduction across the sample axis.
@@ -251,13 +251,13 @@ Swap_20y,2016-05-06,0.248634,162395,161787,0,0,687597,163214,...
 |---|---|
 | `TradeId` | Portfolio trade id, `Swap_20y`. |
 | `Date`, `Time` | Grid date and its ACT/ACT ISDA year fraction from today. |
-| `EPE` | Per-date mean of positive NPVs. This is EE at each date, not a time average. |
+| `EPE` | Per-date mean of positive NPVs (not a time average). |
 | `ENE` | Per-date mean of negative NPVs. |
 | `AllocatedEPE`, `AllocatedENE` | Netting-set exposure allocated to this trade. Zero here because `allocationMethod = None`. |
 | `PFE` | Per-date 95th-percentile of the value distribution, floored at zero. |
 | `BaselEE`, `BaselEEE`, `TimeWeightedBasel*` | Regulatory undiscounted variants, summarised below. |
 
-The report's `EPE` column holds the per-date mean of positive NPVs, which textbooks sometimes call EE. Classic expected positive exposure is in some cases viewed as a time average of EE over a horizon. ORE computes that too, in the regulatory columns below and in `timeaveragedexposure.csv`. This post uses "EE" for the per-date profile and "EPE" only when pointing to the CSV header.
+The report's `EPE` column holds the per-date mean of positive NPVs. Some textbooks call this per-date curve EE and reserve EPE for a time average over a horizon; ORE computes that time-averaged measure too, in the regulatory columns below and in `timeaveragedexposure.csv`. We follow ORE's naming and use EPE for the per-date profile throughout this post.
 
 | Column | What it is |
 |---|---|
@@ -270,21 +270,21 @@ The report's `EPE` column holds the per-date mean of positive NPVs, which textbo
 
 ### Reading the profile
 
-At t₀, the 597.96 EUR NPV splits into `EPE` 598, `ENE` 0 and `PFE` 598. Just three months out, the distribution has already opened up: EE is 162,395 EUR, ENE is 161,787 EUR, and 95% PFE is 687,597 EUR, read straight off index 949 of the sorted 1,000-sample vector.
+At t₀, the 597.96 EUR NPV splits into `EPE` 598, `ENE` 0 and `PFE` 598. Just three months out, the distribution has already opened up: EPE is 162,395 EUR, ENE is 161,787 EUR, and 95% PFE is 687,597 EUR, read straight off index 949 of the sorted 1,000-sample vector.
 
 Look closely at the shape in the chart below. Two features jump out immediately.
 
-First is the classic interest-rate-swap hump, driven by the competition between diffusion and amortization. Early on, rate uncertainty compounds roughly like $\sqrt{t}$ over the short horizon, pulling the exposure upward. Over time, remaining swap duration shrinks linearly toward zero as coupons roll off, pulling the exposure back down. Diffusion dominates for the first five to seven years: EE peaks at 580,000 EUR on 2021-02-05, ENE peaks at 541,000 EUR, and 95% PFE peaks around year seven at 2,772,627 EUR on 2023-02-06. Then amortization takes over and pulls every curve back to zero. Past maturity, there is nothing left to lose: the final row on 2036-05-06 is all zeros. Because a receiver swap gains when rates fall, the deep in-the-money scenarios driving that 2.77M EUR PFE are the long rate-down paths.
+First is the classic interest-rate-swap hump, driven by the competition between diffusion and amortization. Early on, rate uncertainty compounds roughly like $\sqrt{t}$ over the short horizon, pulling the exposure upward. Over time, remaining swap duration shrinks linearly toward zero as coupons roll off, pulling the exposure back down. Diffusion dominates for the first five to seven years: EPE peaks at 580,000 EUR on 2021-02-05, ENE peaks at 541,000 EUR, and 95% PFE peaks around year seven at 2,772,627 EUR on 2023-02-06. Then amortization takes over and pulls every curve back to zero. Past maturity, there is nothing left to lose: the final row on 2036-05-06 is all zeros. Because a receiver swap gains when rates fall, the deep in-the-money scenarios driving that 2.77M EUR PFE are the long rate-down paths.
 
-Second is the annual sawtooth. Notice how the blue EE line and red dashed ENE line braid up and down out of phase every year. The reason for this is `Swap_20y` receives 2% fixed once a year on March 1 and pays 6M EURIBOR twice a year on March 1 and September 1. Between September and March, six months of fixed coupon accrue in your favour without a matching floating outflow, lifting the swap's NPV by roughly 100,000 EUR. Once the annual fixed coupon pays on March 1, both legs reset and EE drops right back to meet ENE.
+Second is the annual sawtooth, and specifically the fact that the blue EPE line and red dashed ENE line pull apart and then touch again every year. That is a sanity check worth looking for on any swap profile. By definition, $\text{EPE}(t_j) - \text{ENE}(t_j) = \mathbb{E}[V(t_j)/N(t_j)]$, which is today's present value of the remaining swap cash flows from $t_j$ to maturity. Because `Swap_20y` is a 2% par swap on a flat 2% curve, right after both legs reset together on March 1, the remaining swap on the May and August grid dates is still at par, so EPE and ENE have to meet. Between September and March, however, the semi-annual floating leg has already paid while the annual fixed leg has not, leaving six months of accrued 2% fixed coupon in your favour. That lifts the expected remaining NPV by roughly 100,000 EUR and opens a visible gap between EPE and ENE until March 1 resets both legs and brings the two lines right back together.
 
-{{< figure src="exposure_profiles.png" caption="EE (blue), 95% PFE (amber) and ENE (red, dashed) across all 82 dates, overlaid on the first 100 simulated NPV paths in grey." >}}
+{{< figure src="exposure_profiles.png" caption="EPE (blue), 95% PFE (amber) and ENE (red, dashed) across all 82 dates, overlaid on the first 100 simulated NPV paths in grey." >}}
 
 A 2.77M EUR peak PFE on a 10M EUR swap is an uncollateralised exposure a credit desk would have to manage. That is the exact starting point for Part 8, where we add a second swap and switch on a CSA.
 
 ### The cross-check
 
-The bundle's `cross_check_exposure.py` reads `netcube.csv`, recomputes EE, ENE and PFE at every date with the formulas from section 6, and matches `exposure_trade_Swap_20y.csv` on 82 of 82 rows.
+The bundle's `cross_check_exposure.py` reads `netcube.csv`, recomputes EPE, ENE and PFE at every date with the formulas from section 6, and matches `exposure_trade_Swap_20y.csv` on 82 of 82 rows.
 
 While this check proves the report summarises the cube accurately. It does not prove the cube itself is right. That depends on the model and its calibration, which we cover in the context of pricing in the previous post [Validating Derivative Pricing in ORE](/post/ore_model_validation/).
 
@@ -293,7 +293,7 @@ While this check proves the report summarises the cube accurately. It does not p
 Three things carry straight into the upcoming CSA and XVA posts:
 
 - **The cube is the reusable core.** Calibrating the LGM model, creating 1,000 scenarios across 81 dates, and repricing the swap 81,000 times produces one numeraire-deflated array (`81,001` rows, depth 1). Downstream analytics never need to reprice; they only aggregate this cube.
-- **Exposure profiles are pure reductions.** EE and ENE are positive-part sample means, PFE is the floored 95th percentile at index 949, and t₀ splits today's NPV.
+- **Exposure profiles are pure reductions.** EPE and ENE are positive-part sample means, PFE is the floored 95th percentile at index 949, and t₀ splits today's NPV.
 
 Next, we will add a second swap to the portfolio and turn on a CSA to see how netting, thresholds, MTAs, MPOR and initial margin reshape these profiles, and after that we turn the profiles into actual XVA numbers.
 
