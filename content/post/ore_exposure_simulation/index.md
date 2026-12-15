@@ -116,7 +116,7 @@ Two details come back later. First, the model is multi-currency even though our 
 
 The `simulation` analytic draws 1,000 quasi-random scenarios and steps each one across 81 quarterly grid dates. What you can inspect from that run is `scenariodata.csv.gz`, a slim, gzipped, long-form CSV written alongside the cube.
 
-The file is deliberately incomplete. ORE can dump every risk factor of every scenario, yield-curve nodes included, if you uncomment `scenariodump` in `ore.xml`. By default it stays off because dumping full curves for every path gets huge fast. Instead, here ORE can record only a small subset that downstream aggregation needs, typically for discounting or collateral compounding. The file starts with a registry header followed by `#date,sample,key,value` rows:
+The file is deliberately incomplete. ORE can dump every risk factor of every scenario, yield-curve nodes included, if you uncomment `scenariodump` in `ore.xml`. By default that stays off because dumping full curves for every path gets huge fast. Instead, ORE records only `AggregationScenarioData`: the small set of scenario-level values that the post-processing (`xva`) stage needs to run exposure, collateral, and XVA calculations from the cube without ever repricing trades again. Think of things like the numeraire (to undo deflation when needed), overnight index fixings (such as `EUR-EONIA` in this 2016 dataset, or `EUR-ESTR` today, to compound collateral balances in a CSA), or FX spots (to convert foreign-currency margin or exposures). The file starts with a registry header followed by `#date,sample,key,value` rows:
 
 ```
 # dimDates   : 81
