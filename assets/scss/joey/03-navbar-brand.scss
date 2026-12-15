@@ -1,0 +1,66 @@
+// 03-navbar-brand.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// Navbar Logo — monogram mark + name (Variant C)
+.navbar-brand,
+.navbar-light .navbar-brand,
+.navbar-light .navbar-brand:hover,
+.navbar-light .navbar-brand:focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+
+  .navbar-brand-mark {
+    font-family: $font-sans;
+    font-weight: 700;
+    font-size: $text-meta;
+    letter-spacing: 0.02em;
+    color: $white;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(135deg, var(--p-chrome-2), var(--p-chrome));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .dot {
+      color: $accent-bright;
+    }
+  }
+
+  .navbar-brand-text {
+    // Inter, not Fraunces: at 1.15rem Fraunces' hooked ball-terminal J
+    // merges into the following "o". Sans matches the JO. mark beside it.
+    font-family: $font-sans;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-size: 1.15rem;
+    color: $white;
+
+    .dot {
+      color: $accent-bright;
+    }
+  }
+}
+
+// Under ~380px the wordmark runs into the search icon (measured: the trailing
+// dot overlaps it below ~364px). Keep the text in the accessible name, take it
+// out of the visual row — the "JO." mark carries the brand there.
+@media screen and (max-width: 379.98px) {
+  .navbar-brand-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+

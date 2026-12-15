@@ -1,0 +1,60 @@
+// 05-tables-home.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// Enhanced table styling for technical posts
+.article-style table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: $text-small;
+
+  th {
+    background: $wash;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid $hairline;
+  }
+
+  td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid $hairline;
+  }
+
+  tr:nth-child(even) td {
+    background: $paper;
+  }
+}
+
+.dark .article-style table {
+  th {
+    background: var(--p-wash);
+    border-bottom-color: var(--p-ghost);
+  }
+  td {
+    border-bottom-color: var(--p-ghost);
+  }
+  tr:nth-child(even) td {
+    background: var(--p-paper);
+  }
+}
+
+// Reduce home page section vertical spacing
+.home-section {
+  padding: 60px 0 60px 0 !important;
+}
+
+.home-section:first-of-type {
+  padding-top: 30px !important;
+}
+
+@media screen and (max-width: 768px) {
+  .home-section {
+    padding: 40px 0 40px 0 !important;
+  }
+  .home-section:first-of-type {
+    padding-top: 25px !important;
+  }
+}
+

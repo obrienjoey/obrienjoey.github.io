@@ -1,0 +1,150 @@
+// 01-tokens.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// PALETTE TOKENS — Institutional Oxblood & Bone (was Teal & Slate)
+// Edit once here to re-tune the whole accent.
+// =============================================================================
+$accent: #b4232e;        // primary accent (was teal #0d9488)
+$accent-strong: #8e1a24; // hover / darker accent (was #0f766e)
+$accent-bright: #e05a66; // bright accent on dark (was #2dd4bf)
+$accent-soft: #fbeef0;   // soft accent tint (was #f0fdfa)
+$paper: #f6f3ed;         // bone / ledger paper (was #f8fafc)
+$paper-card: #fffdf9;    // card surface (was #ffffff)
+$hairline: #e7e1d6;      // warm hairline (was #e2e8f0)
+$hairline-strong: #d8cfbf; // card hover border on bone (single source)
+
+// Warm Ink Text Scale (on bone) — replaces the cool slate greys on light surfaces.
+// Dark chrome (nav, footer, code panels, .dark overrides) keeps its slate on purpose.
+$ink-strong: #262019;  // strong text / card titles (was slate #0f172a)
+$ink-body: #3d3830;    // body copy (was slate #334155)
+$ink: #4d4437;         // secondary text / roles (was slate #475569)
+$ink-soft: #6e6353;    // meta / captions / TOC (was slate #64748b)
+$ink-faint: #b9ac96;   // faint dots / tag borders (was slate #94a3b8 / #cbd5e1)
+$ink-soft-fixed: #574d3e; // AA-safe darkened $ink-soft for small mono meta on bone
+$wash: #f0eadd;        // table + tag washes (was slate #f1f5f9)
+$white: #ffffff;       // on-accent / on-chrome foregrounds
+
+// Always-dark chrome palette (nav, footer, spotlight/feature cards, code
+// panels). Mirrored into --p-chrome-* custom properties in :root below;
+// component rules should use these Sass tokens (or the --p-chrome-* vars),
+// never fresh hex literals.
+$chrome: #0f172a;
+$chrome-lift: #111e33;
+$chrome-2: #1e293b;
+$chrome-2h: #24324d;
+$chrome-3: #334155;
+$chrome-4: #475569;
+$chrome-5: #64748b;
+$chrome-deep: #090e17;
+$chrome-text: #94a3b8;
+$chrome-bright: #cbd5e1;
+$chrome-paper: #f8fafc;
+$chrome-mist: #e2e8f0;
+$accent-strong-dark: #ea7d86; // body.dark --p-accent-strong
+
+// Dark-surface aliases (used by 13-dark-surface.scss): page vs lifted
+// panels vs form fields, all riding the chrome custom properties.
+$dark-page: var(--p-chrome);
+$dark-lift: var(--p-chrome-lift);
+$dark-field: var(--p-chrome-2);
+
+// Contrast-critical tokens (Dec 2026 axe sweep; keep >= 4.5:1 on their
+// surfaces — bone #f6f3ed light, navy #0f172a dark):
+$code-comment-light: #57606a; // was hljs github #999988 (2.6:1)
+$code-attr-light: #0f766e;    // was hljs github #008080 (4.31:1)
+$code-comment-dark: #8b94c8;  // was hljs dracula #6272a4 (3.79:1)
+$text-meta-nav-dark: #9aa3b2; // was theme .meta-nav #767676 (3.93:1 on navy)
+$blue: #1e3a5f;
+$green: #2d5a4c;
+$blue-dark: #60a5fa;       // body.dark --p-blue
+$green-dark: #34d399;      // body.dark --p-green
+$ghost: #cfc3ae;           // :root --p-ghost (dark mode repoints it to $chrome-3)
+$hairline-dark: #273549;   // body.dark --p-hairline
+
+// Callout palette (07-callouts-buttons.scss): semantic warning/important
+// tints in both modes; the info callout rides $accent/$accent-soft.
+$callout-warning: #f59e0b;
+$callout-warning-bg: #fffbeb;
+$callout-important: #ef4444;
+$callout-important-bg: #fef2f2;
+$callout-info-dark: #2d1319;
+$callout-warning-dark: #2d2411;
+$callout-important-dark: #2d1313;
+
+// Global UI (11-global-ui.scss): scrollbar thumb on bone.
+$scrollbar-thumb: #cfc6b6;
+
+$font-display: 'Fraunces', Georgia, serif;
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+// Type scale lock — Variant A "Strict-3" (prototype-type-scale.html).
+// All body/meta text uses exactly these three sizes; hierarchy below
+// the display tier is carried by weight, family and colour. Heading
+// sizes (Fraunces display tier) and icon-glyph sizes stay literal.
+$text-body: 1.05rem;    // paragraphs, leads, lists, reading body
+$text-small: 0.875rem;  // abstracts, descriptions, authors, buttons
+$text-meta: 0.8125rem;  // 13px floor: dates, labels, chips, captions
+
+:root {
+  --p-accent: #{$accent};
+  --p-accent-strong: #{$accent-strong};
+  --p-accent-bright: #{$accent-bright};
+  --p-accent-soft: #{$accent-soft};
+  --p-blue: #{$blue};
+  --p-green: #{$green};
+  --p-paper: #{$paper};
+  --p-card: #{$paper-card};
+  --p-wash: #{$wash};
+  --p-hairline: #{$hairline};
+  --p-ink-strong: #{$ink-strong};
+  --p-ink-body: #{$ink-body};
+  --p-ink: #{$ink};
+  --p-ink-soft: #{$ink-soft};
+  --p-ink-meta: #{$ink-soft-fixed};
+  --p-ghost: #{$ghost};
+  // Always-dark chrome surfaces (nav bar, footer, spotlight/feature
+  // cards): navy in BOTH modes, so these tokens are intentionally not
+  // overridden under body.dark. Dark-mode rules use the mode-aware
+  // --p-* tokens above; chrome rules use these. Values mirror the
+  // dark-mode --p-* values so a surface reads identically either way.
+  --p-chrome: #{$chrome};
+  --p-chrome-lift: #{$chrome-lift};
+  --p-chrome-2: #{$chrome-2};
+  --p-chrome-2h: #{$chrome-2h};
+  --p-chrome-3: #{$chrome-3};
+  --p-chrome-4: #{$chrome-4};
+  --p-chrome-5: #{$chrome-5};
+  --p-chrome-deep: #{$chrome-deep};
+  --p-chrome-text: #{$chrome-text};
+  --p-chrome-bright: #{$chrome-bright};
+  --p-chrome-paper: #{$chrome-paper};
+  --p-chrome-mist: #{$chrome-mist};
+}
+
+body.dark {
+  --p-accent: #{$accent-bright};
+  --p-accent-strong: #{$accent-strong-dark};
+  --p-paper: #{$chrome};
+  --p-card: #{$chrome-lift};
+  --p-wash: #{$chrome-2};
+  --p-hairline: #{$hairline-dark};
+  --p-ink-strong: #{$chrome-paper};
+  --p-ink-body: #{$chrome-bright};
+  --p-ink: #{$chrome-bright};
+  --p-ink-soft: #{$chrome-text};
+  --p-ink-meta: #{$chrome-text};
+  --p-ghost: #{$chrome-3};
+  --p-blue: #{$blue-dark};
+  --p-green: #{$green-dark};
+}
+
+// Page canvas — bone throughout. Without this the <body> defaults to white,
+// leaving a white stripe in the footer's margin-top and around short pages,
+// which is what made the footer read as a pasted-on block.
+body {
+  background: $paper;
+}
+

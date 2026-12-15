@@ -1,0 +1,328 @@
+// 15-feature-cards.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// EDITORIAL FEATURE-FIRST CARDS (Variant C)
+// First item in posts + publications renders as a dark feature card;
+// the rest collapse into a compact hairline list.
+// =============================================================================
+
+.badge-journal-on-dark {
+  font-family: $font-sans;
+  font-size: $text-meta;
+  font-weight: 700;
+  color: $accent-bright;
+}
+
+.pub-title-on-dark {
+  color: $white;
+  a {
+    color: $white;
+    &:hover { color: $accent-bright; text-decoration: none; }
+  }
+}
+
+// Feature-card title/badge colours. Feature cards are always dark navy, even
+// in light mode, so titles/badges must stay light in both modes. Specificity
+// (Dec 2026 cleanup): the generic rules in 09-publication-cards.scss are
+// .pub-list-item .pub-title a (0,2,1) light / .dark .pub-list-item .pub-title a
+// (0,3,1) dark, and badge rules at (0,3,0). The selectors below match those
+// specificities exactly and win on source order (15 imports after 09) — the
+// old nested .pub-list-item.pub-feature compound selectors (0,3,1)/(0,4,0)
+// were deeper than needed and hid the intent inside the card block.
+.pub-feature .pub-title.pub-title-on-dark a,
+.stream-feature .pub-title.pub-title-on-dark a {
+  color: $white;
+  &:hover { color: $accent-bright; text-decoration: none; }
+}
+
+.pub-feature .badge-journal.badge-journal-on-dark,
+.stream-feature .badge-journal.badge-journal-on-dark {
+  color: $accent-bright;
+}
+
+.pub-list-item.pub-feature,
+.stream-item.stream-feature {
+  background: linear-gradient(135deg, var(--p-chrome) 0%, var(--p-chrome-2) 100%);
+  border: 1px solid var(--p-chrome-3);
+  border-left: 3px solid $accent-bright;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.35);
+
+  .pub-feature-top,
+  .stream-feature-top {
+    padding: 1.5rem 1.75rem 1.1rem;
+  }
+
+  .pub-feature-body,
+  .stream-feature-body {
+    padding: 0 1.75rem 1.5rem;
+  }
+
+  .pub-card-header,
+  .stream-feature-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.9rem;
+  }
+
+  .pub-year {
+    font-family: $font-mono;
+    font-size: $text-meta;
+    color: var(--p-chrome-text);
+  }
+
+  .pub-title {
+    margin: 0;
+  }
+
+  // Title/badge colours for these always-dark cards are consolidated above
+  // the parent block (see the specificity note there); they intentionally
+  // do not live inside this nested block.
+
+  .pub-authors {
+    font-size: $text-small;
+    color: var(--p-chrome-bright);
+    margin-bottom: 0.6rem;
+    strong { color: $white; }
+  }
+
+  .pub-abstract {
+    font-size: $text-small;
+    color: var(--p-chrome-bright);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .article-style {
+    font-size: $text-small;
+    color: var(--p-chrome-bright);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .stream-meta.article-metadata {
+    font-family: $font-mono;
+    font-size: $text-meta;
+    color: var(--p-chrome-text);
+
+    a {
+      color: var(--p-chrome-bright);
+
+      &:hover,
+      &:focus {
+        color: $accent-bright;
+      }
+    }
+  }
+}
+
+// Feature post card with side media column (Variant B + Fix 3 Mobile Inset)
+.stream-item.stream-feature {
+  .stream-feature-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  &.has-media {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    align-items: stretch;
+
+    .stream-feature-media {
+      position: relative;
+      // Inset framed box (same treatment as the mobile variant below)
+      // instead of a full-height black column: align-self:center stops
+      // the grid stretch leaving a tall letterbox void around square
+      // featured images.
+      align-self: center;
+      margin: 0.85rem 0.85rem 0.85rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: var(--p-chrome-deep);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      min-height: 200px;
+
+      img {
+        width: 100%;
+        height: auto;
+        max-height: 260px;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+        filter: saturate(0.95);
+      }
+
+      .stream-feature-overlay {
+        display: none;
+      }
+    }
+  }
+
+  // Mobile Fix 3: Inset Framed Visual Box with zero crop
+  @media (max-width: 768px) {
+    &.has-media {
+      grid-template-columns: 1fr;
+
+      .stream-feature-content {
+        padding: 1.35rem 1.4rem 0.85rem;
+      }
+
+      .stream-feature-media {
+        margin: 0 1.25rem 1.25rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--p-chrome-deep);
+        height: auto;
+        max-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+
+        img {
+          width: 100%;
+          height: auto;
+          max-height: 210px;
+          object-fit: contain;
+          display: block;
+        }
+
+        .stream-feature-overlay {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.pub-list-item.pub-compact,
+.stream-item.stream-compact {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0.25rem;
+  margin-bottom: 0;
+  border: none;
+  border-left: none;
+  border-bottom: 1px solid $hairline;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  &:hover {
+    box-shadow: none;
+    background: rgba($ink-strong, 0.03);
+  }
+
+  .pub-compact-year {
+    font-family: $font-mono;
+    font-size: $text-meta;
+    color: $ink-soft;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .pub-compact-title {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $ink-strong;
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0; // Crucial: prevents flex shrink squishing text to 1ch vertical columns
+    word-break: normal;
+    overflow-wrap: break-word;
+
+    a {
+      color: $ink-strong;
+      &:hover { color: $accent; text-decoration: none; }
+    }
+  }
+
+  .pub-compact-journal {
+    font-family: $font-mono;
+    font-size: $text-meta;
+    font-weight: 500;
+    color: $ink;
+    // Reserve a real column: as a plain flex item it shrank to ~130px and
+    // journal names broke mid-abbreviation ("Eur. Phys. / J. B").
+    flex: 0 0 220px;
+    text-align: right;
+
+    p { margin: 0; display: inline; }
+  }
+
+  // Mobile: stack to 2-row layout so title gets 100% width and never gets squashed
+  @media (max-width: 640px) {
+    display: grid;
+    // minmax(0, …) both tracks: a bare `1fr` refuses to shrink below the
+    // journal label's min-content, which pushed the whole row past a 320px
+    // viewport on the home page ("IEEE Transactions on Automatic Control").
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+
+    .pub-compact-year {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .pub-compact-journal {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      // Let the label wrap once the track is narrower than the journal name,
+      // instead of forcing the grid (and the title with it) wider.
+      white-space: normal;
+    }
+
+    .pub-compact-title {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+    }
+  }
+}
+
+.dark {
+  .pub-list-item.pub-compact,
+  .stream-item.stream-compact {
+    border-color: var(--p-wash);
+    background: transparent;
+    &:hover { background: rgba(255, 255, 255, 0.04); }
+    .pub-compact-year { color: var(--p-ink-soft); }
+    .pub-compact-title a { color: var(--p-ink-strong); &:hover { color: $accent-bright; } }
+    .pub-compact-journal {
+      color: var(--p-ink-body);
+    }
+  }
+
+  .pub-list-item.pub-feature,
+  .stream-item.stream-feature {
+    background: linear-gradient(135deg, var(--p-paper) 0%, var(--p-wash) 100%);
+    border-color: var(--p-wash);
+    border-left-color: $accent-bright;
+  }
+}
+
+
+
+
+
+

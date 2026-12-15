@@ -1,0 +1,113 @@
+// 23-responsive-fixes.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// P0 RESPONSIVE FIXES — nav squeeze and stacked dossier rows at lg,
+// stacked-hero card width below lg, compact mobile dossier. Below lg the
+// hero stacks, so cap the dossier card width instead of stretching it to
+// the container edge. The compact dossier below is the proto-dossier
+// counterpart of the legacy #profile compact hero at the top of this
+// file, which does not match the dossier markup.
+// =============================================================================
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar .navbar-nav .nav-link {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    font-size: $text-meta;
+    white-space: nowrap;
+  }
+
+  .navbar-brand {
+    margin-right: 0.35rem;
+  }
+
+  .navbar-brand-text {
+    font-size: 0.98rem;
+  }
+
+  // Dossier rows stack label-over-value instead of orphaning the last
+  // word of the value onto its own right-aligned line at this width.
+  .proto-dossier-rows li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+  }
+
+  .proto-dossier-rows .dv {
+    text-align: left;
+  }
+
+  // Role/org on one line, and the six 44px socials as a balanced 3×2
+  // grid rather than a greedy 5+1 wrap at this column width.
+  .proto-dossier-sub {
+    font-size: $text-meta;
+    white-space: nowrap;
+  }
+
+  .proto-dossier-socials {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    justify-content: center;
+  }
+}
+
+// Keep the 44px dossier socials on one row below the xl container:
+// narrower card padding and a tighter gap reclaim the ~12px they need.
+@media (max-width: 1399.98px) {
+  .proto-dossier-card {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .proto-dossier-socials {
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .proto-dossier-card {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .proto-dossier-card {
+    padding: 1.05rem 1.2rem;
+  }
+
+  .proto-dossier-top {
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .proto-dossier-avatar {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0.5rem;
+  }
+
+  .proto-dossier-name {
+    font-size: 1.3rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .proto-dossier-rows {
+    margin-bottom: 0.8rem;
+
+    li {
+      padding: 0.3rem 0;
+    }
+  }
+
+  .wg-about {
+    padding-bottom: 3rem !important;
+  }
+
+  .proto-thesis-b {
+    margin-bottom: 0.65rem;
+  }
+}
+

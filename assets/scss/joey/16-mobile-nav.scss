@@ -1,0 +1,166 @@
+// 16-mobile-nav.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// VARIANT B WINNER (prototype-mobile-nav.html) — bottom sheet + contrast pass
+// =============================================================================
+
+// Menu links: full #e2e8f0 instead of 70% white — AA on slate.
+.navbar .navbar-nav .nav-link,
+.navbar .nav-icons .nav-link {
+  color: var(--p-chrome-mist);
+}
+
+// 44px minimum targets on toggler + icons.
+.navbar-toggler.joey-sheet-trigger,
+.navbar .nav-icons .nav-link {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.navbar .navbar-nav .nav-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+// Small mono meta uses the darkened warm ink.
+.stream-meta.article-metadata,
+.media-timeline-feed .timeline-date,
+.pub-list-item .pub-year,
+.pub-compact-year {
+  color: $ink-soft-fixed;
+}
+
+// Bottom sheet — mobile only (<lg to match navbar-expand-lg).
+.joey-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.6);
+  z-index: 1040;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.joey-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1050;
+  background: $paper-card;
+  border-top: 1px solid $hairline;
+  border-radius: 16px 16px 0 0;
+  transform: translateY(105%);
+  transition: transform 0.25s ease;
+  max-height: 82vh;
+  overflow-y: auto;
+  box-shadow: 0 -16px 40px rgba(15, 23, 42, 0.3);
+}
+.joey-sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: $hairline;
+  margin: 0.7rem auto 0.3rem;
+}
+.joey-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 1.25rem 0.6rem;
+  border-bottom: 1px solid $hairline;
+}
+.joey-sheet-title {
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-weight: 600;
+  color: $ink-strong;
+  small {
+    display: block;
+    font-family: $font-mono;
+    font-weight: 400;
+    font-size: $text-meta;
+    color: $ink-soft-fixed;
+  }
+}
+.joey-sheet-close {
+  background: $wash;
+  border: 1px solid $hairline;
+  color: $ink-strong;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: $text-body;
+  cursor: pointer;
+}
+.joey-sheet nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.85rem 1.25rem;
+  min-height: 52px;
+  text-decoration: none;
+  border-bottom: 1px solid $hairline;
+  &:hover { background: $wash; }
+  .tt {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-weight: 600;
+    color: $ink-strong;
+    flex: 1;
+  }
+  .ss {
+    font-family: $font-mono;
+    font-size: $text-meta;
+    color: $ink-soft-fixed;
+  }
+}
+.joey-sheet-foot {
+  display: flex;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem 1.4rem;
+  a {
+    flex: 1;
+    text-align: center;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $hairline;
+    border-radius: 8px;
+    color: $ink-strong;
+    text-decoration: none;
+    font-size: $text-small;
+    font-weight: 600;
+  }
+}
+body.joey-sheet-open {
+  overflow: hidden;
+  .joey-sheet { transform: none; }
+  .joey-sheet-backdrop { opacity: 1; }
+}
+@media (min-width: 992px) {
+  .joey-sheet,
+  .joey-sheet-backdrop { display: none; }
+  // The 44px-target rule below sets display:inline-flex at all widths and
+  // outranks the theme's ≥lg .navbar-toggler{display:none} — re-hide it here.
+  .navbar-toggler.joey-sheet-trigger { display: none; }
+}
+.dark {
+  .joey-sheet { background: var(--p-paper); border-color: var(--p-wash); }
+  .joey-sheet-head { border-color: var(--p-wash); }
+  .joey-sheet-title { color: var(--p-ink-strong); small { color: var(--p-ink-soft); } }
+  .joey-sheet-close { background: var(--p-wash); border-color: var(--p-ghost); color: var(--p-ink-strong); }
+  .joey-sheet nav a {
+    border-color: var(--p-wash);
+    &:hover { background: var(--p-wash); }
+    .n { color: $accent-bright; } // oxblood default is ~2.7:1 on navy
+    .tt { color: var(--p-ink-strong); }
+    .ss { color: var(--p-ink-soft); }
+  }
+  .joey-sheet-foot a { border-color: var(--p-ghost); color: var(--p-ink-strong); }
+}
+

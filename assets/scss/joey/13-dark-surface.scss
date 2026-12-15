@@ -1,0 +1,56 @@
+// 13-dark-surface.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// DARK SURFACE — one navy page instead of the theme's Dracula slate
+// -----------------------------------------------------------------------------
+// functions/parse_theme.html bakes the theme's dark palette into the compiled
+// CSS (dark_background = rgb(40,42,54), dark home sections = hsla(231,15%,
+// 18% / 16%)) and spends it on body.dark, the search sheet, dark fields,
+// selects, nested tables and pagination. That purple-grey slate sat under a
+// navy nav, footer, cards and TOC panel, so dark mode read as two surfaces.
+// Rather than fork the theme partial, the site re-points each of those
+// surfaces at the navy the chrome already uses.
+// =============================================================================
+// $dark-page / $dark-lift / $dark-field are defined in 01-tokens.scss.
+
+body.dark {
+  background-color: $dark-page;
+}
+
+.dark {
+  // Home page: odd sections lift off the page, even sections sit on it — the
+  // same relationship as the light pair (#fffdf9 odd over #f6f3ed even).
+  .home-section { background-color: $dark-lift; }
+  .home-section:nth-of-type(even) { background-color: $dark-page; }
+
+  // The search sheet is rendered on every page, so its slate band was the most
+  // visible piece of the old palette.
+  .search-results,
+  .search-header { background-color: $dark-page; }
+  #search-query,
+  input,
+  .form-control,
+  .form-control:focus,
+  select { background-color: $dark-field; border-color: var(--p-ghost); }
+
+  // List and taxonomy pages fall through to the theme's slate-grey headings —
+  // the article and home layouts already set their own near-white.
+  .universal-wrapper h1,
+  .universal-wrapper h2,
+  .search-header h2 { color: var(--p-ink-strong); }
+
+  // Tables: the theme striped odd rows with a slate grey. Stripe them with the
+  // section lift instead so the zebra stays inside the navy.
+  table table { background-color: $dark-page; }
+  table > tbody > tr:nth-child(odd) > td,
+  table > tbody > tr:nth-child(odd) > th { background-color: $dark-lift; }
+
+  // Publication cards and the pagination chips on the taxonomy pages. The chip
+  // text needs the bright accent — oxblood on navy is ~2.4:1.
+  .card-simple { background-color: $dark-lift; border-color: var(--p-wash); }
+  .pagination li > a,
+  .pagination li > span { background-color: $dark-lift; border-color: var(--p-wash); color: $accent-bright; }
+}
+

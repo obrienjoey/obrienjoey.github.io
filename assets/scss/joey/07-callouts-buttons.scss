@@ -1,0 +1,136 @@
+// 07-callouts-buttons.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// Reusable Admonition/Callout styling
+.callout {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid;
+  border-radius: 4px;
+  margin: 1.5rem 0;
+  
+  &-info { border-color: $accent; background: $accent-soft; }
+  &-warning { border-color: $callout-warning; background: $callout-warning-bg; }
+  &-important { border-color: $callout-important; background: $callout-important-bg; }
+
+  h4 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.dark .callout {
+  // Dark oxblood tint, not the old teal — the left borders stay $accent-bright-adjacent.
+  &-info { background: $callout-info-dark; }
+  &-warning { background: $callout-warning-dark; }
+  &-important { background: $callout-important-dark; }
+}
+
+// Hero Call To Action Buttons
+.hero-cta-group {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .btn {
+    font-family: $font-sans;
+    font-weight: 600;
+    font-size: $text-small;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: $accent;
+    border-color: $accent;
+    color: $white;
+    &:hover {
+      background: $accent-strong;
+      border-color: $accent-strong;
+    }
+  }
+
+  .btn-outline-primary {
+    color: $accent;
+    border-color: $accent;
+    background: transparent;
+    &:hover {
+      background: $accent;
+      color: $white;
+    }
+  }
+
+  .btn-outline-secondary {
+    color: $ink;
+    border-color: $ink-faint;
+    background: transparent;
+    &:hover {
+      background: $wash;
+      color: $ink-strong;
+      border-color: $ink-soft;
+    }
+  }
+}
+
+// Dark-mode outline buttons ride the bright rose globally — oxblood #b4232e
+// is ~2.7:1 on slate navy and fails even the 3:1 UI bar (news/archive buttons).
+.dark .btn-outline-primary {
+  color: $accent-bright;
+  border-color: $accent-bright;
+  &:hover,
+  &:focus {
+    background: $accent-bright;
+    border-color: $accent-bright;
+    color: var(--p-paper);
+  }
+}
+
+// The theme's dark link rule (.home-section.dark a) never matches because the
+// day/night toggle puts `dark` on <body>, so plain anchors keep the light
+// oxblood (~2.7:1 on navy). Recolor content links to the readable rose.
+.dark {
+  .article-style a:not(.btn),
+  .home-section a:not(.btn) {
+    color: $accent-bright;
+    &:hover,
+    &:focus {
+      color: var(--p-accent-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  // Same specificity as the rule above but later in source order, so the
+  // always-dark spotlight card keeps its white title links.
+  .spotlight-media-frame .spotlight-title a {
+    color: $white;
+    &:hover,
+    &:focus {
+      color: $accent-bright;
+      text-decoration: none;
+    }
+  }
+}
+
+.dark .hero-cta-group {
+  .btn-outline-secondary {
+    color: var(--p-ink-soft);
+    border-color: var(--p-chrome-4);
+    &:hover {
+      background: var(--p-wash);
+      color: var(--p-ink-strong);
+      border-color: var(--p-chrome-5);
+    }
+  }
+}
+

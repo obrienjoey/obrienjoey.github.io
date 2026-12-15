@@ -1,0 +1,98 @@
+// 02-base.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// SKIP LINK & FOCUS RING — keyboard entry point, and a focus state you can see
+// The browser default (1px auto rgb(16,16,16)) is invisible on the navy chrome
+// and faint on bone, so every focusable gets one explicit ring.
+// =============================================================================
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  z-index: 2000; // over the fixed navbar
+  transform: translateY(-120%);
+  background: $accent;
+  color: $white;
+  font-family: $font-sans;
+  font-weight: 600;
+  font-size: $text-small;
+  padding: 0.55rem 1rem;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+
+  &:hover,
+  &:focus {
+    color: $white;
+  }
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+// The request to jump to #main must clear the fixed navbar (body already
+// carries its 70px / 50px offset).
+#main {
+  scroll-margin-top: 70px;
+}
+
+@media screen and (max-width: 1200px) {
+  #main {
+    scroll-margin-top: 50px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+}
+
+// Oxblood disappears against the navy chrome and dark surfaces.
+.navbar :focus-visible,
+.site-footer :focus-visible,
+.dark :focus-visible {
+  outline-color: $accent-bright;
+}
+
+// The skip link rides over the navy bar, on an accent fill — white reads.
+.skip-link:focus-visible {
+  outline-color: $white;
+}
+
+// Custom Typography Overrides
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem; // Prominent hero size
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+}
+
+p {
+  line-height: 1.7; // Better body breathing room
+  color: $ink-body;
+}
+
+.dark p {
+  color: rgba(255, 255, 255, 0.85);
+}
+

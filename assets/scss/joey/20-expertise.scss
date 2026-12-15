@@ -1,0 +1,254 @@
+// 20-expertise.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// Hero topic strip — Variant B winner from prototype-hero-pillars.html.
+// Replaces the three pillar cards (which duplicated the Expertise
+// stages below): one borderless hairline row, topics carried by
+// typography only. Colours ride --p-* tokens, so dark mode is free.
+.proto-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  border-top: 1px solid var(--p-hairline);
+  padding-top: 1.15rem;
+  margin-top: 0.35rem;
+
+  h3 {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 1.08rem;
+    margin: 0 0 0.3rem;
+    color: var(--p-ink-strong);
+  }
+
+  p {
+    font-size: $text-small;
+    line-height: 1.55;
+    color: var(--p-ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+// Segmented lifecycle stage — Variant B winner from
+// prototype-expertise-lifecycle.html (branch prototype/expertise-lifecycle).
+// One stage at a time behind a connected segmented control; the JS in
+// assets/js/expertise-tabs.js swaps panels and restarts the viz motion
+// by toggling .play. Reduced-motion is honoured by the global block.
+.proto-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border: 1px solid $hairline-strong;
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--p-card);
+  margin-bottom: 1.4rem;
+
+  button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--p-ink);
+    font-family: $font-sans;
+    font-size: $text-small;
+    font-weight: 600;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      color: var(--p-ink-strong);
+    }
+
+    &[aria-selected="true"] {
+      background: var(--p-accent);
+      color: $white;
+    }
+  }
+
+  @media (max-width: 640px) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 18px;
+    padding: 4px;
+
+    button {
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+    }
+  }
+}
+
+.proto-stage-panel {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  // Inside the panel the copy column is narrower than the old card body,
+  // so the two subs stack instead of squeezing into half-width columns.
+  .proto-stage-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes expertise-draw {
+  from { stroke-dashoffset: var(--len, 600); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes expertise-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes expertise-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.proto-stage-panel.play {
+  .draw {
+    stroke-dasharray: var(--len, 600);
+    animation: expertise-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: expertise-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bar-neg {
+    transform-origin: top;
+  }
+
+  .fade-late {
+    animation: expertise-fade 0.6s ease 0.55s both;
+  }
+}
+
+.proto-stage-body h3 {
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-size: 1.22rem;
+  margin: 0 0 0.5rem;
+  color: var(--p-ink-strong);
+}
+
+.proto-stage-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proto-stage-sub {
+  strong {
+    display: block;
+    font-size: $text-small;
+    color: var(--p-ink-strong);
+    margin-bottom: 0.2rem;
+  }
+
+  span {
+    display: block;
+    font-size: $text-small;
+    line-height: 1.45;
+    color: var(--p-ink-soft);
+  }
+}
+
+.proto-stage-viz {
+  background: var(--p-paper);
+  border: 1px solid var(--p-hairline);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    font-family: $font-mono;
+    font-size: $text-meta;
+    color: var(--p-ink-soft);
+    text-align: center;
+    margin-top: 0.35rem;
+  }
+}
+
+body.dark {
+  .proto-btn-primary {
+    background: var(--p-accent-bright);
+    border-color: var(--p-accent-bright);
+    color: var(--p-paper) !important;
+
+    &:hover,
+    &:focus {
+      background: var(--p-accent-strong);
+      border-color: var(--p-accent-strong);
+      color: var(--p-paper) !important;
+    }
+  }
+
+  .proto-btn-outline {
+    border-color: var(--p-ghost);
+    color: var(--p-ink-strong) !important;
+
+    &:hover,
+    &:focus {
+      background: var(--p-wash);
+      border-color: var(--p-chrome-4);
+    }
+  }
+
+  .proto-dossier-socials a:hover,
+  .proto-dossier-socials a:focus {
+    border-color: var(--p-accent-bright);
+    color: var(--p-accent-bright) !important;
+  }
+
+  .proto-seg button[aria-selected="true"] {
+    background: var(--p-accent-bright);
+    color: var(--p-paper);
+  }
+
+  .home-portfolio-showcase {
+    border-top-color: var(--p-wash);
+  }
+
+  .home-portfolio-kicker {
+    color: var(--p-ink-strong);
+  }
+
+  .home-portfolio-more {
+    color: var(--p-ink-soft);
+
+    &:hover,
+    &:focus {
+      color: var(--p-accent-bright);
+    }
+  }
+}
+

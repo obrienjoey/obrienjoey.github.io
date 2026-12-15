@@ -1,0 +1,309 @@
+// 10-media-spotlight.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// CONSOLIDATED MEDIA & TALKS STYLES (Spotlight & Timeline Layout)
+// =============================================================================
+
+.media-section-container {
+  position: relative;
+  width: 100%;
+}
+
+.media-main-title {
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: $ink-strong;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.35rem;
+}
+
+.media-main-subtitle {
+  font-size: $text-body;
+  color: $ink-soft;
+  margin-bottom: 1.75rem;
+}
+
+// -----------------------------------------------------------------------------
+// Featured Broadcast Spotlight Card
+// -----------------------------------------------------------------------------
+.spotlight-media-frame {
+  background: linear-gradient(145deg, var(--p-chrome) 0%, var(--p-chrome-2) 100%);
+  border-radius: 16px;
+  padding: 1.75rem;
+  color: $white;
+  border: 1px solid var(--p-chrome-3);
+  border-left: 3px solid $accent-bright;
+  box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.4);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+
+  .spotlight-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+
+      .spotlight-summary {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .spotlight-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+
+    .spotlight-series {
+      font-size: $text-meta;
+      color: var(--p-chrome-text);
+      font-family: $font-mono;
+    }
+  }
+
+  .spotlight-title {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    margin-top: 0;
+    margin-bottom: 1.1rem;
+    padding-top: 0.1rem;
+    a {
+      color: $white;
+      transition: color 0.2s ease;
+      &:hover { color: $accent-bright; text-decoration: none; }
+    }
+  }
+
+  .spotlight-waveform-visual {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 8px;
+    padding: 0 14px;
+    margin-bottom: 1.1rem;
+
+    &.is-proto-svg {
+      height: auto;
+      padding: 0.65rem 0.85rem;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .wave-bar {
+      width: 4px;
+      background: $accent-bright;
+      border-radius: 2px;
+      &.h-30 { height: 30%; }
+      &.h-40 { height: 40%; }
+      &.h-45 { height: 45%; }
+      &.h-55 { height: 55%; }
+      &.h-60 { height: 60%; }
+      &.h-65 { height: 65%; }
+      &.h-70 { height: 70%; }
+      &.h-80 { height: 80%; }
+      &.h-90 { height: 90%; }
+      &.h-100 { height: 100%; }
+    }
+  }
+
+  .proto-spotlight-caption {
+    display: flex;
+    justify-content: space-between;
+    // Gap + wrap: at desktop widths the two spans together exceed the
+    // column and used to collide ("Agentic ValidationDeterministic").
+    gap: 0.25rem 1rem;
+    flex-wrap: wrap;
+    font-family: $font-mono;
+    font-size: $text-meta;
+    color: var(--p-chrome-text);
+    margin-top: 0.35rem;
+  }
+
+  .spotlight-summary {
+    font-size: $text-small;
+    color: var(--p-chrome-bright);
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+  }
+
+  .spotlight-topics {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: $text-small;
+    margin-bottom: 1rem;
+    strong { color: $accent-bright; display: block; margin-bottom: 0.35rem; }
+    ul { padding-left: 1.2rem; margin-bottom: 0; color: var(--p-chrome-text); }
+  }
+
+  .spotlight-action .btn {
+    font-family: $font-sans;
+    font-weight: 600;
+    // The label wraps in the narrow aside column; without an explicit
+    // line-height the two lines overlapped at desktop widths.
+    line-height: 1.4;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Chronological Timeline Feed
+// -----------------------------------------------------------------------------
+.media-timeline-feed {
+  padding-left: 0;
+
+  .feed-heading {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $ink-strong;
+    margin-bottom: 1.5rem;
+
+    i {
+      color: $accent;
+    }
+  }
+
+  .timeline-items-list {
+    position: relative;
+    border-left: 2px solid $hairline;
+    padding-left: 1.35rem;
+    margin-left: 0.5rem;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.75rem;
+
+    &:last-child {
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -1.75rem;
+      top: 0.2rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: $paper-card;
+      border: 3px solid $ink-faint;
+    }
+
+    .timeline-meta {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.35rem;
+
+      .timeline-date {
+        font-family: $font-mono;
+        font-size: $text-meta;
+        color: $ink-soft;
+      }
+      .timeline-badge {
+        font-family: $font-mono;
+        font-size: $text-meta;
+        font-weight: 600;
+        color: $ink-soft-fixed;
+      }
+      .timeline-loc {
+        font-size: $text-meta;
+        color: $ink-soft-fixed; // $ink-faint is ~2:1 on bone — too light for content text
+      }
+    }
+
+    .timeline-title {
+      font-family: $font-display;
+      font-variation-settings: "SOFT" 0, "WONK" 0;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.3rem;
+      a {
+        color: $ink-strong;
+        transition: color 0.2s ease;
+        &:hover { color: $accent; text-decoration: none; }
+      }
+    }
+
+    .timeline-desc {
+      font-size: $text-small;
+      color: $ink-soft;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-links {
+      .timeline-link-btn {
+        font-size: $text-meta;
+        font-weight: 600;
+        color: $accent;
+        margin-right: 0.75rem;
+        transition: color 0.2s ease;
+        &:hover { color: $accent-strong; text-decoration: underline; }
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Dark Mode Overrides for Media & Speaking
+// -----------------------------------------------------------------------------
+.dark {
+  .media-main-title { color: var(--p-ink-strong); }
+  .media-main-subtitle { color: var(--p-ink-soft); }
+  .media-timeline-feed {
+    .feed-heading {
+      color: var(--p-ink-strong);
+
+      i { color: $accent-bright; }
+    }
+    .timeline-items-list { border-color: var(--p-wash); }
+    .timeline-item {
+      .timeline-marker {
+        background: var(--p-paper);
+        border-color: var(--p-chrome-4);
+      }
+      .timeline-title a { color: var(--p-ink-strong); &:hover { color: $accent-bright; } }
+      .timeline-desc { color: var(--p-ink-soft); }
+      .timeline-links .timeline-link-btn { color: $accent-bright; &:hover { color: $accent-bright; } }
+      .timeline-meta {
+        .timeline-date { color: var(--p-ink-soft); }
+        .timeline-loc { color: var(--p-ink-soft); }
+        .timeline-badge { color: var(--p-ink-soft); }
+      }
+    }
+  }
+}
+

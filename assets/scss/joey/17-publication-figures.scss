@@ -1,0 +1,108 @@
+// 17-publication-figures.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// PUBLICATION FIGURES — the featured image on a paper page (/publication/<slug>/)
+// The theme renders it two ways: a bundle `featured.*` file becomes a
+// .featured-image-wrapper inside the reading column, while `[header] image` in
+// front matter becomes a .article-banner that ignores every container and spans
+// the viewport (which put the title below the fold). Both get the same frame and
+// the same caption band as a post's figure — see `.article-featured-image-box`
+// under `.technical-article` for the twin of this treatment.
+// =============================================================================
+
+.pub {
+
+  // Bundle image. The wrapper is itself an .article-container, and the theme
+  // gives it the image's own width as an inline max-width (and its height as an
+  // inline max-height), so a 303px figure sat centred in a 720px column and a
+  // caption would have overflowed the box. Pin the wrapper to the text column
+  // and let the box inside it hug the image instead.
+  .featured-image-wrapper {
+    max-width: 760px !important; // the text column; 720 of it once padded
+    max-height: none !important;
+    // The theme zeroes the container padding so figures bleed to the screen edge.
+    // Restore it: a hairline frame touching the edge looks cut off, and posts
+    // keep their gutter at this size.
+    padding-left: 20px;
+    padding-right: 20px;
+
+    > div {
+      display: inline-block;
+      border: 1px solid $hairline;
+      border-radius: 12px;
+      overflow: hidden;
+      background: $paper-card;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+  }
+
+  // `[header] image` pages render a .article-banner that ignores every container
+  // and spanned the viewport, which pushed the title below the fold. No page
+  // uses that shape now; kept contained so a future one cannot go full-bleed.
+  // It is not inside .article-container, so `auto` centres it in the viewport.
+  .article-header:not(.featured-image-wrapper) {
+    max-width: 720px;
+    margin: 1.5rem auto;
+    border: 1px solid $hairline;
+    border-radius: 12px;
+    overflow: hidden;
+    background: $paper-card;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .featured-image,
+  .article-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // The theme pins the caption over the image on a black chip. Read it as a
+  // caption instead: below the figure, in the site's caption voice.
+  .article-header-caption {
+    position: static;
+    display: block;
+    padding: 0.6rem 1rem;
+    background: $paper;
+    border-top: 1px solid $hairline;
+    border-radius: 0;
+    color: $ink-soft;
+    font-size: $text-small;
+    line-height: 1.5;
+    font-style: italic;
+    text-align: center;
+    opacity: 1;
+
+    a {
+      color: $accent;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.dark .pub {
+  .featured-image-wrapper > div,
+  .article-header:not(.featured-image-wrapper) {
+    background: var(--p-paper);
+    border-color: var(--p-wash);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .article-header-caption {
+    background: var(--p-paper);
+    border-color: var(--p-wash);
+    color: var(--p-ink-soft);
+
+    a {
+      color: $accent-bright;
+    }
+  }
+}
+

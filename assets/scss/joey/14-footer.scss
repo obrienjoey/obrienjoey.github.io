@@ -1,0 +1,128 @@
+// 14-footer.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// MINIMALIST EXECUTIVE FOOTER
+// =============================================================================
+
+.custom-site-footer {
+  background: var(--p-chrome);
+  color: var(--p-chrome-text);
+  padding: 3rem 0 2.25rem 0;
+  border-top: 1px solid var(--p-chrome-2);
+  margin-top: 0;
+
+  .footer-curve-rule {
+    display: block;
+    width: 100%;
+    height: 26px;
+    margin-bottom: 1.25rem;
+    path {
+      fill: none;
+      stroke: $accent-bright;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+    }
+    circle {
+      fill: transparent;
+      stroke: $accent-bright;
+      stroke-width: 1.75;
+    }
+    line {
+      stroke: rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  .footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-logo {
+    font-family: $font-sans;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: $white;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.25rem;
+    .dot {
+      color: $accent-bright;
+    }
+  }
+
+  .footer-tagline {
+    font-size: $text-small;
+    color: var(--p-chrome-text);
+    margin: 0;
+  }
+
+  .footer-social-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+
+    .footer-social-btn {
+      display: inline-block;
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      background: transparent;
+      color: var(--p-chrome-bright);
+      border: none;
+      font-family: $font-mono;
+      font-size: $text-meta;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      text-decoration: none;
+      padding: 0.25rem 0;
+
+      &:hover {
+        background: transparent;
+        color: $accent-bright;
+        border: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  .footer-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    font-size: $text-meta;
+    color: var(--p-chrome-text); // #64748b was ~3.7:1 on slate navy — under AA for small text
+  }
+
+  .footer-copyright {
+    font-family: $font-mono;
+    font-size: $text-meta;
+  }
+
+  .back-to-top-btn {
+    font-family: $font-sans;
+    font-size: $text-meta;
+    font-weight: 600;
+    color: var(--p-chrome-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+
+    &:hover {
+      color: $accent-bright;
+    }
+  }
+}
+

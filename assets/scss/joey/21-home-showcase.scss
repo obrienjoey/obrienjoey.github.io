@@ -1,0 +1,85 @@
+// 21-home-showcase.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// HOMEPAGE PORTFOLIO SHOWCASE INSIDE #posts (Item 2)
+// =============================================================================
+.home-portfolio-showcase {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--p-hairline);
+}
+
+.home-portfolio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.home-portfolio-kicker {
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--p-ink-strong);
+  margin: 0;
+}
+
+.home-portfolio-more {
+  font-family: $font-mono;
+  font-size: $text-meta;
+  font-weight: 600;
+  color: var(--p-ink-meta);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  &:hover,
+  &:focus {
+    color: var(--p-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.home-portfolio-grid .portfolio-col {
+  margin-bottom: 1rem;
+}
+
+.portfolio-card.portfolio-card-compact {
+  .portfolio-card-img { aspect-ratio: 16 / 8; }
+  .portfolio-body { padding: 1.05rem 1.2rem 1.15rem; }
+
+  .portfolio-card-head {
+    margin-bottom: 0.65rem;
+  }
+
+  .portfolio-title {
+    font-size: 1.02rem;
+    line-height: 1.28;
+    margin-bottom: 0.4rem;
+  }
+
+  .portfolio-summary {
+    font-size: $text-small;
+    line-height: 1.5;
+    margin-bottom: 0.85rem;
+  }
+
+  .portfolio-actions {
+    padding-top: 0.7rem;
+    gap: 0.4rem;
+  }
+
+  .portfolio-primary {
+    font-size: $text-meta;
+  }
+}
+

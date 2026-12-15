@@ -1,0 +1,177 @@
+// 09-publication-cards.scss — extracted verbatim from the former single-file custom.scss
+// during the Dec 2026 design-system split. Import order in ../custom.scss
+// is load-bearing (later modules override earlier ones); do not reorder
+// without re-checking the compiled CSS and screenshots.
+// =============================================================================
+// ACADEMIC & APPLIED RESEARCH PUBLICATION CARDS
+// =============================================================================
+.pub-list-item {
+  background: $paper-card;
+  border: 1px solid $hairline;
+  border-left: 3px solid transparent;
+  border-radius: 14px;
+  padding: 1.35rem 1.6rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: $hairline-strong;
+  }
+
+  .pub-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+
+    .badge-journal {
+      font-family: $font-mono;
+      font-size: $text-meta;
+      font-weight: 500;
+      color: $ink;
+    }
+
+    .pub-year {
+      font-family: $font-mono;
+      font-size: $text-meta;
+      color: $ink-soft;
+      font-weight: 600;
+    }
+  }
+
+  .pub-title {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 1.18rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.35rem;
+    a {
+      color: $ink-strong;
+      transition: color 0.2s ease;
+      &:hover {
+        color: $accent;
+        text-decoration: none;
+      }
+    }
+  }
+
+  .pub-authors {
+    font-size: $text-small;
+    color: $ink;
+    margin-bottom: 0.5rem;
+    strong {
+      color: $ink-strong;
+    }
+  }
+
+  .pub-abstract {
+    font-size: $text-small;
+    color: $ink-soft;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+// Media & Button Links (Play / Listen / Slides / Paper)
+.btn-links .btn {
+  font-size: $text-meta !important;
+  border-radius: 6px !important;
+  padding: 0.3rem 0.7rem !important;
+  font-weight: 600 !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+  margin-right: 0.35rem !important;
+  margin-bottom: 0.35rem !important;
+}
+
+// Tags — interactive links carried by plain typographic hierarchy, no pill
+// chrome. !important stays so the theme's badge skin cannot re-box them.
+.badge, .article-tags .badge, .btn-tag {
+  font-size: $text-meta;
+  font-weight: 600;
+  background: transparent !important;
+  color: $ink !important;
+  border: none !important;
+  padding: 0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus {
+    color: $accent !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// Dark Mode Overrides for Cards & Publications
+.dark {
+  .stream-item, .card-simple {
+    background: var(--p-paper);
+    border-color: var(--p-wash);
+    &:hover {
+      border-color: var(--p-ghost);
+    }
+    .article-title a {
+      color: var(--p-ink-strong);
+      &:hover { color: $accent-bright; }
+    }
+    .article-style {
+      color: var(--p-ink-soft);
+    }
+    .stream-meta.article-metadata {
+      color: var(--p-ink-soft);
+    }
+  }
+
+  .pub-list-item {
+    background: var(--p-paper);
+    border-color: var(--p-wash);
+    border-left-color: $accent-bright;
+    &:hover {
+      border-color: rgba($accent-bright, 0.4);
+    }
+    .badge-journal {
+      color: var(--p-ink-body);
+    }
+    .pub-year {
+      color: var(--p-ink-soft);
+    }
+    .pub-title a {
+      color: var(--p-ink-strong);
+      &:hover { color: $accent-bright; }
+    }
+    .pub-authors {
+      color: var(--p-ink-soft);
+      strong { color: var(--p-ink-strong); }
+    }
+    .pub-abstract {
+      color: var(--p-ink-soft);
+    }
+  }
+
+  .badge, .article-tags .badge, .btn-tag {
+    background: transparent !important;
+    color: var(--p-ink-body) !important;
+    border: none !important;
+    &:hover,
+    &:focus {
+      color: $accent-bright !important;
+    }
+  }
+
+  // Card view titles (e.g. /publication/) inherit the theme's oxblood link
+  // color, which is ~2.7:1 on navy — switch them to the bright rose.
+  .card h4 a {
+    color: $accent-bright;
+  }
+}
+
