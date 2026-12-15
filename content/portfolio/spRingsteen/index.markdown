@@ -96,7 +96,7 @@ spRingsteen::setlists |>
   )
 ```
 
-<img src="staticunnamed-chunk-3-1.png" width="672" style="display: block; margin: auto;" />
+<img src="staticunnamed-chunk-3-1.png" width="672" style="display: block; margin: auto;" alt="Horizontal bar chart ranking the ten most played Springsteen songs in the setlists data by number of performances" />
 
 ### Conclusions
 

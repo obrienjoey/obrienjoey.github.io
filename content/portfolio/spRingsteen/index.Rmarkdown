@@ -77,7 +77,7 @@ However for a package to be really picked up I believe it needs to be hosted on 
 
 So having collected the data and developed a package we are now left with the fun part - playing with the data! So let's load in the package directly from CRAN and have a look at some example data analysis we can do straight away. For example let's check out the top 10 most played songs by Springsteen through out his career:
 
-```{r, fig.align='center', cache=TRUE}
+```{r, fig.align='center', cache=TRUE, fig.alt="Horizontal bar chart ranking the ten most played Springsteen songs in the setlists data by number of performances"}
 library(spRingsteen)
 
 spRingsteen::setlists |> 

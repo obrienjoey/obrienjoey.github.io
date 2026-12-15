@@ -137,7 +137,7 @@ The file is deliberately incomplete. ORE can dump every risk factor of every sce
 
 There are five keys. The numeraire is always recorded as the last key, one entry per date and sample. `<AggregationScenarioDataIndices>` and `<AggregationScenarioDataCurrencies>` inside `<Market>` select the other four: the index fixings `EUR-EONIA`, `EUR-EURIBOR-3M` and `USD-LIBOR-3M`, plus the FX spot for USD. `EUR` is listed in `<AggregationScenarioDataCurrencies>` too, but ORE skips it because EUR is the base currency and its spot is always 1. The `date` column is 1-based and `sample` is 0-based, giving `81 × 1000 × 5` rows. Notice key 1 starts negative at `-0.00175`, which fits February 2016 when euro money-market rates sat below zero. Key 3 starts around `0.884` EUR per USD, the reciprocal of the `1.1323` EUR/USD quote in the market file.
 
-{{< figure src="scenariodata_paths.png" caption="Simulated FX spot in EUR per USD (top, the value of 1 USD in base currency EUR) and EUR-EURIBOR-3M fixings (bottom, in %) across the 81 quarterly grid dates, showing 60 sample paths, the 5th-95th percentile band, and the 1,000-sample mean." >}}
+{{< figure src="scenariodata_paths.png" alt="Simulated FX spot and EUR-EURIBOR-3M fixings across the 81 quarterly grid dates, showing 60 sample paths, the 5th-95th percentile band, and the 1,000-sample mean." caption="Simulated FX spot in EUR per USD (top, the value of 1 USD in base currency EUR) and EUR-EURIBOR-3M fixings (bottom, in %) across the 81 quarterly grid dates, showing 60 sample paths, the 5th-95th percentile band, and the 1,000-sample mean." >}}
 
 ---
 
@@ -185,7 +185,7 @@ The t₀ row is special. It is a single row at `DateIndex 0`, `Sample 0`, `Depth
 
 `Depth` is a value-slot index, not a fourth stochastic dimension. Extra slots are allocated only when a feature needs more than one value per `(date, sample)` cell. Here the cube depth is 1. In Part 8, when we turn on a margin period of risk with a close-out grid, ORE stores both the valuation-date value and the close-out value in each cell, bumping `Depth` to 2. Turn on `storeFlows` to track cash flows falling inside the MPOR window, and ORE allocates further slots, depths 3 and 4, for flows paid and received between the default date and close-out.
 
-{{< figure src="netcube_spaghetti.png" caption="The first 100 of the 1,000 simulated NPV paths and the 5th-95th percentile envelope across the 81 quarterly grid dates. The single t₀ row sits outside the 81 × 1,000 grid." >}}
+{{< figure src="netcube_spaghetti.png" alt="The first 100 simulated NPV paths with the 5th-95th percentile envelope across the 81 quarterly grid dates." caption="The first 100 of the 1,000 simulated NPV paths and the 5th-95th percentile envelope across the 81 quarterly grid dates. The single t₀ row sits outside the 81 × 1,000 grid." >}}
 
 ---
 
@@ -278,7 +278,7 @@ First is the classic interest-rate-swap hump, driven by the competition between 
 
 Second is the annual sawtooth, and specifically the fact that the blue EPE line and red dashed ENE line pull apart and then touch again every year. That is a sanity check worth looking for on any swap profile. By definition, $\text{EPE}(t_j) - \text{ENE}(t_j) = \mathbb{E}[V(t_j)/N(t_j)]$, which is today's present value of the remaining swap cash flows from $t_j$ to maturity. Because `Swap_20y` is a 2% par swap on a flat 2% curve, right after both legs reset together on March 1, the remaining swap on the May and August grid dates is still at par, so EPE and ENE have to meet. Between September and March, however, the semi-annual floating leg has already paid while the annual fixed leg has not, leaving six months of accrued 2% fixed coupon in your favour. That lifts the expected remaining NPV by roughly 100,000 EUR and opens a visible gap between EPE and ENE until March 1 resets both legs and brings the two lines right back together.
 
-{{< figure src="exposure_profiles.png" caption="EPE (blue), 95% PFE (amber) and ENE (red, dashed) across all 82 dates, overlaid on the first 100 simulated NPV paths in grey." >}}
+{{< figure src="exposure_profiles.png" alt="EPE, 95% PFE and ENE exposure profiles across all 82 dates, overlaid on the first 100 simulated NPV paths in grey." caption="EPE (blue), 95% PFE (amber) and ENE (red, dashed) across all 82 dates, overlaid on the first 100 simulated NPV paths in grey." >}}
 
 A 2.77M EUR peak PFE on a 10M EUR swap is an uncollateralised exposure a credit desk would have to manage. That is the exact starting point for Part 8, where we add a second swap and switch on a CSA.
 
@@ -303,4 +303,4 @@ The downloadable package [here](ore_exposure_simulation_files.zip) contains the 
 
 ### Need help with ORE integration?
 
-Exposure simulation is where calibration choices and output interpretation first meet real risk numbers. If you are evaluating ORE for your team, wiring up a production XVA run, or reconciling exposure profiles against an incumbent engine, [get in touch](/contact). We help teams with ORE integrations and counterparty-risk rollouts.
+Exposure simulation is where calibration choices and output interpretation first meet real risk numbers. If you are evaluating ORE for your team, wiring up a production XVA run, or reconciling exposure profiles against an incumbent engine, [get in touch](/#contact). We help teams with ORE integrations and counterparty-risk rollouts.

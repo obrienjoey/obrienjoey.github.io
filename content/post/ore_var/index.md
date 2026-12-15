@@ -270,7 +270,7 @@ Pricing, curve calibration, and sensitivities can be handled by many quantitativ
 
 ### Need help with ORE integration?
 
-If you are evaluating ORE for your market risk workflow, setting up an initial installation, or benchmarking historical simulation and backtesting pipelines against your existing systems, feel free to **[reach out](/contact)**. We specialise in ORE integrations, bespoke pricing pipelines, and model validation.
+If you are evaluating ORE for your market risk workflow, setting up an initial installation, or benchmarking historical simulation and backtesting pipelines against your existing systems, feel free to **[reach out](/#contact)**. We specialise in ORE integrations, bespoke pricing pipelines, and model validation.
 
 ---
 

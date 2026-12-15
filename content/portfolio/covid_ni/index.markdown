@@ -21,7 +21,7 @@ One of the many scientific benefits that have occurred since the start of the Co
 
 This has offered a unique opportunity for data analysts, engineers, scientists, or even simply enthusiasts, to work with real world data that is constantly evolving as the pandemic unfolds. There are great examples of storytelling that have emerged from this occurrence, for example the _flatten the curve_ narrative which was so prevalent in the early stages all the way up to more recent information regarding vaccination uptake globally. 
 
-I myself have been fortunate to have been involved in numerous efforts in utilizing these novel datasets, for example early data studies regarding mobility data (provided by Apple and Google) among citizens in Ireland were a particular entertaining aspect for me as virus begun to spread, see for example this [invited blog post](https://ecmiindmath.org/2020/07/01/covid-19-and-the-irish-routine/) on Irish mobility) or some [visuals]([https://twitter.com/obrienj_/status/1253248715940380677]) which picked up national attention.
+I myself have been fortunate to have been involved in numerous efforts in utilizing these novel datasets, for example early data studies regarding mobility data (provided by Apple and Google) among citizens in Ireland were a particular entertaining aspect for me as virus begun to spread, see for example this [invited blog post](https://ecmiindmath.org/2020/07/01/covid-19-and-the-irish-routine/) on Irish mobility) or some [visuals](https://twitter.com/obrienj_/status/1253248715940380677) which picked up national attention.
 
 More recently I have focused on the affect of the pandemic in Northern Ireland. The work on which will be the main discussion point of this post.
 

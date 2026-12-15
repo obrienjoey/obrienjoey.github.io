@@ -10,7 +10,7 @@ primary = "#b4232e" # Oxblood
 # Menu (Navbar Styling)
 menu_primary = "#0f172a"      # Deep Slate 900
 menu_text = "rgba(255, 255, 255, 0.7)"
-menu_text_active = "#e05a66"  # Bright rose accent (oxblood light)
+menu_text_active = "#f49aa3"  # Lightened rose — #e05a66 was 3.59:1 on the navy bar (WCAG AA needs 4.5:1)
 menu_title = "#fff"
 
 # Home sections (Light background alternation — warm bone / ledger paper)

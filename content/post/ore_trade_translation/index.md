@@ -392,4 +392,4 @@ All configuration files and Python scripts demonstrated in this guide are availa
 ### Need Help with ORE Integration?
 Integrating a risk engine into an existing data landscape can be complex, involving bespoke trade representations, legacy databases, and unique market conventions. 
 
-If you are evaluating ORE for your team or looking to implement a custom trade translation layer, feel free to **[reach out](/contact)**. We specialise in designing and building robust ORE integration layers, market data connectors, and custom validation pipelines. Let's discuss your specific product catalogue and requirements.
+If you are evaluating ORE for your team or looking to implement a custom trade translation layer, feel free to **[reach out](/#contact)**. We specialise in designing and building robust ORE integration layers, market data connectors, and custom validation pipelines. Let's discuss your specific product catalogue and requirements.

@@ -423,4 +423,4 @@ All configuration files and Python scripts demonstrated in this post are availab
 ### Need Help with ORE Integration?
 Dropping a risk engine into an established data landscape is rarely plug-and-play. Bespoke trade representations, legacy databases, and user-specific market conventions all get in the way of a clean feed.
 
-If you are evaluating ORE for your team, or need a custom trade translation layer, **[reach out](/contact)**. We build robust ORE integration layers and validation pipelines tailored to your stack.
+If you are evaluating ORE for your team, or need a custom trade translation layer, **[reach out](/#contact)**. We build robust ORE integration layers and validation pipelines tailored to your stack.

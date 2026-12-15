@@ -963,6 +963,10 @@ p {
   .proto-spotlight-caption {
     display: flex;
     justify-content: space-between;
+    // Gap + wrap: at desktop widths the two spans together exceed the
+    // column and used to collide ("Agentic ValidationDeterministic").
+    gap: 0.25rem 1rem;
+    flex-wrap: wrap;
     font-family: $font-mono;
     font-size: $text-meta;
     color: var(--p-chrome-text);
@@ -990,6 +994,9 @@ p {
   .spotlight-action .btn {
     font-family: $font-sans;
     font-weight: 600;
+    // The label wraps in the narrow aside column; without an explicit
+    // line-height the two lines overlapped at desktop widths.
+    line-height: 1.4;
     padding: 0.65rem 1.2rem;
     border-radius: 8px;
   }
@@ -2015,6 +2022,10 @@ body.dark {
     font-size: $text-meta;
     font-weight: 500;
     color: $ink;
+    // Reserve a real column: as a plain flex item it shrank to ~130px and
+    // journal names broke mid-abbreviation ("Eur. Phys. / J. B").
+    flex: 0 0 220px;
+    text-align: right;
 
     p { margin: 0; display: inline; }
   }
@@ -3243,6 +3254,158 @@ body.dark {
 .see-all,
 .post-nav-item .meta-nav {
   text-transform: none;
+}
+
+// =============================================================================
+// P0 HOTFIXES (frontend review, Dec 2026) — contrast & affordance sweep.
+// Each rule names the axe failure it clears; ratios computed on the surfaces
+// they sit on (bone #f6f3ed / navy #0f172a / code panel #f6f3ed).
+// =============================================================================
+
+// Native form controls (publication filters, dates) follow the colour mode.
+body.dark {
+  color-scheme: dark;
+}
+
+// Theme _dark.scss sets `.dark .btn-primary { color: initial }` — black text
+// on oxblood measured 3.22:1. White on $accent is 6.5:1.
+.dark .btn-primary {
+  color: #ffffff;
+  &:hover,
+  &:focus {
+    color: #ffffff;
+  }
+}
+
+// Feature cards are navy in BOTH modes, so their outline buttons need the
+// bright rose even when the page is light (oxblood outline read as a dim
+// dark pill). Hover fills rose — navy text on rose is 4.95:1.
+.pub-list-item.pub-feature .btn-outline-primary,
+.stream-item.stream-feature .btn-outline-primary {
+  color: $accent-bright;
+  border-color: $accent-bright;
+  &:hover,
+  &:focus {
+    background: $accent-bright;
+    border-color: $accent-bright;
+    color: #0f172a;
+  }
+}
+
+// Theme .page-subtitle rgba(0,0,0,.54) measured 4.47:1 on bone.
+.page-subtitle {
+  color: $ink-soft-fixed;
+}
+.dark .page-subtitle {
+  color: var(--p-ink-soft);
+}
+
+// Theme .meta-nav #767676 measured 3.93:1 on navy (and ~4.4:1 on bone).
+.post-nav-item .meta-nav {
+  color: $ink-soft-fixed;
+}
+.dark .post-nav-item .meta-nav {
+  color: #9aa3b2;
+}
+
+// Inline prose links: colour alone doesn't distinguish them from body text
+// (#b4232e vs #3d3830 = 1.78:1; #e05a66 vs #dbdcdf = 2.62:1 dark). Underline
+// in text flow only — headings, cards and buttons keep their own treatment.
+.article-style p a:not(.btn),
+.article-style li a:not(.btn),
+.article-style td a:not(.btn),
+.article-style blockquote a:not(.btn),
+.home-section p a:not(.btn),
+.home-section li a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+// Code tokens: highlight.js github/dracula defaults dip under 4.5:1 on the
+// surfaces they render on (light comment 2.6:1, attr/string ~4.3-4.5:1;
+// dark comment 3.79:1). Light rules are scoped off body.dark so the dracula
+// stylesheet still owns dark mode for everything except comments.
+body:not(.dark) .hljs-comment {
+  color: #57606a;
+}
+body:not(.dark) .hljs-attr,
+body:not(.dark) .hljs-number,
+body:not(.dark) .hljs-literal {
+  color: #0f766e;
+}
+body:not(.dark) .hljs-string {
+  color: $accent;
+}
+.dark .hljs-comment {
+  color: #8b94c8;
+}
+
+// Theme _docs.scss colours TOC links #99979c at 0.7rem (2.84:1) — its ID
+// selector outranks the .custom-toc rules above. Reassert with an ID rule.
+#TableOfContents li a {
+  color: $ink-soft-fixed;
+  font-size: $text-small;
+  &:hover,
+  &.active {
+    color: $accent;
+  }
+}
+.dark #TableOfContents li a {
+  color: var(--p-ink-soft);
+  &:hover,
+  &.active {
+    color: $accent-bright;
+  }
+}
+
+// Author card subtitle (theme rgba(0,0,0,.54) = 4.47:1 on bone).
+.article-footer-meta .card-subtitle {
+  color: $ink-soft-fixed;
+}
+.dark .article-footer-meta .card-subtitle {
+  color: var(--p-ink-soft);
+}
+
+// Dark-mode "Related" widget links keep light oxblood (2.73:1 on navy);
+// the .article-style recolor above doesn't reach the footer widget.
+.dark .article-footer-meta .article-widget a:not(.btn) {
+  color: $accent-bright;
+  &:hover,
+  &:focus {
+    color: var(--p-accent-strong);
+  }
+}
+
+// Publication archive filters (/publication/) — the theme leaves these as
+// raw browser-default white boxes. Style to the bone/navy field treatment;
+// labels live in layouts/section/publication.html (local shadow).
+.pub-filters-row {
+  .filter-search,
+  select.pub-filters {
+    background: $paper-card;
+    color: $ink-body;
+    border: 1px solid $hairline-strong;
+    border-radius: 8px;
+    font-family: $font-sans;
+    font-size: $text-small;
+    min-height: 38px;
+    padding: 0.45rem 0.75rem;
+  }
+  .filter-search {
+    min-width: 220px;
+  }
+  select.pub-filters {
+    padding-right: 2rem;
+  }
+}
+.dark .pub-filters-row {
+  .filter-search,
+  select.pub-filters {
+    background: var(--p-chrome-2);
+    border-color: var(--p-ghost);
+    color: var(--p-ink-strong);
+  }
 }
 
 // =============================================================================

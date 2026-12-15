@@ -137,6 +137,18 @@
       codeBlock.parentNode.insertBefore(wrapper, codeBlock);
       wrapper.appendChild(codeBlock);
 
+      // Horizontally scrollable blocks must be reachable by keyboard
+      // (WCAG scrollable-region-focusable). The inner <code> is the element
+      // that actually scrolls (both pre and code get overflow-x:auto), so it
+      // always gets the tabindex — measuring overflow at DOMContentLoaded
+      // races webfont loading and misses blocks that overflow later.
+      var codeEl = codeBlock.querySelector('code');
+      if (codeEl) {
+        codeEl.setAttribute('tabindex', '0');
+      } else if (codeBlock.scrollWidth > codeBlock.clientWidth + 1) {
+        codeBlock.setAttribute('tabindex', '0');
+      }
+
       var btn = document.createElement('button');
       btn.className = 'code-copy-btn';
       btn.innerHTML = '<i class="far fa-copy"></i> Copy';
@@ -145,6 +157,9 @@
         navigator.clipboard.writeText(code).then(function() {
           btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
           setTimeout(function() { btn.innerHTML = '<i class="far fa-copy"></i> Copy'; }, 2000);
+        }).catch(function() {
+          btn.innerHTML = 'Copy failed — select code manually';
+          setTimeout(function() { btn.innerHTML = '<i class="far fa-copy"></i> Copy'; }, 2500);
         });
       });
       wrapper.appendChild(btn);
