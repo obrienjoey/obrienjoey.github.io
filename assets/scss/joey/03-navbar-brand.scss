@@ -50,6 +50,39 @@
 // Under ~380px the wordmark runs into the search icon (measured: the trailing
 // dot overlaps it below ~364px). Keep the text in the accessible name, take it
 // out of the visual row — the "JO." mark carries the brand there.
+// On mobile (<lg), the theme centers .navbar-brand-mobile-wrapper with
+// position: absolute; left: 50%, which leaves generous empty space on the left
+// (1 button) while crowding the 2 icon buttons on the right at 390px. Flowing
+// the brand naturally next to the menu button gives clean breathing room.
+@media screen and (max-width: 991.98px) {
+  .navbar-brand-mobile-wrapper {
+    position: static;
+    left: auto;
+    transform: none;
+    margin-left: 0.35rem;
+    margin-right: auto;
+  }
+}
+
+// Between 380px and 440px (e.g. 390px iPhone), tighten the brand lockup so
+// "JO. Joey O'Brien." keeps comfortable breathing room from the Search icon.
+@media screen and (max-width: 440px) {
+  .navbar-brand,
+  .navbar-light .navbar-brand {
+    gap: 0.42rem;
+
+    .navbar-brand-mark {
+      width: 26px;
+      height: 26px;
+      font-size: 0.75rem;
+    }
+
+    .navbar-brand-text {
+      font-size: 0.98rem;
+    }
+  }
+}
+
 @media screen and (max-width: 379.98px) {
   .navbar-brand-text {
     position: absolute;

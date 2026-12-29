@@ -81,7 +81,7 @@
     <div class="stream-feature-body">
       {{ with $summary }}
       <div class="article-style">
-        {{ . | truncate 200 }}
+        {{ if $item.Params.summary }}{{ . }}{{ else }}{{ . | truncate 220 }}{{ end }}
       </div>
       {{ end }}
       <div class="stream-meta article-metadata">
@@ -90,13 +90,16 @@
         <span class="middot-divider"></span>
         <span>{{ $item.ReadingTime }} min read</span>
         {{ end }}
-        {{ if and $item.Params.tags (reflect.IsSlice $item.Params.tags) }}
+        {{ if and $item.Params.tags (reflect.IsSlice $item.Params.tags) (gt (len $item.Params.tags) 0) }}
         <span class="middot-divider"></span>
-        <span>{{ delimit (first 3 $item.Params.tags) " · " }}</span>
+        <span>{{ delimit (first 2 $item.Params.tags) " · " }}</span>
         {{ end }}
         {{ if $item.Params.authors }}
-        <span class="middot-divider"></span>
-        <span>{{ partial "page_metadata_authors" $item }}</span>
+          {{ $authors := trim (partial "page_metadata_authors" $item) " \n\r\t" }}
+          {{ with $authors }}
+          <span class="middot-divider"></span>
+          <span>{{ . | safeHTML }}</span>
+          {{ end }}
         {{ end }}
       </div>
     </div>

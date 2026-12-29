@@ -7,7 +7,9 @@
   {{ with .featured }}{{ $featured = . }}{{ end }}
 {{ end }}
 {{ $summary := "" }}
-{{ if $item.Params.abstract }}
+{{ if $item.Params.abstract_short }}
+  {{ $summary = $item.Params.abstract_short | markdownify | emojify }}
+{{ else if $item.Params.abstract }}
   {{ $summary = $item.Params.abstract | markdownify | emojify }}
 {{ end }}
 
@@ -38,7 +40,7 @@
     </div>
     {{ with $summary }}
     <p class="pub-abstract">
-      {{ . | truncate 240 }}
+      {{ . | truncate 300 }}
     </p>
     {{ end }}
     <div class="pub-actions">

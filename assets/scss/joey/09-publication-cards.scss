@@ -26,14 +26,16 @@
     margin-bottom: 0.5rem;
 
     .badge-journal {
-      font-family: $font-mono;
+      font-family: $font-sans;
+      font-variant-numeric: tabular-nums;
       font-size: $text-meta;
       font-weight: 500;
       color: $ink;
     }
 
     .pub-year {
-      font-family: $font-mono;
+      font-family: $font-sans;
+      font-variant-numeric: tabular-nums;
       font-size: $text-meta;
       color: $ink-soft;
       font-weight: 600;

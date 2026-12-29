@@ -44,7 +44,8 @@
   }
 
   .stream-meta.article-metadata {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: $ink-soft;
   }

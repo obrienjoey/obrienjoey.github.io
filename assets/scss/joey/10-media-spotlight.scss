@@ -226,12 +226,14 @@
       margin-bottom: 0.35rem;
 
       .timeline-date {
-        font-family: $font-mono;
+        font-family: $font-sans;
+        font-variant-numeric: tabular-nums;
         font-size: $text-meta;
         color: $ink-soft;
       }
       .timeline-badge {
-        font-family: $font-mono;
+        font-family: $font-sans;
+        font-variant-numeric: tabular-nums;
         font-size: $text-meta;
         font-weight: 600;
         color: $ink-soft-fixed;

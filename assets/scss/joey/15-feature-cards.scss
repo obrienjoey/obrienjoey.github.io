@@ -72,7 +72,8 @@
   }
 
   .pub-year {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: var(--p-chrome-text);
   }
@@ -107,7 +108,8 @@
   }
 
   .stream-meta.article-metadata {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: var(--p-chrome-text);
 
@@ -228,7 +230,8 @@
   }
 
   .pub-compact-year {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: $ink-soft;
     font-variant-numeric: tabular-nums;
@@ -255,7 +258,8 @@
   }
 
   .pub-compact-journal {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     font-weight: 500;
     color: $ink;
