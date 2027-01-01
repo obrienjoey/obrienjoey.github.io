@@ -208,13 +208,45 @@
     height: auto;
   }
 
+  .proto-viz-control {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--p-hairline);
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-meta;
+
+    label {
+      margin: 0;
+      font-weight: 600;
+      color: var(--p-ink);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      flex: 1 1 auto;
+      min-width: 72px;
+      accent-color: var(--p-accent);
+      cursor: pointer;
+    }
+
+    output {
+      font-weight: 600;
+      color: var(--p-ink-strong);
+      white-space: nowrap;
+    }
+  }
+
   figcaption {
     font-family: $font-sans;
     font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: var(--p-ink-soft);
     text-align: center;
-    margin-top: 0.35rem;
+    margin-top: 0.45rem;
   }
 }
 
