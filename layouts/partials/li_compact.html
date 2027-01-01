@@ -70,11 +70,7 @@
 <div class="stream-item stream-feature{{ if $media }} has-media{{ end }}">
   <div class="stream-feature-content">
     <div class="stream-feature-top">
-      <div class="stream-feature-kicker">
-        {{ with $kicker_series }}<span class="badge-journal badge-journal-on-dark">{{ . }}</span>{{ end }}
-        <span class="pub-year">{{ if and $topic (ne $topic $kicker_series) }}{{ $topic }} &middot; {{ end }}{{ $item.Date.Format "2006" }}</span>
-      </div>
-      <h3 class="pub-title pub-title-on-dark">
+      <h3 class="pub-title">
         <a href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a>
       </h3>
     </div>
@@ -85,6 +81,10 @@
       </div>
       {{ end }}
       <div class="stream-meta article-metadata">
+        {{ with $kicker_series }}
+        <span class="stream-feature-series">{{ . }}</span>
+        <span class="middot-divider"></span>
+        {{ end }}
         <span>{{ $item.Date.Format "Jan 2, 2006" }}</span>
         {{ if gt $item.ReadingTime 0 }}
         <span class="middot-divider"></span>
@@ -94,21 +94,13 @@
         <span class="middot-divider"></span>
         <span>{{ delimit (first 2 $item.Params.tags) " · " }}</span>
         {{ end }}
-        {{ if $item.Params.authors }}
-          {{ $authors := trim (partial "page_metadata_authors" $item) " \n\r\t" }}
-          {{ with $authors }}
-          <span class="middot-divider"></span>
-          <span>{{ . | safeHTML }}</span>
-          {{ end }}
-        {{ end }}
       </div>
     </div>
   </div>
   {{ with $media }}
-  <div class="stream-feature-media">
+  <a class="stream-feature-media" href="{{ $link }}" {{ $target | safeHTMLAttr }} tabindex="-1" aria-hidden="true">
     <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">
-    <div class="stream-feature-overlay"></div>
-  </div>
+  </a>
   {{ end }}
 </div>
 {{ else }}

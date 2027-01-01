@@ -35,21 +35,6 @@ body.dark {
   }
 }
 
-// Feature cards are navy in BOTH modes, so their outline buttons need the
-// bright rose even when the page is light (oxblood outline read as a dim
-// dark pill). Hover fills rose — navy text on rose is 4.95:1.
-.pub-list-item.pub-feature .btn-outline-primary,
-.stream-item.stream-feature .btn-outline-primary {
-  color: $accent-bright;
-  border-color: $accent-bright;
-  &:hover,
-  &:focus {
-    background: $accent-bright;
-    border-color: $accent-bright;
-    color: $chrome;
-  }
-}
-
 // Theme .page-subtitle rgba(0,0,0,.54) measured 4.47:1 on bone.
 .page-subtitle {
   color: $ink-soft-fixed;

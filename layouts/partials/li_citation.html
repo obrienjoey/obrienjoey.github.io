@@ -20,9 +20,9 @@
       {{ if or $item.Params.publication_short $item.Params.publication }}
       <div class="pub-journal-badge">
         {{ if $item.Params.publication_short }}
-          <span class="badge-journal badge-journal-on-dark"><i class="fas fa-book-open mr-1"></i> {{ $item.Params.publication_short | markdownify }}</span>
+          <span class="badge-journal"><i class="fas fa-book-open mr-1" aria-hidden="true"></i> {{ $item.Params.publication_short | markdownify }}</span>
         {{ else }}
-          <span class="badge-journal badge-journal-on-dark"><i class="fas fa-book-open mr-1"></i> {{ $item.Params.publication | markdownify }}</span>
+          <span class="badge-journal"><i class="fas fa-book-open mr-1" aria-hidden="true"></i> {{ $item.Params.publication | markdownify }}</span>
         {{ end }}
       </div>
       {{ end }}
@@ -30,7 +30,7 @@
         {{ $item.Date.Format "2006" }}
       </div>
     </div>
-    <h3 class="pub-title pub-title-on-dark">
+    <h3 class="pub-title">
       <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
     </h3>
   </div>

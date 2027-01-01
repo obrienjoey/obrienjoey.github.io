@@ -1,215 +1,247 @@
-// 15-feature-cards.scss — extracted verbatim from the former single-file custom.scss
-// during the Dec 2026 design-system split. Import order in ../custom.scss
-// is load-bearing (later modules override earlier ones); do not reorder
-// without re-checking the compiled CSS and screenshots.
-// =============================================================================
-// EDITORIAL FEATURE-FIRST CARDS (Variant C)
-// First item in posts + publications renders as a dark feature card;
-// the rest collapse into a compact hairline list.
+// 15-feature-cards.scss — Editorial feature-first section rhythm.
+// Featured publication renders as a warm monograph plate; featured post renders
+// as a borderless asymmetric editorial split on the page canvas; remaining items
+// collapse into a compact hairline list. Media & speaking owns the single dark
+// broadcast anchor on the homepage.
 // =============================================================================
 
-.badge-journal-on-dark {
-  font-family: $font-sans;
-  font-size: $text-meta;
-  font-weight: 700;
-  color: $accent-bright;
-}
+// Featured Publication — Warm Editorial Monograph Plate
+.pub-list-item.pub-feature {
+  background: var(--p-card);
+  border: 1px solid var(--p-hairline);
+  border-left: 3px solid var(--p-accent);
+  border-radius: 14px;
+  padding: 1.55rem 1.8rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 6px 22px -12px rgba(38, 32, 25, 0.12);
+  transition: border-color 0.18s ease;
 
-.pub-title-on-dark {
-  color: $white;
-  a {
-    color: $white;
-    &:hover { color: $accent-bright; text-decoration: none; }
-  }
-}
-
-// Feature-card title/badge colours. Feature cards are always dark navy, even
-// in light mode, so titles/badges must stay light in both modes. Specificity
-// (Dec 2026 cleanup): the generic rules in 09-publication-cards.scss are
-// .pub-list-item .pub-title a (0,2,1) light / .dark .pub-list-item .pub-title a
-// (0,3,1) dark, and badge rules at (0,3,0). The selectors below match those
-// specificities exactly and win on source order (15 imports after 09) — the
-// old nested .pub-list-item.pub-feature compound selectors (0,3,1)/(0,4,0)
-// were deeper than needed and hid the intent inside the card block.
-.pub-feature .pub-title.pub-title-on-dark a,
-.stream-feature .pub-title.pub-title-on-dark a {
-  color: $white;
-  &:hover { color: $accent-bright; text-decoration: none; }
-}
-
-.pub-feature .badge-journal.badge-journal-on-dark,
-.stream-feature .badge-journal.badge-journal-on-dark {
-  color: $accent-bright;
-}
-
-.pub-list-item.pub-feature,
-.stream-item.stream-feature {
-  background: linear-gradient(135deg, var(--p-chrome) 0%, var(--p-chrome-2) 100%);
-  border: 1px solid var(--p-chrome-3);
-  border-left: 3px solid $accent-bright;
-  border-radius: 16px;
-  overflow: hidden;
-  padding: 0;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.35);
-
-  .pub-feature-top,
-  .stream-feature-top {
-    padding: 1.5rem 1.75rem 1.1rem;
+  &:hover {
+    border-color: $hairline-strong;
+    border-left-color: var(--p-accent);
   }
 
-  .pub-feature-body,
-  .stream-feature-body {
-    padding: 0 1.75rem 1.5rem;
+  .pub-feature-top {
+    padding: 0 0 0.75rem;
   }
 
-  .pub-card-header,
-  .stream-feature-kicker {
+  .pub-feature-body {
+    padding: 0;
+  }
+
+  .pub-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .badge-journal {
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-meta;
+    font-weight: 600;
+    color: var(--p-accent);
   }
 
   .pub-year {
     font-family: $font-sans;
     font-variant-numeric: tabular-nums;
     font-size: $text-meta;
-    color: var(--p-chrome-text);
+    font-weight: 600;
+    color: var(--p-ink-meta);
   }
 
   .pub-title {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
     margin: 0;
-  }
 
-  // Title/badge colours for these always-dark cards are consolidated above
-  // the parent block (see the specificity note there); they intentionally
-  // do not live inside this nested block.
+    a {
+      color: var(--p-ink-strong);
+      &:hover {
+        color: var(--p-accent);
+        text-decoration: none;
+      }
+    }
+  }
 
   .pub-authors {
     font-size: $text-small;
-    color: var(--p-chrome-bright);
-    margin-bottom: 0.6rem;
-    strong { color: $white; }
+    color: var(--p-ink);
+    margin-bottom: 0.55rem;
+
+    strong {
+      color: var(--p-ink-strong);
+    }
   }
 
   .pub-abstract {
     font-size: $text-small;
-    color: var(--p-chrome-bright);
-    line-height: 1.6;
+    color: var(--p-ink-body);
+    line-height: 1.62;
+    max-width: 62ch;
     margin-bottom: 1rem;
+  }
+
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+
+    .btn,
+    .btn-outline-primary {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-family: $font-sans;
+      font-size: $text-small !important;
+      font-weight: 600 !important;
+      color: var(--p-accent) !important;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      box-shadow: none !important;
+      transition: color 0.15s ease;
+
+      &:hover,
+      &:focus {
+        color: var(--p-accent-strong) !important;
+        background: transparent !important;
+      }
+    }
+  }
+}
+
+// Featured Post — Borderless Asymmetric Editorial Split on Canvas
+.stream-item.stream-feature {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--p-hairline);
+  border-radius: 0;
+  padding: 0 0 1.75rem;
+  margin-bottom: 0.5rem;
+  box-shadow: none;
+
+  &:hover {
+    background: transparent;
+    border-color: var(--p-hairline);
+    box-shadow: none;
+  }
+
+  .stream-feature-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .stream-feature-top {
+    padding: 0 0 0.65rem;
+  }
+
+  .stream-feature-body {
+    padding: 0;
+  }
+
+  .pub-title {
+    font-family: $font-display;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.028em;
+    margin: 0;
+
+    a {
+      color: var(--p-ink-strong);
+      &:hover {
+        color: var(--p-accent);
+        text-decoration: none;
+      }
+    }
   }
 
   .article-style {
     font-size: $text-small;
-    color: var(--p-chrome-bright);
-    line-height: 1.6;
-    margin-bottom: 0.75rem;
+    color: var(--p-ink-body);
+    line-height: 1.62;
+    margin-bottom: 0.85rem;
   }
 
   .stream-meta.article-metadata {
     font-family: $font-sans;
     font-variant-numeric: tabular-nums;
     font-size: $text-meta;
-    color: var(--p-chrome-text);
+    color: var(--p-ink-meta);
+
+    .stream-feature-series {
+      font-weight: 600;
+      color: var(--p-accent);
+    }
 
     a {
-      color: var(--p-chrome-bright);
-
+      color: var(--p-ink);
       &:hover,
       &:focus {
-        color: $accent-bright;
+        color: var(--p-accent);
       }
     }
-  }
-}
-
-// Feature post card with side media column (Variant B + Fix 3 Mobile Inset)
-.stream-item.stream-feature {
-  .stream-feature-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
   }
 
   &.has-media {
     display: grid;
-    grid-template-columns: 1fr 310px;
-    align-items: stretch;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.75rem;
+    align-items: center;
 
     .stream-feature-media {
-      position: relative;
-      // Inset framed box (same treatment as the mobile variant below)
-      // instead of a full-height black column: align-self:center stops
-      // the grid stretch leaving a tall letterbox void around square
-      // featured images.
-      align-self: center;
-      margin: 0.85rem 0.85rem 0.85rem 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
+      display: block;
+      border: 1px solid var(--p-hairline);
+      border-radius: 12px;
       background: var(--p-chrome-deep);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.65rem;
-      min-height: 200px;
+      box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.25);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        border-color: var(--p-accent);
+      }
 
       img {
         width: 100%;
         height: auto;
-        max-height: 260px;
-        object-fit: contain;
-        object-position: center;
         display: block;
-        filter: saturate(0.95);
-      }
-
-      .stream-feature-overlay {
-        display: none;
+        object-fit: cover;
       }
     }
   }
 
-  // Mobile Fix 3: Inset Framed Visual Box with zero crop
   @media (max-width: 768px) {
     &.has-media {
       grid-template-columns: 1fr;
-
-      .stream-feature-content {
-        padding: 1.35rem 1.4rem 0.85rem;
-      }
+      gap: 1.15rem;
 
       .stream-feature-media {
-        margin: 0 1.25rem 1.25rem;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: var(--p-chrome-deep);
-        height: auto;
-        max-height: 220px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        max-height: 240px;
 
         img {
-          width: 100%;
-          height: auto;
-          max-height: 210px;
+          max-height: 240px;
           object-fit: contain;
-          display: block;
-        }
-
-        .stream-feature-overlay {
-          display: none;
         }
       }
     }
   }
 }
 
+// Compact Hairline List Rows
 .pub-list-item.pub-compact,
 .stream-item.stream-compact {
   display: flex;
@@ -234,7 +266,6 @@
     font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: $ink-soft;
-    font-variant-numeric: tabular-nums;
     flex-shrink: 0;
   }
 
@@ -305,6 +336,32 @@
 }
 
 .dark {
+  .pub-list-item.pub-feature {
+    background: var(--p-card);
+    border-color: var(--p-hairline);
+    border-left-color: $accent-bright;
+    box-shadow: 0 8px 26px -12px rgba(0, 0, 0, 0.45);
+
+    &:hover {
+      border-color: var(--p-chrome-3);
+      border-left-color: $accent-bright;
+    }
+  }
+
+  .stream-item.stream-feature {
+    background: transparent;
+    border-bottom-color: var(--p-wash);
+
+    &.has-media .stream-feature-media {
+      border-color: var(--p-wash);
+      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+
+      &:hover {
+        border-color: $accent-bright;
+      }
+    }
+  }
+
   .pub-list-item.pub-compact,
   .stream-item.stream-compact {
     border-color: var(--p-wash);
@@ -316,17 +373,4 @@
       color: var(--p-ink-body);
     }
   }
-
-  .pub-list-item.pub-feature,
-  .stream-item.stream-feature {
-    background: linear-gradient(135deg, var(--p-paper) 0%, var(--p-wash) 100%);
-    border-color: var(--p-wash);
-    border-left-color: $accent-bright;
-  }
 }
-
-
-
-
-
-
