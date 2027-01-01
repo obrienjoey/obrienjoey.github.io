@@ -32,7 +32,8 @@
 }
 
 .home-portfolio-more {
-  font-family: $font-mono;
+  font-family: $font-sans;
+  font-variant-numeric: tabular-nums;
   font-size: $text-meta;
   font-weight: 600;
   color: var(--p-ink-meta);

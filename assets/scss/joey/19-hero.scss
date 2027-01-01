@@ -128,7 +128,8 @@ body.dark .proto-cta-links a {
 }
 
 .proto-dossier-sub {
-  font-family: $font-mono;
+  font-family: $font-sans;
+  font-variant-numeric: tabular-nums;
   font-size: $text-meta;
   color: var(--p-ink-meta);
 }
@@ -145,7 +146,8 @@ body.dark .proto-cta-links a {
     gap: 0.5rem;
     padding: 0.42rem 0;
     border-bottom: 1px dashed var(--p-hairline);
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
 
     &:last-child {

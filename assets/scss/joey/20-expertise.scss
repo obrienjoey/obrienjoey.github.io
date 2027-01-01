@@ -209,7 +209,8 @@
   }
 
   figcaption {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: var(--p-ink-soft);
     text-align: center;

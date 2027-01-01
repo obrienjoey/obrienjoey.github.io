@@ -5,8 +5,8 @@ headless = true
 active = true
 weight = 45
 
-title = "Media & Speaking"
-subtitle = "Podcasts, Keynotes, Industry Labs & Academic Seminars"
+title = "Media & speaking"
+subtitle = "Podcasts, keynotes, industry labs & academic seminars"
 
 [design]
   columns = "1"

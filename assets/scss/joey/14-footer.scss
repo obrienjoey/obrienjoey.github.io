@@ -77,7 +77,7 @@
       background: transparent;
       color: var(--p-chrome-bright);
       border: none;
-      font-family: $font-mono;
+      font-family: $font-sans;
       font-size: $text-meta;
       font-weight: 500;
       transition: color 0.2s ease;
@@ -106,7 +106,8 @@
   }
 
   .footer-copyright {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
   }
 

@@ -9,12 +9,6 @@
   <!-- Header Section -->
   <header class="article-header-wrapper">
     <div class="article-container">
-      {{ with .Params.series }}
-      <div class="article-series-badge">
-        <span class="series-pill">{{ index . 0 }}</span>
-      </div>
-      {{ end }}
-
       <h1 class="article-main-title">{{ .Title }}</h1>
 
       {{ with .Params.subtitle }}
@@ -22,6 +16,12 @@
       {{ end }}
 
       <div class="article-meta-bar">
+        {{ with .Params.series }}
+        <div class="meta-item meta-series">
+          <span>{{ index . 0 }}</span>
+        </div>
+        <span class="meta-dot">&middot;</span>
+        {{ end }}
         <div class="meta-item">
           <i class="far fa-calendar-alt mr-1"></i>
           <span>{{ .Date.Format "January 2, 2006" }}</span>
@@ -86,7 +86,7 @@
                with no headings (all of /news/, several posts). */}}
           {{ if $hasToc }}
           <div class="toc-header">
-            <i class="fas fa-list-ul mr-2"></i> Table of Contents
+            <i class="fas fa-list-ul mr-2"></i> Table of contents
           </div>
           <div class="custom-toc">
             {{ .TableOfContents }}
@@ -95,7 +95,7 @@
 
           <div class="sidebar-action-box{{ if $hasToc }} mt-4{{ end }}">
             <a href="#top" class="back-to-top-link">
-              <i class="fas fa-arrow-up mr-1"></i> Back to Top
+              <i class="fas fa-arrow-up mr-1"></i> Back to top
             </a>
           </div>
         </div>

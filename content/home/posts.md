@@ -7,15 +7,15 @@ headless = true  # This file represents a page section.
 active = true  # Activate this widget? true/false
 weight = 40  # Order that this section will appear.
 
-title = "Recent Posts"
-subtitle = "Field Notes on Quantitative Risk, ORE & Data Science"
+title = "Recent posts"
+subtitle = "Field notes on quantitative risk, ORE & data science"
 
 [content]
   # Page type to display. E.g. post, talk, or publication.
   page_type = "post"
   
   # Choose how much pages you would like to display (0 = all pages)
-  count = 8
+  count = 5
   
   # Choose how many pages you would like to offset by
   offset = 0

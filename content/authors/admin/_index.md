@@ -105,11 +105,11 @@ user_groups:
 </div>
 
 <div class="proto-cta-row">
-  <a href="/#expertise" class="proto-btn-primary">See Lifecycle Expertise</a>
+  <a href="/#expertise" class="proto-btn-primary">See lifecycle expertise</a>
   <span class="proto-cta-links">
-    <a href="/#media">Podcast &amp; Talks</a>
-    <a href="/#publications">Research &amp; Papers</a>
-    <a href="/#contact">Get in Touch</a>
+    <a href="/#media">Podcast &amp; talks</a>
+    <a href="/#publications">Research &amp; papers</a>
+    <a href="/#contact">Get in touch</a>
   </span>
 </div>
 

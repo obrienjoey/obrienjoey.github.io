@@ -1,14 +1,13 @@
 # Font style metadata
 name = "joey"
 
-# Optional Google font URL — trimmed to instances actually requested
-# (audit of custom.scss + compiled theme CSS + content): Inter
-# 500/600i/700i are never requested (all 500s are JetBrains Mono).
-# Kept: Inter 400i (body <em> and italic captions in posts).
+# Optional Google font URL — trimmed to instances actually requested:
+# Inter 400/400i/500/600/700 for body & tabular-nums UI metadata, and
+# JetBrains Mono 400/500 reserved for code blocks.
 # Fraunces is NOT loaded here: it comes in as a variable font via
 # layouts/partials/custom_head.html (css2 API with opsz axis, SOFT/WONK
 # pinned to 0), because the theme's css1 URL cannot serve variation axes.
-google_fonts = "Inter:400,400i,600,700|JetBrains+Mono:400,500,600"
+google_fonts = "Inter:400,400i,500,600,700|JetBrains+Mono:400,500"
 
 # Font families
 heading_font = "Fraunces"

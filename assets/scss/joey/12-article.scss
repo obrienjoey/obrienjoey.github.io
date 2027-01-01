@@ -67,9 +67,15 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.6rem;
-      font-family: $font-mono;
+      font-family: $font-sans;
+      font-variant-numeric: tabular-nums;
       font-size: $text-meta;
       color: $ink-soft;
+
+      .meta-series {
+        font-weight: 600;
+        color: $accent;
+      }
 
       .meta-dot {
         color: $ink-faint;
@@ -342,6 +348,7 @@
     .article-main-subtitle { color: var(--p-ink-soft); }
     .article-meta-bar {
       color: var(--p-ink-soft);
+      .meta-series { color: $accent-bright; }
       .meta-tags-list .tech-tag-pill {
         color: var(--p-ink-body);
       }

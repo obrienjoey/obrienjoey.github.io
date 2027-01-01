@@ -6,7 +6,7 @@ active = true  # Activate this widget? true/false
 weight = 25  # Order that this section will appear.
 
 title = "Expertise"
-subtitle = "Quantitative Risk & Model Validation"
+subtitle = "Quantitative risk & model validation"
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.
@@ -35,7 +35,7 @@ subtitle = "Quantitative Risk & Model Validation"
         <div class="proto-stage-sub"><strong>Open Source Risk Engine</strong><span>XML market configuration, Python trade adaptors, and C++ QuantLib parity checks.</span></div>
       </div>
     </div>
-    <figure class="proto-stage-viz mb-0"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="162" x2="456" y2="162" stroke="var(--p-hairline)" stroke-width="1.5"/><path class="draw" style="--len:480" d="M36 132 C 130 96, 230 62, 330 50 S 428 42, 448 38" fill="none" stroke="var(--p-accent)" stroke-width="3.5"/><g class="fade-late"><circle cx="36" cy="132" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/><circle cx="168" cy="84" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/><circle cx="330" cy="50" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/><circle cx="448" cy="38" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/></g></svg><figcaption>Discount &amp; Fwd Spline</figcaption></figure>
+    <figure class="proto-stage-viz mb-0"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="162" x2="456" y2="162" stroke="var(--p-hairline)" stroke-width="1.5"/><path class="draw" style="--len:480" d="M36 132 C 130 96, 230 62, 330 50 S 428 42, 448 38" fill="none" stroke="var(--p-accent)" stroke-width="3.5"/><g class="fade-late"><circle cx="36" cy="132" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/><circle cx="168" cy="84" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/><circle cx="330" cy="50" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/><circle cx="448" cy="38" r="5" fill="var(--p-paper)" stroke="var(--p-accent)" stroke-width="3"/></g></svg><figcaption>Discount &amp; forward spline</figcaption></figure>
   </div>
 
   <div class="proto-stage-panel proto-stage-body" data-stage-panel="xva" role="tabpanel" id="expertise-panel-xva" aria-labelledby="expertise-tab-xva" hidden>
@@ -46,7 +46,7 @@ subtitle = "Quantitative Risk & Model Validation"
         <div class="proto-stage-sub"><strong>Counterparty Risk</strong><span>Monte Carlo PFE profiles, ISDA SIMM initial margin, and CSA netting mechanics.</span></div>
       </div>
     </div>
-    <figure class="proto-stage-viz mb-0"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="100" x2="456" y2="100" stroke="var(--p-hairline)" stroke-width="1.5"/><rect class="bar" style="animation-delay:.02s" x="66" y="34" width="58" height="66" rx="4" fill="var(--p-accent)"/><rect class="bar bar-neg" style="animation-delay:.06s" x="166" y="100" width="58" height="40" rx="4" fill="var(--p-green)"/><rect class="bar" style="animation-delay:.10s" x="266" y="54" width="58" height="46" rx="4" fill="var(--p-blue)"/><rect class="bar" style="animation-delay:.14s" x="366" y="68" width="58" height="32" rx="4" fill="var(--p-ink-soft)"/><g class="fade-late" fill="var(--p-ink-soft)" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle"><text x="95" y="24">CVA</text><text x="195" y="162">DVA</text><text x="295" y="44">FVA</text><text x="395" y="58">KVA</text></g></svg><figcaption>XVA Bridge</figcaption></figure>
+    <figure class="proto-stage-viz mb-0"><svg viewBox="0 0 480 200" aria-hidden="true"><line x1="24" y1="100" x2="456" y2="100" stroke="var(--p-hairline)" stroke-width="1.5"/><rect class="bar" style="animation-delay:.02s" x="66" y="34" width="58" height="66" rx="4" fill="var(--p-accent)"/><rect class="bar bar-neg" style="animation-delay:.06s" x="166" y="100" width="58" height="40" rx="4" fill="var(--p-green)"/><rect class="bar" style="animation-delay:.10s" x="266" y="54" width="58" height="46" rx="4" fill="var(--p-blue)"/><rect class="bar" style="animation-delay:.14s" x="366" y="68" width="58" height="32" rx="4" fill="var(--p-ink-soft)"/><g class="fade-late" fill="var(--p-ink-soft)" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="13" text-anchor="middle"><text x="95" y="24">CVA</text><text x="195" y="162">DVA</text><text x="295" y="44">FVA</text><text x="395" y="58">KVA</text></g></svg><figcaption>XVA bridge</figcaption></figure>
   </div>
 
   <div class="proto-stage-panel proto-stage-body" data-stage-panel="val" role="tabpanel" id="expertise-panel-val" aria-labelledby="expertise-tab-val" hidden>
@@ -57,6 +57,6 @@ subtitle = "Quantitative Risk & Model Validation"
         <div class="proto-stage-sub"><strong>Regulatory Compliance</strong><span>Audit-ready documentation aligned with PRA SS1/23, FRTB, and Basel IV.</span></div>
       </div>
     </div>
-    <figure class="proto-stage-viz mb-0"><svg viewBox="0 0 480 200" aria-hidden="true"><rect x="24" y="28" width="300" height="132" rx="6" fill="var(--p-green)" opacity="0.14"/><rect x="324" y="28" width="86" height="132" rx="6" fill="#f59e0b" opacity="0.18"/><rect x="410" y="28" width="46" height="132" rx="6" fill="var(--p-accent)" opacity="0.18"/><path class="draw" style="--len:520" d="M36 136 Q 130 52, 220 86 T 452 140" fill="none" stroke="var(--p-ink-strong)" stroke-width="3"/><line x1="324" y1="20" x2="324" y2="168" stroke="var(--p-accent)" stroke-width="2" stroke-dasharray="6 4"/></svg><figcaption>Traffic-Light Backtest</figcaption></figure>
+    <figure class="proto-stage-viz mb-0"><svg viewBox="0 0 480 200" aria-hidden="true"><rect x="24" y="28" width="300" height="132" rx="6" fill="var(--p-green)" opacity="0.14"/><rect x="324" y="28" width="86" height="132" rx="6" fill="#f59e0b" opacity="0.18"/><rect x="410" y="28" width="46" height="132" rx="6" fill="var(--p-accent)" opacity="0.18"/><path class="draw" style="--len:520" d="M36 136 Q 130 52, 220 86 T 452 140" fill="none" stroke="var(--p-ink-strong)" stroke-width="3"/><line x1="324" y1="20" x2="324" y2="168" stroke="var(--p-accent)" stroke-width="2" stroke-dasharray="6 4"/></svg><figcaption>Traffic-light backtest</figcaption></figure>
   </div>
 </div>

@@ -80,7 +80,8 @@
   color: $ink-strong;
   small {
     display: block;
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-weight: 400;
     font-size: $text-meta;
     color: $ink-soft-fixed;
@@ -113,7 +114,8 @@
     flex: 1;
   }
   .ss {
-    font-family: $font-mono;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
     font-size: $text-meta;
     color: $ink-soft-fixed;
   }

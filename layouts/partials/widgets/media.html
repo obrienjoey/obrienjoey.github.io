@@ -7,8 +7,8 @@
 <!-- Consolidated Media & Speaking Section (Margin Index + Spotlight & Timeline) -->
 <div class="row">
   <div class="col-12 col-lg-4 section-heading">
-    <h2>{{ $page.Title | default "Media & Speaking" }}</h2>
-    <p>{{ $page.Params.subtitle | default "Podcasts, Keynotes, Industry Labs & Academic Seminars" }}</p>
+    <h2>{{ $page.Title | default "Media & speaking" }}</h2>
+    <p>{{ $page.Params.subtitle | default "Podcasts, keynotes, industry labs & academic seminars" }}</p>
   </div>
   <div class="col-12 col-lg-8">
 
@@ -34,13 +34,13 @@
               <rect x="250" y="10" width="84" height="30" rx="5" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)"/>
               <line x1="90" y1="25" x2="126" y2="25" stroke="#e05a66" stroke-width="1.8"/>
               <line x1="212" y1="25" x2="248" y2="25" stroke="#e05a66" stroke-width="1.8"/>
-              <g fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">
+              <g fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="8.5" text-anchor="middle">
                 <text x="48" y="28">Trade XML</text>
                 <text x="170" y="28">ORE Agent</text>
                 <text x="292" y="28">SS1/23 Log</text>
               </g>
             </svg>
-            <div class="proto-spotlight-caption"><span>Agentic Validation Loop</span><span>Deterministic Audit</span></div>
+            <div class="proto-spotlight-caption"><span>Agentic validation loop</span><span>Deterministic audit</span></div>
           </div>
 
           <p class="spotlight-summary">
@@ -51,7 +51,7 @@
 
         <div class="spotlight-aside">
           <div class="spotlight-topics">
-            <strong>Key Discussion Topics:</strong>
+            <strong>Key discussion topics</strong>
             <ul>
               <li>Autonomous agents for model validation & stress testing</li>
               <li>ORE architecture & multi-asset valuation workflows</li>
@@ -61,7 +61,7 @@
 
           <div class="spotlight-action">
             <a href="https://lseg.group/4dt4uey" target="_blank" rel="noopener" class="btn btn-primary btn-block">
-              <i class="fas fa-play-circle mr-2" aria-hidden="true"></i> Listen &amp; Watch (LSEG)
+              <i class="fas fa-play-circle mr-2" aria-hidden="true"></i> Listen &amp; watch (LSEG)
             </a>
           </div>
         </div>
@@ -70,7 +70,7 @@
 
     <!-- Chronological Timeline Feed -->
     <div class="media-timeline-feed">
-      <h3 class="feed-heading"><i class="fas fa-history mr-2"></i> Recent Summits, Keynotes & Appearances</h3>
+      <h3 class="feed-heading"><i class="fas fa-history mr-2"></i> Recent summits, keynotes &amp; appearances</h3>
       
       <div class="timeline-items-list">
         {{ range first 6 $talks }}
@@ -97,7 +97,7 @@
                   </a>
                 {{ else }}
                   <a href="{{ .RelPermalink }}" class="timeline-link-btn">
-                    View Details &rarr;
+                    View details &rarr;
                   </a>
                 {{ end }}
               </div>

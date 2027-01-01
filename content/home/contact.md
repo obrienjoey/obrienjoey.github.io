@@ -8,5 +8,5 @@ active = true
 weight = 60  # Order that this section will appear.
 
 title = "Contact"
-subtitle = "Get in Touch"
+subtitle = "Get in touch"
 +++
